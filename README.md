@@ -107,12 +107,12 @@ We use CSV summaries and visualisations of videos and individual frames to ident
 
 #### Learning-based angle prediction
 
-Both final models were evaluated on the same independent test set containing six previously unseen participants.
+Both final models were evaluated on the same 349,110 matched frames from six held-out participants across five cameras. The evaluation covers 440 participant–exercise–camera recordings and includes all 16 exercises.
 
-| Model | Test MAE |
-|---|---:|
-| SILS | 12.788° |
-| Semantic Segmentation | 11.504° |
+| Model | Test MAE | Test RMSE |
+|---|---:|---:|
+| SILS | 14.116° | 20.110° |
+| Semantic Segmentation | 12.523° | 17.766° |
 
 The reported values are frame-weighted mean absolute errors across the evaluated camera viewpoints. Semantic Segmentation achieved a lower average error than SILS, indicating that body-region information can improve joint-angle prediction compared with silhouette-only representations.
 
@@ -123,7 +123,7 @@ In addition to frame-level accuracy, we analysed predicted movement trajectories
 - Repetition Detection: identification of complete and incomplete exercise repetitions.
 - Ground Truth Comparison: comparison of predicted and reference joint-angle trajectories.
 
-We generated CSV summaries and visualisations to examine model behaviour across participants, exercises, and camera viewpoints.
+The [held-out test summaries and plots](results/cross_validation/test_evaluation) and [movement descriptors](results/final_test/movement_descriptors) use these matched predictions. The [cross-validation tables and logs](results/cross_validation) report the epochs recorded for each fold. The [earlier cross-camera analysis](results/all_cameras_analysis) used the split-2 experiment in which models were trained on cam0.
 
 ##### Evaluation on self-recorded videos
 

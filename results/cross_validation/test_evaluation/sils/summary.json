@@ -1,7 +1,7 @@
 {
     "modality": "sils",
-    "test_frames": 223335,
-    "test_mae": 12.788462800829098,
-    "test_rmse": 18.3083126572653,
+    "test_frames": 349110,
+    "test_mae": 14.115898773136617,
+    "test_rmse": 20.110413776002456,
     "checkpoint_epoch": 3
 }
