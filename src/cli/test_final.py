@@ -1,19 +1,48 @@
 
+import hashlib
 import json
 from pathlib import Path
+from uuid import uuid4
 
 import hydra
 import numpy as np
 import pandas as pd
 import torch
 
-from omegaconf import DictConfig
+from omegaconf import DictConfig, OmegaConf
 from torch.utils.data import DataLoader, Subset
 from tqdm.auto import tqdm
 
 from src.models import get_model
 from src.data.sils_folder_dataset import SilsFolderDataset
 from src.data.rgb_folder_dataset import RGBFolderDataset
+
+
+def prediction_cache_key(cfg, device, checkpoint_path, manifest_path, norm_path, image_paths):
+    # Keep each set of parts tied to its inputs, including frame replacements
+    # at the same paths even when the manifest itself has not changed.
+    hasher = hashlib.sha256()
+    settings = {
+        "config": OmegaConf.to_container(cfg, resolve=True),
+        "device": str(device),
+    }
+    hasher.update(json.dumps(settings, sort_keys=True).encode())
+
+    for path in (checkpoint_path, manifest_path, norm_path, Path(__file__)):
+        with path.open("rb") as file:
+            digest = hashlib.sha256()
+            for chunk in iter(lambda: file.read(1024 * 1024), b""):
+                digest.update(chunk)
+        hasher.update(digest.digest())
+
+    for image_path in image_paths:
+        frame = Path(image_path)
+        info = frame.stat()
+        identity = (str(frame.absolute()), info.st_dev, info.st_ino,
+                    info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+        hasher.update(json.dumps(identity).encode())
+
+    return hasher.hexdigest()
 
 
 @hydra.main(
@@ -41,7 +70,7 @@ def main(cfg: DictConfig):
     )
 
     checkpoint_path = (
-        run_dir / "checkpoints" / "epoch_3.pth"
+        run_dir / "checkpoints" / f"epoch_{cfg.test.checkpoint_epoch}.pth"
     )
 
     manifest_dir = (
@@ -51,6 +80,8 @@ def main(cfg: DictConfig):
         / cfg.data.split_name
         / cfg.project.run_name
     )
+
+    manifest_path = manifest_dir / f"{cfg.data.split_name}_test.csv"
 
     norm_path = (
         manifest_dir
@@ -79,7 +110,9 @@ def main(cfg: DictConfig):
     print("Тестових кадрів:", len(dataset))
     print("Нормалізація:", norm_params)
 
-    assert len(dataset) == 223335
+    assert len(dataset) > 0
+    manifest_rows = len(pd.read_csv(manifest_path, usecols=["img_path"]))
+    assert len(dataset) == manifest_rows, (len(dataset), manifest_rows)
 
     ModelClass = get_model(cfg.model)
     model = ModelClass(cfg.model).to(device)
@@ -90,7 +123,7 @@ def main(cfg: DictConfig):
         weights_only=False
     )
 
-    assert checkpoint["epoch"] == 3
+    assert checkpoint["epoch"] == cfg.test.checkpoint_epoch
 
     model.load_state_dict(checkpoint["model_state_dict"])
     model.eval()
@@ -102,7 +135,10 @@ def main(cfg: DictConfig):
         / modality
     )
 
-    parts_dir = results_dir / "parts"
+    cache_key = prediction_cache_key(
+        cfg, device, checkpoint_path, manifest_path, norm_path, dataset.df["img_path"]
+    )
+    parts_dir = results_dir / "parts" / cache_key
     parts_dir.mkdir(parents=True, exist_ok=True)
 
     batch_size = cfg.training.batch_size
@@ -205,7 +241,7 @@ def main(cfg: DictConfig):
             ]
         ]
 
-        temporary_path = part_path.with_suffix(".tmp")
+        temporary_path = part_path.with_suffix(f".{uuid4().hex}.tmp")
 
         part_df.to_csv(
             temporary_path,
@@ -256,7 +292,7 @@ def main(cfg: DictConfig):
         "test_frames": len(results),
         "test_mae": float(mae),
         "test_rmse": float(rmse),
-        "checkpoint_epoch": 3
+        "checkpoint_epoch": int(checkpoint["epoch"])
     }
 
     with open(results_dir / "summary.json", "w") as file:

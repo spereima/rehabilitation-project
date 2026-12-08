@@ -297,7 +297,9 @@ def main(cfg: DictConfig):
             )
 
             model.eval()
-            val_running = {"loss": 0.0, "mae": 0.0, "rmse": 0.0}
+            val_running = {"loss": 0.0, "mae": 0.0}
+            val_squared_error = 0.0
+            val_prediction_count = 0
             with torch.no_grad():
                 for x_val, y_val_norm, meta_val in tqdm(val_loader, desc=f"Validation Epoch {epoch}"):
                     x_val = x_val.to(device)
@@ -317,18 +319,19 @@ def main(cfg: DictConfig):
                     y_val_pred_denorm = y_val_pred.float() * norm_params["std"] + norm_params["mean"]
 
                     val_mae_v = mae(y_val_denorm, y_val_pred_denorm)
-                    val_rmse_v = rmse(y_val_denorm, y_val_pred_denorm)
+                    val_error = y_val_pred_denorm - y_val_denorm
+                    val_squared_error += val_error.square().sum(dtype=torch.float64).item()
+                    val_prediction_count += val_error.numel()
 
                     val_running["loss"] += float(val_loss)
                     # val_running["mae"] += float(val_mae_v)
                     val_running["mae"] += float(val_mae_v) * x_val.size(0)
-                    val_running["rmse"] += float(val_rmse_v)
 
             n_val_batches = len(val_loader)
             current_val_mae = val_running["mae"] / len(val_ds)
+            current_val_rmse = (val_squared_error / val_prediction_count) ** 0.5
             print(f"[validation] Epoch {epoch}: Loss={val_running['loss']/n_val_batches:.4f}, "
-                #   f"MAE={val_running['mae']/n_val_batches:.3f}, RMSE={val_running['rmse']/n_val_batches:.3f}")
-                f"MAE={current_val_mae:.3f}, RMSE={val_running['rmse']/n_val_batches:.3f}")
+                f"MAE={current_val_mae:.3f}, RMSE={current_val_rmse:.3f}")
             # current_val_mae = val_running["mae"] / n_val_batches
             
 

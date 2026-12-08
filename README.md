@@ -66,7 +66,7 @@ The learning-based pipeline builds on the original UCOPhyRehab++ implementation 
 
 To prevent data leakage, we split the dataset at the participant level: 21 participants were allocated to development and 6 to independent testing. We performed 5-fold cross-validation separately for both visual modalities, resulting in 10 training runs. Each fold was trained for up to 10 epochs, and the validation results were used to select the final training configuration.
 
-Following cross-validation, we trained two final models on all 21 development participants for 3 epochs. The trained checkpoints and normalization parameters are stored in `models/sils/` and `models/semantic_segmentation/`, with model weights tracked using Git LFS.
+The evaluation uses the existing epoch-3 checkpoints and their corresponding normalization parameters in `models/sils/` and `models/semantic_segmentation/`. Model weights are tracked using Git LFS.
 
 The final models were evaluated on the six held-out participants using Mean Absolute Error (MAE) and Root Mean Squared Error (RMSE). We also analysed prediction accuracy across exercises, participants and camera viewpoints, as well as movement characteristics derived from predicted joint-angle trajectories.
 
@@ -107,14 +107,16 @@ We use CSV summaries and visualisations of videos and individual frames to ident
 
 #### Learning-based angle prediction
 
-Both final models were evaluated on the same 349,110 matched frames from six held-out participants across five cameras. The evaluation covers 440 participant–exercise–camera recordings and includes all 16 exercises.
+The test metrics below use the held-out split of the full dataset. Both models were evaluated on the same 349,110 matched frames from six participants, covering 440 participant–exercise–camera recordings across all 16 exercises and five cameras.
 
-| Model | Test MAE | Test RMSE |
+| Metric | SILS | Semantic Segmentation |
 |---|---:|---:|
-| SILS | 14.116° | 20.110° |
-| Semantic Segmentation | 12.523° | 17.766° |
+| Mean best CV MAE | 7.483° | 7.077° |
+| Global out-of-fold (OOF) RMSE | 10.655° | 10.008° |
+| Final test MAE | 14.116° | 12.523° |
+| Final test RMSE | 20.110° | 17.766° |
 
-The reported values are frame-weighted mean absolute errors across the evaluated camera viewpoints. Semantic Segmentation achieved a lower average error than SILS, indicating that body-region information can improve joint-angle prediction compared with silhouette-only representations.
+Global OOF RMSE uses the saved predictions for each fold's held-out participants. For each modality, we pooled 1,099,290 matched frames across the five folds, summed the squared errors in degrees, divided by the total number of frames, and took the square root. The test MAE and RMSE also give equal weight to each evaluated frame. Semantic Segmentation had lower MAE and RMSE on the held-out test set.
 
 In addition to frame-level accuracy, we analysed predicted movement trajectories, including:
 
