@@ -122,9 +122,7 @@ Both modalities were evaluated on the same 349,110 frames from six held-out part
 | Completed CV folds | 5 | 5 |
 | Final checkpoint epoch | 3 | 3 |
 
-Global OOF RMSE uses the saved predictions for each fold's held-out participants. For each modality, we pooled 1,099,290 matched frames across the five folds, summed the squared errors in degrees, divided by the total number of frames, and took the square root. The fold logs retain the historical validation RMSE values recorded during training. The test MAE and RMSE also give equal weight to each evaluated frame. Semantic Segmentation had lower MAE and RMSE on the held-out test set.
-
-Held-out MAE fell from 14.1159° to 7.6497° for SILS (45.8%) and from 12.5228° to 7.2117° for Semantic Segmentation (42.4%). The earlier audit could not establish the actual training data used by the previous final checkpoints. The improvement follows retraining on verified data, and the composition of the earlier training sample remains undetermined.
+Global OOF RMSE uses the saved predictions for each fold's held-out participants. For each modality, we pooled 1,099,290 matched frames across the five folds, summed the squared errors in degrees, divided by the total number of frames, and took the square root. The fold logs retain the validation RMSE values recorded during training. The test MAE and RMSE also give equal weight to each evaluated frame. Semantic Segmentation had lower MAE and RMSE on the held-out test set.
 
 | Camera | SILS test MAE | Semantic Segmentation test MAE |
 |---|---:|---:|
@@ -141,44 +139,19 @@ In addition to frame-level accuracy, we analysed predicted movement trajectories
 - Repetition Detection: identification of complete and incomplete exercise repetitions.
 - Ground Truth Comparison: comparison of predicted and reference joint-angle trajectories.
 
-The [held-out test summaries and plots](results/cross_validation/test_evaluation) and [movement descriptors](results/final_test/movement_descriptors) use these matched predictions. The [cross-validation tables and logs](results/cross_validation) report the epochs recorded for each fold. The [earlier cross-camera analysis](results/all_cameras_analysis) used the split-2 experiment in which models were trained on cam0.
+The [held-out test summaries and plots](results/cross_validation/test_evaluation) and [movement descriptors](results/final_test/movement_descriptors) use these matched predictions. The [cross-validation tables and logs](results/cross_validation) report the epochs recorded for each fold.
 
 ##### Evaluation on self-recorded videos
 
-In a [historical cross-view experiment](results/own_videos/sils_cross_view/), we recorded our own rehabilitation exercise videos and converted them into silhouettes, with each exercise filmed simultaneously from two camera viewpoints. We evaluated the pretrained SILS model without retraining to examine its performance on recordings collected outside the original dataset. The key finding was that angle predictions varied across camera viewpoints, indicating limited cross-view consistency on unseen exercises. These exploratory results highlight a limitation in the model's ability to generalise.
+The [cross-view notebook](notebooks/cross_view_evaluation.ipynb) is set up to evaluate the current SILS checkpoint on paired recordings from two viewpoints. Evaluation with the current model is pending.
 
 #### Physiotherapist Score Prediction
 
-We used out-of-fold angle predictions for the 21 development participants and evaluated the score models on six independent test participants. The notebook reads repetition boundaries and physiotherapist scores from `ucophyrehab2_data.jsonl`. It fuses angle predictions with a per-frame median across available cameras and also evaluates camera-specific features. Within each annotated repetition, it applies Savitzky–Golay smoothing to contiguous stretches and extracts range of motion, velocity, a smoothness proxy based on mean absolute acceleration, and duration.
+The score pipeline uses out-of-fold angle predictions for the 21 development participants and final angle predictions for the six held-out participants. The notebook reads repetition boundaries and physiotherapist scores from `ucophyrehab2_data.jsonl`. It fuses angle predictions with a per-frame median across available cameras and also evaluates camera-specific features. Within each annotated repetition, it applies Savitzky–Golay smoothing to contiguous stretches and extracts range of motion, velocity, a smoothness proxy based on mean absolute acceleration, and duration.
 
 The score models use ridge regression to predict deviations from an exercise-specific mean and logistic regression to classify problematic repetitions (scores ≤ 3). Leave-one-subject-out validation on the development participants compares a training-median baseline, an exercise-only baseline, and movement feature sets with and without timing.
 
-The [updated notebook](notebooks/physio_score_sils_semantic.ipynb) preserves the five-fold OOF prediction inputs and reads the verified final predictions for held-out participants. The results below are historical and superseded. They used the previous final angle predictions. The updated downstream evaluation is pending.
-
-**Historical held-out test MAE by feature set**
-
-| Feature set | SILS | Semantic Segmentation |
-|---|---:|---:|
-| Train median baseline | 0.534 | 0.534 |
-| Exercise only | 0.555 | 0.555 |
-| Movement | 0.584 | 0.626 |
-| Movement + timing | 0.582 | 0.626 |
-| Each camera + timing | 0.671 | 0.634 |
-
-**Historical movement + timing on the held-out test set**
-
-| Metric | SILS | Semantic Segmentation |
-|---|---:|---:|
-| MAE | 0.582 | 0.626 |
-| Spearman correlation | 0.094 | -0.018 |
-| ROC AUC | 0.512 | 0.519 |
-| Average precision (PR summary) | 0.095 | 0.080 |
-
-The movement models had higher MAE than the training-median baseline. For Movement + timing, ROC AUC was close to 0.5 and average precision was low. Most scored test repetitions received a 4 or 5, and only 7.6% received a score of 3 or below. One possible explanation is that movement features from a single predicted joint angle capture only part of what physiotherapists assess. Semantic Segmentation had lower angle error, while SILS had lower score MAE for Movement + timing.
-
-[Notebook](notebooks/physio_score_sils_semantic.ipynb) · [LOSO metrics](results/physio_score/train_loso_metrics.csv) · [Test metrics](results/physio_score/test_metrics.csv) · [Repetition-level predictions](results/physio_score/test_predictions.csv)
-
-[SILS score plot](results/physio_score/sils_score.png) · [SILS ROC plot](results/physio_score/sils_roc.png) · [Segmentation score plot](results/physio_score/semantic_segmentation_score.png) · [Segmentation ROC plot](results/physio_score/semantic_segmentation_roc.png)
+The downstream evaluation with the verified final predictions is pending. [Physio Score notebook](notebooks/physio_score_sils_semantic.ipynb)
 
 #### Geometric movement analysis
 
@@ -378,13 +351,13 @@ rehabilitation-project/
 ├── notebooks/
 │   ├── cross_validation_sils_segm.ipynb
 │   ├── cross_view_evaluation.ipynb
+│   ├── final_training_sils_semantic_full.ipynb
 │   └── physio_score_sils_semantic.ipynb  # Repetition-level score prediction
 ├── rehab_site/
 │   ├── demo/
 │   ├── app.py
 │   └── requirements.txt
 ├── results/    
-│   ├── all_cameras_analysis/
 │   ├── cross_validation/
 │   ├── final_test/
 │   ├── full_dataset/
@@ -392,8 +365,6 @@ rehabilitation-project/
 │   │   ├── all_summary.csv
 │   │   └── examples_gifs/
 │   ├── modality_comparison/
-│   ├── own_videos/
-│   ├── physio_score/  # Score metrics, predictions and plots
 │   ├── semantic_segmentation_split1_01_05_cam0/
 │   └── sils_split1_01_05_cam0/
 ├── scripts/                      

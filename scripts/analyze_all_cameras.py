@@ -15,7 +15,7 @@ RUN = 'full_16_exercises_cam0'
 MODALITIES = ('sils', 'semantic_segmentation')
 CAMERAS = ('cam0', 'cam1', 'cam2', 'cam3', 'cam4')
 FPS = 30.0  # Verify source-video FPS before reporting time-based descriptors.
-OUTPUT = Path('results/all_cameras_analysis')
+OUTPUT = Path('output/cross_camera_analysis')
 PLOTS = OUTPUT / 'plots'
 
 
