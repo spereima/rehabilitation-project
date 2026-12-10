@@ -188,7 +188,12 @@ The application allows users to upload preprocessed SILS or Semantic Segmentatio
 
 The application currently supports uploaded preprocessed MP4 videos rather than raw camera footage or real-time camera input.
 
-The recorded application demos under `rehab_site/demo/` show predictions from the previous weights. They need to be re-recorded with the published checkpoints.
+The videos below show how our Streamlit application works.
+
+![Silhouette demo](rehab_site/demo/demo1.gif)
+
+![Semantic Segmentation Demo](rehab_site/demo/demo2.gif)
+
 
 ## Installation
 
