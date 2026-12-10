@@ -188,18 +188,11 @@ The application allows users to upload preprocessed SILS or Semantic Segmentatio
 
 The application currently supports uploaded preprocessed MP4 videos rather than raw camera footage or real-time camera input.
 
-The videos below show how our Streamlit application works.
-
-![Silhouette demo](rehab_site/demo/demo1.gif)
-
-![Semantic Segmentation Demo](rehab_site/demo/demo2.gif)
-
+The recorded application demos under `rehab_site/demo/` show predictions from the previous weights. They need to be re-recorded with the published checkpoints.
 
 ## Installation
 
 ### Clone the repository
-
-For the original UCOPhyRehab++ baseline:
 
 ```bash
 git clone https://github.com/spereima/rehabilitation-project.git
@@ -219,11 +212,10 @@ conda activate ucophyrehab2
 
 ```bash
 python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# Linux/macOS:
-# source .venv/bin/activate
-pip install -r requirements.txt
+# Linux/macOS
+source .venv/bin/activate
+# On Windows PowerShell, use .venv\Scripts\Activate.ps1 instead.
+python -m pip install -r requirements.txt
 ```
 
 ### Download trained models
@@ -270,54 +262,24 @@ The data was organised into participant-disjoint development and test sets, with
 
 ### 2. Five-fold cross-validation
 
-We conducted five-fold cross-validation for both visual representations using the adapted training script:
+The [cross-validation notebook](notebooks/cross_validation_sils_segm.ipynb) contains the five participant-based folds, their execution settings and validation outputs. Each fold ran for up to 10 epochs. The validation results informed the final training configuration.
+
+### 3. Final training and evaluation
+
+The [executed final notebook](notebooks/final_training_sils_semantic_full.ipynb) records the Hydra overrides, manifest checks, three-epoch training, held-out evaluation and movement descriptor analysis for `ucophyrehab_final_full_dataset_v1`. The [provenance directory](results/cross_validation/final_training/provenance/) maps the run's Drive inputs to the repository. Use the notebook's run-specific settings to reproduce the published results.
+
+The `sample_experiment` wrappers in `scripts/` and the split-1 and split-2 configurations remain available for the UCOPhyRehab++ reference workflows.
+
+### 4. Analyse saved predictions
+
+The published [held-out predictions](results/cross_validation/test_evaluation/) support camera and sequence diagnostics without rerunning inference. Run from the repository root:
 
 ```bash
-python -m src.cli.train_cv
+python scripts/analyze_all_cameras.py
+python -m src.analysis.error_analysis sils 0 4 cam1
 ```
 
-Each fold was trained for up to 10 epochs. Validation metrics were collected and compared to select the final training configuration.
-
-### 3. Final model training
-
-We trained the SILS and Semantic Segmentation models on all 21 development participants for three epochs using:
-
-```bash
-python -m src.cli.train_final
-```
-
-The final checkpoints and normalization parameters are available in:
-
-```text
-models/
-├── sils/
-│   ├── epoch_3.pth
-│   └── final_train_norm_params.json
-└── semantic_segmentation/
-    ├── epoch_3.pth
-    └── final_train_norm_params.json
-```
-
-### 4. Final evaluation
-
-Both models were evaluated on the held-out test participants using:
-
-```bash
-python -m src.cli.test_final
-```
-
-We calculated prediction errors and generated comparisons across exercises, subjects, and camera viewpoints.
-
-### 5. Movement descriptor analysis
-
-We analysed predicted joint-angle trajectories to examine movement characteristics beyond frame-level prediction accuracy.
-
-```bash
-python -m src.analysis.compare_movement_descriptors
-```
-
-The complete experimental workflow, including the Hydra configurations and execution parameters, is documented in `notebooks/cross_validation_sils_segm.ipynb`.
-
+These commands write diagnostic files under `output/`. The published [movement descriptors](results/final_test/movement_descriptors/) were computed with the code and settings recorded in the final notebook.
 
 ### Running the geometric pipeline
 
@@ -360,13 +322,9 @@ rehabilitation-project/
 ├── results/    
 │   ├── cross_validation/
 │   ├── final_test/
-│   ├── full_dataset/
-│   ├── geometric_algorithm_results/
-│   │   ├── all_summary.csv
-│   │   └── examples_gifs/
-│   ├── modality_comparison/
-│   ├── semantic_segmentation_split1_01_05_cam0/
-│   └── sils_split1_01_05_cam0/
+│   └── geometric_algorithm_results/
+│       ├── all_summary.csv
+│       └── examples_gifs/
 ├── scripts/                      
 ├── src/
 │   ├── analysis/                 
