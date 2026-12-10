@@ -1,6 +1,7 @@
 # train.py
 import os
 import sys
+import tempfile
 import pandas as pd
 import json
 from omegaconf import DictConfig, OmegaConf
@@ -28,6 +29,18 @@ def rmse(y, yhat):
     return torch.sqrt(torch.mean((yhat - y) ** 2))
 
 
+def save_checkpoint(state, path):
+    directory = os.path.dirname(path)
+    fd, temporary_path = tempfile.mkstemp(dir=directory, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            torch.save(state, stream)
+        os.replace(temporary_path, path)
+    finally:
+        if os.path.exists(temporary_path):
+            os.unlink(temporary_path)
+
+
 # ───────────────────────────── Entrenamiento ─────────────────────────────
 @hydra.main(config_path="../../conf", config_name="default", version_base="1.3")
 def main(cfg: DictConfig):
@@ -36,7 +49,7 @@ def main(cfg: DictConfig):
     train_log_file = os.path.join(train_log_path, "train_log.txt")
     os.makedirs(train_log_path, exist_ok=True)
     # Open train_log.txt file
-    sys.stdout = open(train_log_file, "w")
+    sys.stdout = open(train_log_file, "a", buffering=1)
 
     # Print config on screen and log file
     print("CONFIG:\n", OmegaConf.to_yaml(cfg))
@@ -209,7 +222,7 @@ def main(cfg: DictConfig):
             ckpt_path = os.path.join("output", cfg.project.name, cfg.data.modality, cfg.data.split_name, cfg.project.run_name, "checkpoints")
             os.makedirs(ckpt_path, exist_ok=True)
             ckpt_path = os.path.join(ckpt_path, f"epoch_{epoch}.pth")
-            torch.save({
+            save_checkpoint({
                 "epoch": epoch,
                 "model_state_dict": model.state_dict(),
                 "optimizer_state_dict": opt.state_dict(),
@@ -281,7 +294,7 @@ def main(cfg: DictConfig):
 
                 best_ckpt_path = os.path.join(best_ckpt_dir, "best.pth")
 
-                torch.save({
+                save_checkpoint({
                     "epoch": epoch,
                     "model_state_dict": model.state_dict(),
                     "optimizer_state_dict": opt.state_dict(),

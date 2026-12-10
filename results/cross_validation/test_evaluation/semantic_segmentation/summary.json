@@ -1,7 +1,7 @@
 {
     "modality": "semantic_segmentation",
     "test_frames": 349110,
-    "test_mae": 12.522785111096796,
-    "test_rmse": 17.76626746632864,
+    "test_mae": 7.211678614013088,
+    "test_rmse": 9.892416854345134,
     "checkpoint_epoch": 3
 }

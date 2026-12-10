@@ -12,10 +12,7 @@ import pandas as pd
 points = 100
 
 # Input files
-results_root = Path(
-    "/content/drive/MyDrive/rehabilitation-project-data"
-    "/cross_validation/output/ucophyrehab_final/test_results"
-)
+results_root = Path(__file__).resolve().parents[2] / "results/cross_validation/test_evaluation"
 
 sils_path = results_root / "sils" / "all_predictions.csv"
 

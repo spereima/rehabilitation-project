@@ -1,0 +1,9 @@
+{
+  "project": "ucophyrehab_final_full_dataset_v1",
+  "checkpoint_sha256": "eeab0944498aa2eb1c05549968e88da971cb437672358f7bfcc7c4b0435301d1",
+  "manifest_sha256": "5dd5bd896a8cc88769bae0285e276b7e0805f5db9e88aa82c2cc34af1c3cb172",
+  "normalization_sha256": "b552682e166627e26b05c9d785e587b1178665fbefd20881126fc9f53fb0d3f3",
+  "predictions_sha256": "782ab6ecf0c8170571ed44da74b4c9f29b0273dd6ac8ab2478a850f9bf90cf9c",
+  "frames": 349110,
+  "checkpoint_epoch": 3
+}

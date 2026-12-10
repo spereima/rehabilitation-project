@@ -107,20 +107,32 @@ We use CSV summaries and visualisations of videos and individual frames to ident
 
 #### Learning-based angle prediction
 
-The reported test metrics use the full available held-out test split. Both modalities cover the same matched frames from six participants across all 16 exercises and five cameras. The evaluation used a denormalization mean of `142.07024299912203` and standard deviation of `29.759031245682298` for both modalities. Independent reproduction of these metrics with the published checkpoints remains pending.
+The final run, `ucophyrehab_final_full_dataset_v1`, started from scratch on the verified training manifests. Each modality used 1,099,290 frames from 21 participants, covering 16 exercises and five cameras. Camera counts ranged from 219,803 to 219,901. The manifests share the same frame keys and reference angles. The [training audit](results/cross_validation/final_training/provenance/) records the participant split, checksums, per-camera counts and missing sequences. The [executed notebook](notebooks/final_training_sils_semantic_full.ipynb) records the training configuration and analysis.
+
+Both modalities were evaluated on the same 349,110 frames from six held-out participants. The published checkpoints use the original training normalization (mean `142.070242999122`, standard deviation `29.759031245682298`). The held-out metrics below were recomputed from the saved per-frame predictions.
 
 | Metric | SILS | Semantic Segmentation |
 |---|---:|---:|
 | Mean best CV MAE | 7.483° | 7.077° |
 | Global out-of-fold (OOF) RMSE | 10.655° | 10.008° |
-| Final test MAE | 14.116° | 12.523° |
-| Final test RMSE | 20.110° | 17.766° |
+| Final test MAE | 7.6497° | 7.2117° |
+| Final test RMSE | 10.7615° | 9.8924° |
 | Test frames | 349,110 | 349,110 |
 | Test sequences | 440 | 440 |
 | Completed CV folds | 5 | 5 |
 | Final checkpoint epoch | 3 | 3 |
 
 Global OOF RMSE uses the saved predictions for each fold's held-out participants. For each modality, we pooled 1,099,290 matched frames across the five folds, summed the squared errors in degrees, divided by the total number of frames, and took the square root. The fold logs retain the historical validation RMSE values recorded during training. The test MAE and RMSE also give equal weight to each evaluated frame. Semantic Segmentation had lower MAE and RMSE on the held-out test set.
+
+Held-out MAE fell from 14.1159° to 7.6497° for SILS (45.8%) and from 12.5228° to 7.2117° for Semantic Segmentation (42.4%). The earlier audit could not establish the actual training data used by the previous final checkpoints. The improvement follows retraining on verified data, and the composition of the earlier training sample remains undetermined.
+
+| Camera | SILS test MAE | Semantic Segmentation test MAE |
+|---|---:|---:|
+| cam0 | 7.991° | 7.688° |
+| cam1 | 7.213° | 6.941° |
+| cam2 | 7.416° | 6.802° |
+| cam3 | 8.609° | 7.045° |
+| cam4 | 7.020° | 7.581° |
 
 In addition to frame-level accuracy, we analysed predicted movement trajectories, including:
 
@@ -133,7 +145,7 @@ The [held-out test summaries and plots](results/cross_validation/test_evaluation
 
 ##### Evaluation on self-recorded videos
 
-We also recorded our own rehabilitation exercise videos and converted them into silhouettes, with each exercise filmed simultaneously from two camera viewpoints. We evaluated the pretrained SILS model without retraining to examine its performance on recordings collected outside the original dataset. The key finding was that angle predictions varied across camera viewpoints, indicating limited cross-view consistency on unseen exercises. These exploratory results highlight a limitation in the model's ability to generalise.
+In a [historical cross-view experiment](results/own_videos/sils_cross_view/), we recorded our own rehabilitation exercise videos and converted them into silhouettes, with each exercise filmed simultaneously from two camera viewpoints. We evaluated the pretrained SILS model without retraining to examine its performance on recordings collected outside the original dataset. The key finding was that angle predictions varied across camera viewpoints, indicating limited cross-view consistency on unseen exercises. These exploratory results highlight a limitation in the model's ability to generalise.
 
 #### Physiotherapist Score Prediction
 
@@ -141,7 +153,9 @@ We used out-of-fold angle predictions for the 21 development participants and ev
 
 The score models use ridge regression to predict deviations from an exercise-specific mean and logistic regression to classify problematic repetitions (scores ≤ 3). Leave-one-subject-out validation on the development participants compares a training-median baseline, an exercise-only baseline, and movement feature sets with and without timing.
 
-**Held-out test MAE by feature set**
+The [updated notebook](notebooks/physio_score_sils_semantic.ipynb) preserves the five-fold OOF prediction inputs and reads the verified final predictions for held-out participants. The results below are historical and superseded. They used the previous final angle predictions. The updated downstream evaluation is pending.
+
+**Historical held-out test MAE by feature set**
 
 | Feature set | SILS | Semantic Segmentation |
 |---|---:|---:|
@@ -151,7 +165,7 @@ The score models use ridge regression to predict deviations from an exercise-spe
 | Movement + timing | 0.582 | 0.626 |
 | Each camera + timing | 0.671 | 0.634 |
 
-**Movement + timing on the held-out test set**
+**Historical movement + timing on the held-out test set**
 
 | Metric | SILS | Semantic Segmentation |
 |---|---:|---:|

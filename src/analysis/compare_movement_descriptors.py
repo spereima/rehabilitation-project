@@ -8,10 +8,7 @@ import pandas as pd
 from scipy.signal import find_peaks
 
 
-RESULTS_ROOT = Path(
-    "/content/drive/MyDrive/rehabilitation-project-data"
-    "/cross_validation/output/ucophyrehab_final/test_results"
-)
+RESULTS_ROOT = Path(__file__).resolve().parents[2] / "results/cross_validation/test_evaluation"
 
 PREDICTION_FILES = {
     "sils": RESULTS_ROOT / "sils" / "all_predictions.csv",

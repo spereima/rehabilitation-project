@@ -27,7 +27,7 @@ CONFIG:
     type: identity
   normalization:
     function: zscore
-  split_path: data/splits/cross_validation/final_train.json
+  split_path: data/splits/full_final_v1/final_train.json
   split_name: final_train
 model:
   name: BaselineRGBModel
@@ -47,11 +47,82 @@ training:
 loss:
   loss: mse
 project:
-  name: ucophyrehab_final
+  name: ucophyrehab_final_full_dataset_v1
   run_name: semantic_segmentation_final
 validation:
   enabled: false
-  every_n_epochs: 10
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[train] Epoch 1: Loss=0.0265, MAE=3.052, RMSE=3.970
+[save] checkpoint -> output/ucophyrehab_final_full_dataset_v1/semantic_segmentation/final_train/semantic_segmentation_final/checkpoints/epoch_1.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: semantic_segmentation
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/full_final_v1/final_train.json
+  split_name: final_train
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 3
+  batch_size: 16
+  num_workers: 2
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 1
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_final_full_dataset_v1
+  run_name: semantic_segmentation_final
+validation:
+  enabled: false
+  every_n_epochs: 1
 metrics:
 - mae
 - rmse
@@ -68,8 +139,78 @@ experiment: {}
 
 Using device: cuda
 Resuming from epoch 2
-[train] Epoch 2: Loss=0.0080, MAE=1.931, RMSE=2.504
-[save] checkpoint -> output/ucophyrehab_final/semantic_segmentation/final_train/semantic_segmentation_final/checkpoints/epoch_2.pth
-[train] Epoch 3: Loss=0.0054, MAE=1.608, RMSE=2.077
-[save] checkpoint -> output/ucophyrehab_final/semantic_segmentation/final_train/semantic_segmentation_final/checkpoints/epoch_3.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: semantic_segmentation
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/full_final_v1/final_train.json
+  split_name: final_train
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 3
+  batch_size: 16
+  num_workers: 2
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 1
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_final_full_dataset_v1
+  run_name: semantic_segmentation_final
+validation:
+  enabled: false
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+Resuming from epoch 2
+[train] Epoch 2: Loss=0.0075, MAE=1.797, RMSE=2.354
+[save] checkpoint -> output/ucophyrehab_final_full_dataset_v1/semantic_segmentation/final_train/semantic_segmentation_final/checkpoints/epoch_2.pth
+[train] Epoch 3: Loss=0.0055, MAE=1.554, RMSE=2.032
+[save] checkpoint -> output/ucophyrehab_final_full_dataset_v1/semantic_segmentation/final_train/semantic_segmentation_final/checkpoints/epoch_3.pth
 FINAL_FINISHED
