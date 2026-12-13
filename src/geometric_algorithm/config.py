@@ -13,10 +13,21 @@ SAVE_EVERY = 90
 
 SKIP_S = 3.5
 REPETITION_START_S = 0.0
+REP_SIGNAL = {'leg': 'knee_angle_smooth', 'arm': 'elbow_angle_smooth'}
+REP_MAX_GAP_S = 1.0
+REP_PRE_SMOOTH_S = 0.3
+REP_PERIOD_RANGE_S = (0.6, 25.0)
+REP_FIRST_PEAK_RATIO = 0.5
+REP_MIN_AMPLITUDE = 8.0
+REP_SMOOTH_FRAC = 0.2
+REP_PROMINENCE = 0.2
+REP_DISTANCE_FRAC = 0.7
 WINDOW_S = 5.0
 BASELINE_S = (3.5, 4.5)
 
-TORSO_LIMIT = 10.0
+TORSO_SHIFT_LIMIT = 0.05
+TORSO_MIN_CHANGE_S = 1.0
+TORSO_SMOOTH_FRAMES = 9
 COLOR_TOLERANCE = 9
 MIN_AREA = 30
 MIN_COVERAGE = 0.20
@@ -25,6 +36,7 @@ MAX_GAP_FRAMES = 2
 MAX_JUMP_REL_SCALE = 0.20
 ANGLE_JUMP_DEG = 30
 REQUIRE_CONSENSUS_EVIDENCE = False
+LEG_SIDE_RATIO = 0.7
 
 DEFAULT_WEIGHT = 0.7
 WEIGHTS = [round(i / 10, 1) for i in range(5, 11)]
@@ -42,6 +54,24 @@ POINTS = tuple(dict.fromkeys(joint for chain in CHAINS.values() for joint in cha
 
 SEGMENT_OF = {'hip': 'thigh', 'knee': 'thigh+shin', 'ankle': 'shin+foot', 'toe': 'foot', 'shoulder': 'upper_arm', 'elbow': 'upper_arm+lower_arm',
     'wrist': 'lower_arm+hand', 'hand': 'hand', 'torso_top': 'torso', 'torso_bottom': 'torso'}
+
+TRAIN_SUBJECTS = [16, 12, 9, 26, 19, 6, 5, 10, 15, 22, 11, 18, 1, 14, 24, 13, 2, 17, 25, 4, 21]
+TEST_SUBJECTS = [7, 8, 23, 0, 3, 20]
+
+TARGET = {'01': ('left', 'knee'), '02': ('left', 'knee'), '03': ('left', 'knee'), '04': ('left', 'knee'),
+    '05': ('right', 'knee'), '06': ('right', 'knee'), '07': ('right', 'knee'), '08': ('right', 'knee'),
+    '09': ('left', 'elbow'), '10': ('left', 'elbow'), '11': ('left', 'elbow'), '12': ('left', 'elbow'),
+    '13': ('right', 'elbow'), '14': ('right', 'elbow'), '15': ('right', 'elbow'), '16': ('right', 'elbow')}
+
+HYBRID_RULE = {'knee': ('points', 'avg'), 'elbow': ('avg', 'avg')}
+HYBRID_MIN_ELONGATION = 7.0
+PROXIMAL_OFFSET = {'hip': ('knee', 0.165, 0.151), 'shoulder': ('elbow', -0.168, -0.156)}
+
+CORRECTION_FILE = Path(__file__).resolve().parent / 'correction_params.json'
+GT_JSON = Path(os.getenv('REHAB_GT_JSON', ROOT / 'dataset_check' / 'dataset_3d_with_angles.json'))
+FUSION_POWER = 2.0
+FUSION_MIN_COVERAGE = 0.5
+ROM_RELIABILITY = (0.25, 0.5)
 
 EXPECTED = {'01': ('leg', {'left'}), '02': ('leg', {'left', 'right'}), '03': ('leg', {'left'}), '04': ('leg', {'left'}), '05': ('leg', {'right'}),
     '06': ('leg', {'left', 'right'}), '07': ('leg', {'right'}), '08': ('leg', {'right'}), '09': ('arm', {'left', 'right'}), '10': ('arm', {'left', 'right'}),

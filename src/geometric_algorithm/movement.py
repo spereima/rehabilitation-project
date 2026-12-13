@@ -1,9 +1,10 @@
 
 import numpy as np
+import pandas as pd
 from tracking import coords
 from collections import Counter
-from config import REQUIRE_CONSENSUS_EVIDENCE
-from config import (SKIP_S, WINDOW_S, MIN_COVERAGE, MIN_MOTION, BASELINE_S, TORSO_LIMIT)
+from config import REQUIRE_CONSENSUS_EVIDENCE, LEG_SIDE_RATIO
+from config import (SKIP_S, WINDOW_S, MIN_COVERAGE, MIN_MOTION, BASELINE_S, TORSO_SHIFT_LIMIT, TORSO_SMOOTH_FRAMES, TORSO_MIN_CHANGE_S)
 
 
 def motion_scores(df):
@@ -76,6 +77,59 @@ def vote_rescue(items):
     return common
 
 
+def foot_spread(df):
+    out = {}
+    for side in ('left', 'right'):
+        d = df[df.side == side].drop_duplicates('frame')
+        if 'foot_cx' not in d:
+            return out
+        centre = (coords(d, 'torso_top') + coords(d, 'torso_bottom')) / 2
+        v = (d[['foot_cx', 'foot_cy']].to_numpy(float) - centre) / np.nanmedian(d.body_scale.to_numpy(float))
+        ok = np.isfinite(v).all(1)
+        out[side] = float(np.linalg.norm(np.quantile(v[ok], .9, 0) - np.quantile(v[ok], .1, 0))) if ok.sum() >= 30 else np.nan
+    return out
+
+
+def leg_sides(items, common):
+    limbs = Counter(limb for item in items for _, limb in (common or item['local']))
+    if not limbs or limbs.most_common(1)[0][0] != 'leg':
+        return common
+    spread = pd.DataFrame([foot_spread(item['df']) for item in items]).median()
+    if spread.empty or not spread.notna().any():
+        return common
+    top = spread.idxmax()
+    return {(side, 'leg') for side in spread.index if side == top or spread[side] >= LEG_SIDE_RATIO * spread[top]}
+
+
+def torso_shift(df):
+    frames = df.drop_duplicates('frame').sort_values('frame')
+    if 'head_cx' not in frames:
+        return pd.Series(np.nan, index=frames.frame.to_numpy())
+    t = frames.time_s.to_numpy(float)
+    m = (t >= BASELINE_S[0]) & (t < BASELINE_S[1])
+    scale = np.nanmedian(frames.body_scale.to_numpy(float))
+    shift = np.zeros(len(frames))
+    for name in ('torso', 'head'):
+        p = frames[[name + '_cx', name + '_cy']].rolling(TORSO_SMOOTH_FRAMES, center=True, min_periods=1).median().to_numpy(float)
+        ref = np.nanmedian(p[m], axis=0) if np.isfinite(p[m]).all(1).any() else np.full(2, np.nan)
+        shift += np.linalg.norm(p - ref, axis=1) / scale / 2
+    return pd.Series(shift, index=frames.frame.to_numpy())
+
+
+def frame_rate(df):
+    t = df.drop_duplicates('frame').sort_values('frame').time_s.to_numpy(float)
+    return 1 / np.median(np.diff(t)) if len(t) > 1 else np.nan
+
+
+def torso_status(shift, fps):
+    shift = pd.Series(shift, dtype=float)
+    over = (shift > TORSO_SHIFT_LIMIT).to_numpy()
+    run = np.cumsum(np.r_[True, over[1:] != over[:-1]]) if len(over) else np.array([], int)
+    length = np.bincount(run)[run] if len(over) else np.array([], int)
+    changed = over & (length >= (int(round(TORSO_MIN_CHANGE_S * fps)) if np.isfinite(fps) else 1))
+    return np.select([shift.isna().to_numpy(), ~changed], ['UNKNOWN', 'STABLE'], default='CHANGED')
+
+
 def annotate(df, item, common):
     df = df.copy()
     local, scores = item['local'], item['scores']
@@ -118,7 +172,9 @@ def annotate(df, item, common):
     baseline = float(ref.median()) if len(ref) >= 5 else np.nan
     df['torso_reference'] = baseline
     df['torso_change'] = (df.torso_tilt_signed - baseline).abs()
-    df['torso_status'] = np.select([df.torso_change.isna(), df.torso_change <= TORSO_LIMIT], ['UNKNOWN', 'STABLE'], default='CHANGED')
+    shift = torso_shift(df)
+    df['torso_shift'] = df.frame.map(shift)
+    df['torso_status'] = df.frame.map(pd.Series(torso_status(shift, frame_rate(df)), index=shift.index))
     return df, chosen
 
 

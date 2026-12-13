@@ -2,7 +2,9 @@ import cv2
 import numpy as np
 from scipy.spatial import cKDTree
 from config import MIN_AREA, SEGMENT_OF
-from segmentation import mask_components, axis_ends
+from segmentation import mask_components, axis_ends, axis_info
+
+AXIS_SEGMENTS = ('thigh', 'shin', 'foot', 'upper_arm', 'lower_arm')
 
 def opposite_endpoint(mask, near, offset=(0, 0)):
     pair = axis_ends(mask, offset)
@@ -44,6 +46,10 @@ def extract_frame(frame):
     limit = float(np.clip(.25 * scale, 10, 65))
     usable = {name: int(cv2.countNonZero(mask)) for name, mask in masks.items()}
     contours, result = {}, []
+    centres = {}
+    for name in ('torso', 'head'):
+        info = axis_info(masks[name], offset) if usable[name] >= MIN_AREA else None
+        centres[name] = info[0] if info is not None else (np.nan, np.nan)
 
     def outline(name):
         if name not in contours:
@@ -70,9 +76,18 @@ def extract_frame(frame):
             out[f'{part}_usable_pixels'] = usable[s(part)]
 
         out['torso_pixels'] = count['torso']
+        for name, (cx, cy) in centres.items():
+            out[name + '_cx'], out[name + '_cy'] = float(cx), float(cy)
 
         for name, dist in (('knee', kd), ('ankle', ad), ('elbow', ed), ('wrist', wd)):
             out[name + '_junction_gap_px'] = dist
+
+        for part in AXIS_SEGMENTS:
+            info = axis_info(m[part], offset) if usable[s(part)] >= MIN_AREA else None
+            mu, axis, elongation = info if info is not None else ((np.nan, np.nan), (np.nan, np.nan), np.nan)
+            out[part + '_cx'], out[part + '_cy'] = float(mu[0]), float(mu[1])
+            out[part + '_axis_x'], out[part + '_axis_y'] = float(axis[0]), float(axis[1])
+            out[part + '_elongation'] = float(elongation)
 
         for name, pos in positions.items():
             missing = [p for p in SEGMENT_OF[name].split('+') if (count['torso'] if p == 'torso' else count[f'{side}_{p}']) < MIN_AREA]

@@ -1,4 +1,3 @@
-
 import json
 import os
 from queue import Empty
@@ -9,13 +8,14 @@ from multiprocessing import Manager
 from concurrent.futures import ProcessPoolExecutor
 from results import make_summary
 from pipeline import process_video
-from movement import motion_scores, local_choice, vote_rescue, annotate, with_weight
-from config import (BASE, OUTPUT as SOURCE_OUTPUT, CAMERAS, WORKERS, SAVE_IMAGES, DEFAULT_WEIGHT, COLOR_TOLERANCE, MIN_AREA,
+from repetitions import video_signals, exercise_period, video_repetitions
+from movement import motion_scores, local_choice, vote_rescue, annotate, with_weight, leg_sides, torso_status, frame_rate
+from config import (BASE, OUTPUT as SOURCE_OUTPUT, CORRECTION_FILE, CAMERAS, WORKERS, SAVE_IMAGES, DEFAULT_WEIGHT, COLOR_TOLERANCE, MIN_AREA,
     MAX_JUMP_REL_SCALE, MAX_GAP_FRAMES, ANGLE_JUMP_DEG, SKIP_S, WINDOW_S, BASELINE_S, COLORS, SUBJECTS, EXERCISES)
 
 OUTPUT = SOURCE_OUTPUT
-VERSION = 'v9_vote_rescue_1'
-GEOMETRY_VERSION = 'geometry_v8_threads_compare_1'
+VERSION = 'v15_trunk_duration_1'
+GEOMETRY_VERSION = 'geometry_v12_trunk_1'
 WEIGHT = DEFAULT_WEIGHT
 TRUST_LEGACY_CACHE = True
 ANGLES = {'leg': ('hip_angle_2d', 'knee_angle', 'ankle_angle'), 'arm': ('shoulder_angle_2d', 'elbow_angle', 'wrist_angle')}
@@ -68,7 +68,9 @@ def read_geometry(folder, source, video):
 
     if old_cache.exists() and (valid_cache(source, video) or TRUST_LEGACY_CACHE and not old_meta.exists()):
         try:
-            return pd.read_pickle(old_cache)
+            legacy = pd.read_pickle(old_cache)
+            if 'head_cx' in legacy.columns:
+                return legacy
         except (OSError, EOFError, ValueError):
             pass
 
@@ -130,15 +132,23 @@ def job(task):
         scores = with_weight(item['scores'], WEIGHT)
         weighted.append({**item, 'scores': scores, 'local': local_choice(scores)})
     common = vote_rescue(weighted) if len(weighted) >= 3 else set()
+    common = leg_sides(weighted, common)
+    annotated = [(item, *annotate(item['df'], item, common)) for item in weighted]
+    signals = [video_signals(df, chosen) for _, df, chosen in annotated]
+    period = exercise_period(signals)
+    trunk = pd.DataFrame({item['camera']: df.drop_duplicates('frame').set_index('frame').torso_shift for item, df, _ in annotated})
+    trunk['fused'] = trunk.median(axis=1)
+    trunk['status'] = torso_status(trunk.fused, frame_rate(annotated[0][1]))
+    (OUTPUT / 'trunk').mkdir(parents=True, exist_ok=True)
+    trunk.rename_axis('frame').to_csv(OUTPUT / 'trunk' / f'{subject}_{exercise}.csv')
 
-    for item in weighted:
+    for (item, df, chosen), (fps, video_signal) in zip(annotated, signals):
         cam, video = item['camera'], item['file']
         folder = OUTPUT / 'per_video' / f'{subject}_{exercise}_{cam}'
         if completed(folder):
             progress_queue.put(1)
             continue
 
-        df, chosen = annotate(item['df'], item, common)
         df['subject'], df['exercise'], df['camera'] = subject, exercise, cam
         summary, diagnostics = make_summary(df, chosen, subject, exercise, cam, item, common, images)
 
@@ -148,11 +158,12 @@ def job(task):
 
         summary['active_limbs_count'] = len(chosen)
         summary.update(calculate_rom(df, chosen))
+        summary.update(video_repetitions(fps, video_signal, period))
         df.to_csv(folder / 'frames.csv', index=False)
         save_csv([summary], folder / 'summary.csv')
         save_csv(diagnostics, folder / 'diagnostics.csv')
         (folder / 'done.json').write_text(json.dumps({
-            'ok': True, 'version': VERSION, 'weight': WEIGHT, 'save_images': SAVE_IMAGES, 'repetitions_enabled': False
+            'ok': True, 'version': VERSION, 'weight': WEIGHT, 'save_images': SAVE_IMAGES, 'repetitions_enabled': True
         }), encoding='utf-8')
         progress_queue.put(1)
 
@@ -181,9 +192,25 @@ def aggregate():
 
         output = OUTPUT / target
         if tables:
-            pd.concat(tables, ignore_index=True).to_csv(output, index=False)
+            table = pd.concat(tables, ignore_index=True)
+            table.to_csv(output, index=False)
+            if source == 'summary.csv' and 'repetitions' in table:
+                reps = table.groupby(['subject', 'exercise']).agg(repetitions=('repetitions', 'median'),
+                    cameras=('repetitions', 'count'), period_s=('repetition_period_s', 'first')).reset_index()
+                reps['repetitions'] = reps.repetitions.round()
+                reps.to_csv(OUTPUT / 'exercise_repetitions.csv', index=False)
         elif output.exists():
             output.unlink()
+
+    rows = []
+    for file in sorted((OUTPUT / 'trunk').glob('*.csv')) if (OUTPUT / 'trunk').exists() else []:
+        subject, exercise = file.stem.split('_')
+        status = pd.read_csv(file).status
+        known = status.ne('UNKNOWN')
+        rows.append({'subject': int(subject), 'exercise': exercise, 'frames': len(status), 'coverage_pct': round(100 * known.mean(), 1),
+            'torso_stable_pct': round(100 * status[known].eq('STABLE').mean(), 1) if known.any() else np.nan})
+    if rows:
+        pd.DataFrame(rows).to_csv(OUTPUT / 'exercise_trunk.csv', index=False)
 
 
 def main():
@@ -228,6 +255,9 @@ def main():
                         break
 
     aggregate()
+    if CORRECTION_FILE.exists():
+        from correction import fuse_all
+        print('Fused (corrected 5-camera angle):', fuse_all(OUTPUT), 'subject/exercise pairs ->', OUTPUT / 'fused')
     print('Finished:', OUTPUT)
     print('Summary:', counts)
 

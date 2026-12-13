@@ -1,151 +1,94 @@
 import numpy as np
 import pandas as pd
-from smoothness import smoothness
-from config import REPETITION_START_S
-from scipy.signal import find_peaks, savgol_filter
+from config import (REP_SIGNAL, REP_MAX_GAP_S, REP_PRE_SMOOTH_S, REP_PERIOD_RANGE_S, REP_FIRST_PEAK_RATIO,
+    REP_MIN_AMPLITUDE, REP_SMOOTH_FRAC, REP_PROMINENCE, REP_DISTANCE_FRAC)
+from scipy.signal import find_peaks, savgol_filter, medfilt
 
-def count_repetitions(df, chosen, subj, exercise, camera):
-    rows = []
+
+def amplitude(y):
+    return float(np.percentile(y, 95) - np.percentile(y, 5))
+
+
+def rep_signal(raw, fps):
+    x = pd.Series(raw, dtype=float).interpolate(limit=int(REP_MAX_GAP_S * fps), limit_area='inside')
+    idx = np.flatnonzero(x.notna().to_numpy())
+    if len(idx) < 3 * fps:
+        return None, 0
+    return x.iloc[idx[0]:idx[-1] + 1].interpolate().to_numpy(float), int(idx[0])
+
+
+def video_signals(df, chosen):
     ts = df.drop_duplicates('frame').sort_values('frame').time_s.to_numpy(float)
-    dt = np.median(np.diff(ts)) if len(ts) > 1 else np.nan
-    if not np.isfinite(dt) or dt <= 0:
-        return rows
-
-    fps = 1 / dt
+    fps = 1 / np.median(np.diff(ts)) if len(ts) > 1 else np.nan
+    signals = []
+    if not np.isfinite(fps) or fps <= 0:
+        return fps, signals
     for side, limb in sorted(chosen):
-        data = df[(df.side == side) & (df.time_s >= REPETITION_START_S)].sort_values('frame')
-
-        if len(data) < max(20, round(2 * fps)):
+        column = REP_SIGNAL.get(limb)
+        data = df[df.side == side].sort_values('frame')
+        if column not in data:
             continue
-        candidates = (('knee_angle', 'hip_angle_2d', 'ankle_angle') if limb == 'leg' else ('elbow_angle', 'shoulder_angle_2d', 'wrist_angle'))
-        best = None
-
-        for name in candidates:
-            column = name + '_smooth'
-
-            if column not in data:
-                continue
-            raw = data[column].to_numpy(float)
-            coverage = np.isfinite(raw).mean()
-            if coverage < 0.45:
-                continue
-
-            valid = raw[np.isfinite(raw)]
-            span = np.percentile(valid, 90) - np.percentile(valid, 10)
-            quality = span * coverage
-            if best is None or quality > best[0]:
-                best = (quality, name, raw)
-        if best is None or best[0] < 8:
+        raw = data[column].to_numpy(float)
+        y, start = rep_signal(raw, fps)
+        if y is None:
             continue
+        signals.append({'side': side, 'limb': limb, 'y': y, 'time_s': data.time_s.to_numpy(float)[start:start + len(y)],
+            'quality': amplitude(y) * np.isfinite(raw).mean()})
+    return fps, signals
 
-        _, angle_name, raw = best
-        x = pd.Series(raw).interpolate(limit=max(2, round(0.25 * fps)), limit_direction='both', limit_area='inside')
 
-        present = x.notna().to_numpy()
-        boundaries = np.r_[0, np.where(np.diff(present.astype(int)) != 0)[0] + 1, len(x)]
-        count = 0
-        times = data.time_s.to_numpy(float)
+def autocorrelation(y, fps):
+    k = int(REP_PRE_SMOOTH_S * fps) | 1
+    z = medfilt(y, k) if 3 <= k < len(y) else y
+    z = z - z.mean()
+    f = np.fft.rfft(z, 2 * len(z))
+    ac = np.fft.irfft(f * np.conj(f))[:len(z)]
+    return ac / ac[0] if ac[0] > 0 else None
 
-        for start, stop in zip(boundaries[:-1], boundaries[1:]):
-            if not present[start] or stop - start < round(2 * fps):
+
+def exercise_period(videos):
+    acs, fps = [], None
+    for rate, signals in videos:
+        for s in signals:
+            if s['quality'] < REP_MIN_AMPLITUDE:
                 continue
-            y = x.iloc[start:stop].to_numpy(float)
-            window = max(5, round(0.55 * fps) | 1)
-            window = min(window, len(y) if len(y) % 2 else len(y) - 1)
-            if window >= 5:
-                y = savgol_filter(y, window, 2)
-            span = np.percentile(y, 90) - np.percentile(y, 10)
-            prominence = max(6.0, 0.30 * span)
-
-            if span < 9:
-                continue
-            gap = max(3, round(1.7 * fps))
-            high, _ = find_peaks(y, prominence=prominence, distance=gap)
-            low, _ = find_peaks(-y, prominence=prominence, distance=gap)
-
-            for edge in (0, len(y) - 1):
-                if y[edge] <= np.percentile(y, 15) + 4:
-                    low = np.unique(np.r_[low, edge])
-                if y[edge] >= np.percentile(y, 85) - 4:
-                    high = np.unique(np.r_[high, edge])
-            options = []
-            for troughs, peaks, direction in ((low, high, 'extension'), (high, low, 'flexion')):
-                cycles = []
-
-                for a, b in zip(troughs[:-1], troughs[1:]):
-                    middle = peaks[(peaks > a) & (peaks < b)]
-
-                    if not len(middle):
-                        continue
-                    peak = middle[np.argmax(np.abs(y[middle] - y[a]))]
-                    amplitude = float(max(y[a:b + 1]) - min(y[a:b + 1]))
-                    if amplitude < max(10.0, 0.35 * span):
-                        continue
-                    if abs(y[a] - y[b]) > max(12.0, 0.4 * amplitude):
-                        continue
-                    if (b - a) / fps < 2.0:
-                        continue
-                    cycles.append((a, b, amplitude, direction))
-
-                options.append(cycles)
-            selected = max(options,key=lambda cycles: (len(cycles), sum(c[2] for c in cycles)))
-
-            for a, b, amplitude, direction in selected:
-                count += 1
-                rows.append({'subject': subj, 'exercise': exercise, 'camera': camera, 'side': side, 'limb': limb, 'repetition': count,
-                    'angle_source': angle_name, 'start_s': round(float(times[start + a]), 3), 'end_s': round(float(times[start + b]), 3),
-                    'amplitude_deg': round(amplitude, 2), 'smoothness_rms_accel': round(float(smoothness(y[a:b + 1], fps)), 2),'movement_type': direction})
-    return rows
+            ac = autocorrelation(s['y'], rate)
+            if ac is not None:
+                acs.append(ac)
+                fps = fps or rate
+    if not acs:
+        return None
+    n = min(len(a) for a in acs)
+    mean = sum(a[:n] for a in acs) / len(acs)
+    lo, hi = int(REP_PERIOD_RANGE_S[0] * fps), min(int(REP_PERIOD_RANGE_S[1] * fps), n - 1)
+    if hi <= lo + 2:
+        return None
+    seg = mean[lo:hi]
+    peaks, _ = find_peaks(seg)
+    peaks = peaks[seg[peaks] > 0]
+    if not len(peaks):
+        return None
+    good = peaks[seg[peaks] >= REP_FIRST_PEAK_RATIO * seg[peaks].max()]
+    return float((good[0] + lo) / fps)
 
 
-def overlap(a, b):
-    start = max(a['start_s'], b['start_s'])
-    end = min(a['end_s'], b['end_s'])
-    duration = min(a['end_s'] - a['start_s'], b['end_s'] - b['start_s'])
-    return max(0, end - start) / duration if duration > 0 else 0
+def count_cycles(y, fps, period):
+    amp = amplitude(y)
+    if amp < REP_MIN_AMPLITUDE or not period:
+        return np.array([], dtype=int)
+    w = int(max(5, REP_SMOOTH_FRAC * period * fps)) | 1
+    if w < len(y):
+        y = savgol_filter(y, w, 2)
+    rest = np.median(y[:max(3, int(fps))])
+    sign = 1.0 if np.median(y) >= rest else -1.0
+    peaks, _ = find_peaks(sign * y, prominence=REP_PROMINENCE * amp, distance=max(3, int(REP_DISTANCE_FRAC * period * fps)))
+    return peaks
 
 
-def count_exercise_repetitions(reps, chosen, subj, exercise, camera):
-    rows = []
-    def add(a, b=None):
-        both = b is not None
-        rows.append({'subject': subj, 'exercise': exercise, 'camera': camera, 'repetition': 0, 'start_s': round(min(a['start_s'], b['start_s']) if both else a['start_s'], 3),
-            'end_s': round(max(a['end_s'], b['end_s']) if both else a['end_s'], 3), 'left_detected': (both or a['side'] == 'left'),
-            'right_detected': (both or a['side'] == 'right'), 'confidence': ('both_limbs' if both else 'one_limb_only')})
-    if not reps:
-        return rows
-
-    reps = [r for r in reps if (r['side'], r['limb']) in chosen]
-    left = sorted([r for r in reps if r['side'] == 'left'], key=lambda r: r['start_s'])
-    right = sorted([r for r in reps if r['side'] == 'right'], key=lambda r: r['start_s'])
-    candidates = []
-
-    for i, a in enumerate(left):
-        for j, b in enumerate(right):
-            if a['limb'] != b['limb']:
-                continue
-            score = overlap(a, b)
-            if score >= 0.35:
-                candidates.append((score, i, j))
-    used_left = set()
-    used_right = set()
-
-    for score, i, j in sorted(candidates, reverse=True):
-        if i in used_left or j in used_right:
-            continue
-        used_left.add(i)
-        used_right.add(j)
-        add(left[i], right[j])
-
-    for side_reps, used in ((left, used_left), (right, used_right)):
-        for i, rep in enumerate(side_reps):
-            if i in used:
-                continue
-            matched_duplicate = any(row['confidence'] == 'both_limbs' and overlap(rep, row) >= 0.65 for row in rows)
-            if not matched_duplicate:
-                add(rep)
-    rows.sort(key=lambda r: r['start_s'])
-
-    for i, row in enumerate(rows, 1):
-        row['repetition'] = i
-    return rows
+def video_repetitions(fps, signals, period):
+    if not signals:
+        return {'repetitions': np.nan, 'repetition_side': None, 'repetition_period_s': period, 'repetition_times_s': ''}
+    best = max(signals, key=lambda s: s['quality'])
+    peaks = count_cycles(best['y'], fps, period)
+    return {'repetitions': int(len(peaks)), 'repetition_side': best['side'], 'repetition_period_s': round(period, 3) if period else np.nan,
+        'repetition_times_s': ' '.join(f'{t:.2f}' for t in best['time_s'][peaks])}

@@ -1,7 +1,67 @@
 import numpy as np
 import pandas as pd
-from config import (TRIPLES, CHAINS, POINTS, ANGLE_JUMP_DEG)
+from config import (TRIPLES, CHAINS, POINTS, ANGLE_JUMP_DEG, HYBRID_RULE, HYBRID_MIN_ELONGATION, PROXIMAL_OFFSET)
 from tracking import coords
+
+HYBRID = {'knee': ('hip', 'knee', 'ankle', 'thigh', 'shin'), 'elbow': ('shoulder', 'elbow', 'wrist', 'upper_arm', 'lower_arm')}
+
+
+def unit(v):
+    with np.errstate(invalid='ignore', divide='ignore'):
+        return v / np.linalg.norm(v, axis=1, keepdims=True)
+
+
+def segment_direction(points_dir, axis_dir, elongation, how):
+    if how == 'points':
+        out = points_dir.copy()
+    elif how in ('axis', 'avg'):
+        out = axis_dir.copy() if how == 'axis' else unit(np.nan_to_num(points_dir) + np.nan_to_num(axis_dir))
+        out[~np.isfinite(points_dir).all(1) & ~np.isfinite(axis_dir).all(1)] = np.nan
+        short = elongation < HYBRID_MIN_ELONGATION
+        out[short] = points_dir[short]
+    else:
+        raise ValueError(how)
+    missing = ~np.isfinite(out).all(1)
+    has_points = np.isfinite(points_dir[missing]).all(1, keepdims=True)
+    out[missing] = np.where(has_points, points_dir[missing], axis_dir[missing])
+    return out
+
+
+def hybrid_angles(df):
+    for joint, (root, mid, tip, seg_a, seg_b) in HYBRID.items():
+        if seg_a + '_axis_x' not in df.columns:
+            continue
+        ca = df[[seg_a + '_cx', seg_a + '_cy']].to_numpy(float)
+        cb = df[[seg_b + '_cx', seg_b + '_cy']].to_numpy(float)
+        da = df[[seg_a + '_axis_x', seg_a + '_axis_y']].to_numpy(float)
+        db = df[[seg_b + '_axis_x', seg_b + '_axis_y']].to_numpy(float)
+        da = da * np.sign(np.sum((ca - cb) * da, 1, keepdims=True))
+        db = db * np.sign(np.sum((cb - ca) * db, 1, keepdims=True))
+        pj = coords(df, mid)
+        pa, pb = unit(coords(df, root) - pj), unit(coords(df, tip) - pj)
+        da = np.where(np.sum(da * pa, 1, keepdims=True) < 0, -da, da)
+        db = np.where(np.sum(db * pb, 1, keepdims=True) < 0, -db, db)
+        how_a, how_b = HYBRID_RULE[joint]
+        u = segment_direction(pa, da, df[seg_a + '_elongation'].to_numpy(float), how_a)
+        v = segment_direction(pb, db, df[seg_b + '_elongation'].to_numpy(float), how_b)
+        values = np.degrees(np.arccos(np.clip(np.sum(u * v, 1), -1, 1)))
+        smooth = pd.Series(values).rolling(5, center=True, min_periods=1).median().to_numpy()
+        smooth[~np.isfinite(values)] = np.nan
+        df[joint + '_angle_hybrid'] = values
+        df[joint + '_angle_hybrid_smooth'] = smooth
+    return df
+
+def corrected_proximal(df):
+    centre = (coords(df, 'torso_top') + coords(df, 'torso_bottom')) / 2
+    for point, (joint, along, across) in PROXIMAL_OFFSET.items():
+        p, j = coords(df, point), coords(df, joint)
+        u = unit(p - j)
+        n = np.c_[-u[:, 1], u[:, 0]]
+        n *= np.nan_to_num(np.sign(np.sum((centre - p) * n, 1, keepdims=True)))
+        q = p + np.linalg.norm(p - j, axis=1, keepdims=True) * (along * u + across * n)
+        df[point + '_corrected_x'], df[point + '_corrected_y'] = q[:, 0], q[:, 1]
+    return df
+
 
 def geometry(df):
     df = df.copy()
@@ -74,4 +134,4 @@ def angles_and_diagnostics(df, fps):
     df['status'] = np.select([df.leg_valid, df.arm_valid], ['ok', 'arm_ok'], default='partial')
     empty = df[[j + '_x' for j in POINTS if not j.startswith('torso')]].isna().all(axis=1)
     df.loc[empty, 'status'] = 'no_parts'
-    return df
+    return corrected_proximal(hybrid_angles(df))

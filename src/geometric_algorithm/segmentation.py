@@ -1,4 +1,3 @@
-
 import cv2
 import numpy as np
 from config import COLORS, COLOR_TOLERANCE, MIN_AREA
@@ -81,6 +80,20 @@ def pixels(mask, offset=(0, 0)):
 def centroid(mask, offset=(0, 0)):
     p = pixels(mask, offset)
     return p.mean(axis=0) if len(p) >= MIN_AREA else None
+
+
+def axis_info(mask, offset=(0, 0)):
+    p = pixels(mask, offset)
+    if len(p) < MIN_AREA:
+        return None
+
+    mu = p.mean(axis=0)
+    _, eigenvectors = cv2.PCACompute(p.astype(np.float32), mean=np.array([mu], np.float32), maxComponents=1)
+    axis = eigenvectors[0].astype(float)
+    t = (p - mu) @ axis
+    width = float(((p - mu) @ np.array([-axis[1], axis[0]])).std())
+    length = float(np.quantile(t, .95) - np.quantile(t, .05))
+    return mu, axis, length / max(width, 1e-6)
 
 
 def axis_ends(mask, offset=(0, 0)):
