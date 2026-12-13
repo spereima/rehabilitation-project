@@ -8,3 +8,4 @@ amp: true
 grad_clip: 1.0
 device: "cuda"      # "cuda" | "cpu"
 checkpoint_save_every: 10  # epochs
+checkpoint_save_every_batches: 0  # opt in to resumable batch checkpoints

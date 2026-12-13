@@ -94,21 +94,24 @@ def main(cfg: DictConfig):
         os.makedirs(out_path, exist_ok=True)
         out_csv = os.path.join(out_path, f"{os.path.splitext(cfg.data.split_name)[0]}_{active_split}.csv")
 
+        # Leave legacy manifest generation alone; batch-resumable runs need
+        # identical row order even when the filesystem enumerates differently.
+        stable = int(cfg.training.get("checkpoint_save_every_batches", 0)) > 0
         rows, missed = [], 0
-        for subj in _safe_listdir(root):
+        for subj in _safe_listdir(root, stable):
             if subj not in allowed_subjects:
                 continue
 
             folder_key = map_subject(subj, cfg)
             d_subj = os.path.join(root, subj)
 
-            for ex in _safe_listdir(d_subj):
+            for ex in _safe_listdir(d_subj, stable):
                 # filtra por ejercicios si inc_ex está definido
                 if inc_ex is not None and ex not in inc_ex:
                     continue
                 d_ex = os.path.join(d_subj, ex)
 
-                for cam in _safe_listdir(d_ex):
+                for cam in _safe_listdir(d_ex, stable):
                     # filtra por cámaras si inc_cam está definido
                     if inc_cam is not None and cam not in inc_cam:
                         continue
@@ -170,9 +173,10 @@ def main(cfg: DictConfig):
         print(f"[manifest] wrote {len(rows)} rows to {out_csv} (missed {missed})")
         print("Done.")
 
-def _safe_listdir(path):
+def _safe_listdir(path, stable=False):
     try:
-        return [d for d in os.listdir(path) if os.path.isdir(os.path.join(path, d))]
+        entries = [d for d in os.listdir(path) if os.path.isdir(os.path.join(path, d))]
+        return sorted(entries) if stable else entries
     except FileNotFoundError:
         return []
 

@@ -1,20 +1,21 @@
 # train.py
 import os
-import sys
-import pandas as pd
+from contextlib import redirect_stdout
 import json
 from omegaconf import DictConfig, OmegaConf
 import hydra
 import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
-import torchvision.models as tvm
 from tqdm import tqdm
 
 from src.utils.common import set_all_seeds
+from src.utils.batch_checkpoint import (
+    check_fingerprint, clear_batch, epoch_loader, fingerprint, restore_rng,
+    rng_state, save_checkpoint, select_checkpoint, validate_batch,
+)
 from src.models import get_model
 from src.loss import get_loss
-from src.metric import get_metric
 from src.data.sils_folder_dataset import SilsFolderDataset  # dataset que carga desde CSVs
 from src.data.rgb_folder_dataset import RGBFolderDataset
 from src.logging.tensorboard_logger import TBLogger
@@ -31,14 +32,16 @@ def rmse(y, yhat):
 # ───────────────────────────── Entrenamiento ─────────────────────────────
 @hydra.main(config_path="../../conf", config_name="default", version_base="1.3")
 def main(cfg: DictConfig):
-    # Build logs folder and create train_log.txt file
-    train_log_path = os.path.join("output", cfg.project.name, cfg.data.modality, cfg.data.split_name, cfg.project.run_name, "logs")
-    train_log_file = os.path.join(train_log_path, "train_log.txt")
-    os.makedirs(train_log_path, exist_ok=True)
-    # Open train_log.txt file
-    sys.stdout = open(train_log_file, "a")
+    log_dir = os.path.join("output", cfg.project.name, cfg.data.modality,
+                           cfg.data.split_name, cfg.project.run_name, "logs")
+    os.makedirs(log_dir, exist_ok=True)
+    with open(os.path.join(log_dir, "train_log.txt"), "a", buffering=1) as log:
+        with redirect_stdout(log):
+            train(cfg)
 
-    # Print config on screen and log file
+
+def train(cfg):
+    # Print the config to the run log
     print("CONFIG:\n", OmegaConf.to_yaml(cfg))
     
     set_all_seeds(cfg.training.seed)
@@ -101,121 +104,106 @@ def main(cfg: DictConfig):
     # Loss function
     loss_fn = get_loss(cfg.loss)
 
-    # Loop de entrenamiento
-    # best_val_mae = float("inf")
-    # for epoch in range(1, cfg.training.epochs + 1):
-    # best_val_mae = float("inf")
-    # start_epoch = 1
-
-    # patience = 3
-    # epochs_without_improvement = 0
-    # min_delta = 0.01
-
-    # checkpoint_path = os.path.join(
-    #     "output",
-    #     cfg.project.name,
-    #     cfg.data.modality,
-    #     cfg.data.split_name,
-    #     cfg.project.run_name,
-    #     "checkpoints",
-    #     "best.pth"
-    # )
-
-    # if os.path.exists(checkpoint_path):
-    #     checkpoint = torch.load(
-    #         checkpoint_path,
-    #         map_location=device,
-    #         weights_only=False
-    #     )
-
-    #     model.load_state_dict(checkpoint["model_state_dict"])
-    #     opt.load_state_dict(checkpoint["optimizer_state_dict"])
-    #     scaler.load_state_dict(checkpoint["scaler_state_dict"])
-
-    #     start_epoch = checkpoint["epoch"] + 1
-    #     best_val_mae = checkpoint["best_val_mae"]
-
-    #     print(f"Resuming training from epoch {start_epoch}")
-    
-    best_val_mae = float("inf")
-    start_epoch = 1
-
-    patience = 3
-    min_delta = 0.01
-    epochs_without_improvement = 0
-
     checkpoint_dir = os.path.join(
-        "output",
-        cfg.project.name,
-        cfg.data.modality,
-        cfg.data.split_name,
-        cfg.project.run_name,
-        "checkpoints"
+        "output", cfg.project.name, cfg.data.modality, cfg.data.split_name,
+        cfg.project.run_name, "checkpoints"
     )
-
     os.makedirs(checkpoint_dir, exist_ok=True)
+    last_checkpoint_path = os.path.join(checkpoint_dir, "last.pth")
+    batch_checkpoint_path = os.path.join(checkpoint_dir, "batch_last.pth")
+    batch_interval = int(cfg.training.get("checkpoint_save_every_batches", 0))
+    if batch_interval < 0:
+        raise ValueError("training.checkpoint_save_every_batches must be non-negative")
 
-    last_checkpoint_path = os.path.join(
-        checkpoint_dir, "last.pth"
-    )
+    n_batches = len(train_loader)
+    if not n_batches:
+        raise ValueError("The training manifest has no batches")
 
-    best_checkpoint_path = os.path.join(
-        checkpoint_dir, "best.pth"
-    )
+    best_val_mae = float("inf")
+    epochs_without_improvement = 0
+    patience, min_delta = 3, 0.01
+    start_epoch = 1
+    partial = None
+    checkpoint, checkpoint_source = select_checkpoint(
+        checkpoint_dir, cfg.training.epochs, legacy_archives=False)
+    # Operational settings may change without affecting today's deterministic
+    # datasets. Hash the ordered CSV bytes, not just the set of frame IDs.
+    inputs = None
+    if batch_interval or (checkpoint is not None and "fingerprint" in checkpoint):
+        critical = OmegaConf.to_container(cfg, resolve=True)
+        critical = {key: critical[key] for key in
+                    ("project", "data", "model", "loss", "training", "validation")}
+        for key in ("checkpoint_save_every_batches", "checkpoint_save_every", "num_workers"):
+            critical["training"].pop(key, None)
+        critical["trainer"] = "cv"
+        critical["actual_device"] = device.type
+        val_csv = os.path.join(csv_path, f"{cfg.data.split_name}_val.csv")
+        inputs = fingerprint(critical, train_csv, denorm_params_path,
+                             val_csv if cfg.validation.enabled else None)
 
-    if os.path.exists(last_checkpoint_path):
-        checkpoint = torch.load(
-            last_checkpoint_path,
-            map_location=device,
-            weights_only=False
-        )
+    if checkpoint is not None:
+        check_fingerprint(checkpoint, inputs)
+        is_batch = checkpoint.get("checkpoint_kind") == "batch"
+        if is_batch:
+            validate_batch(checkpoint, len(train_ds), n_batches)
+            if not batch_interval:
+                raise RuntimeError("Enable training.checkpoint_save_every_batches to resume the partial epoch.")
+        model.load_state_dict(checkpoint["model_state_dict"])
+        opt.load_state_dict(checkpoint["optimizer_state_dict"])
+        scaler.load_state_dict(checkpoint["scaler_state_dict"])
+        start_epoch = checkpoint["epoch"] + (not is_batch)
+        best_val_mae = checkpoint.get("best_val_mae", best_val_mae)
+        epochs_without_improvement = checkpoint.get("epochs_without_improvement", 0)
+        if "rng" in checkpoint:
+            restore_rng(checkpoint["rng"], device)
+        if is_batch:
+            partial = {key: checkpoint[key] for key in ("running", "completed_batches", "order")}
+            print(f"[resume] Epoch {start_epoch}, after batch {partial['completed_batches']}/{n_batches}")
+        else:
+            print(f"[resume] From epoch {start_epoch}")
+            if checkpoint.get("checkpoint_kind") == "epoch" and checkpoint_source.name != "last.pth":
+                # A crash between committing the archive and last.pth must not
+                # leave last.pth pointing at a previous epoch.
+                save_checkpoint(checkpoint, last_checkpoint_path)
+            clear_batch(batch_checkpoint_path)
+        del checkpoint
+    if epochs_without_improvement >= patience:
+        print("Early stopping already reached.")
+        print("CV_FINISHED")
+        return
 
-        model.load_state_dict(
-            checkpoint["model_state_dict"]
-        )
+    def training_state(epoch):
+        return {
+            "epoch": epoch,
+            "model_state_dict": model.state_dict(),
+            "optimizer_state_dict": opt.state_dict(),
+            "scaler_state_dict": scaler.state_dict(),
+        }
 
-        opt.load_state_dict(
-            checkpoint["optimizer_state_dict"]
-        )
-
-        scaler.load_state_dict(
-            checkpoint["scaler_state_dict"]
-        )
-
-        start_epoch = checkpoint["epoch"] + 1
-        best_val_mae = checkpoint["best_val_mae"]
-
-        epochs_without_improvement = checkpoint[
-            "epochs_without_improvement"
-        ]
-
-        print(
-            f"Resuming training from epoch {start_epoch}"
-        )
-
-        print(
-            f"Best validation MAE: {best_val_mae:.3f}"
-        )
-
-        print(
-            f"Epochs without improvement: "
-            f"{epochs_without_improvement}/{patience}"
-        )
-
-        if epochs_without_improvement >= patience:
-            print("Early stopping already reached.")
-            print("CV_FINISHED")
-            sys.stdout.flush()
-            sys.stdout.close()
-            sys.stdout = sys.__stdout__
-            return
+    def resume_state(epoch, kind):
+        return {
+            **training_state(epoch),
+            "checkpoint_kind": kind,
+            "fingerprint": inputs,
+            "rng": rng_state(device),
+            "best_val_mae": best_val_mae,
+            "epochs_without_improvement": epochs_without_improvement,
+        }
 
     for epoch in range(start_epoch, cfg.training.epochs + 1):
         model.train()
-        running = {"loss": 0.0, "mae": 0.0, "rmse": 0.0}
-        pbar = tqdm(train_loader, desc=f"Epoch {epoch}/{cfg.training.epochs}")
+        running = partial["running"].copy() if partial else {"loss": 0.0, "mae": 0.0, "rmse": 0.0}
+        completed = 0
+        loader = train_loader
+        if batch_interval:
+            loader, order, completed = epoch_loader(
+                train_ds, cfg.training.batch_size, cfg.training.num_workers, partial
+            )
+        partial = None
+        pbar = tqdm(loader, desc=f"Epoch {epoch}/{cfg.training.epochs}",
+                    total=n_batches, initial=completed)
 
-        for i, (x, y_norm, meta) in enumerate(pbar, start=1):
+        for i, (x, y_norm, meta) in enumerate(pbar, start=completed + 1):
             x = x.to(device)
             y = y_norm.to(device).float()   # target ya normalizado
 
@@ -257,8 +245,18 @@ def main(cfg: DictConfig):
                     "RMSE": f"{running['rmse']/i:.3f}",
                 })
         
+            if batch_interval and (i % batch_interval == 0 or i == n_batches):
+                save_checkpoint({
+                    **resume_state(epoch, "batch"),
+                    "completed_batches": i,
+                    "running": running.copy(),
+                    "order": order,
+                }, batch_checkpoint_path)
+                print(f"[batch] Epoch {epoch}/{cfg.training.epochs} Batch {i}/{n_batches}: "
+                      f"Loss={running['loss']/i:.4f}, MAE={running['mae']/i:.3f}, "
+                      f"RMSE={running['rmse']/i:.3f}; saved checkpoint -> {batch_checkpoint_path}")
+
         # Print train epoch results
-        n_batches = len(train_loader)
         print(f"[train] Epoch {epoch}: Loss={running['loss']/n_batches:.4f}, "
               f"MAE={running['mae']/n_batches:.3f}, RMSE={running['rmse']/n_batches:.3f}")
         
@@ -270,18 +268,12 @@ def main(cfg: DictConfig):
             }
             tb_logger.log_epoch(cfg, epoch, running['loss']/n_batches, metrics)
             
-        # Checkpoint saver
-        if epoch % cfg.training.checkpoint_save_every == 0 or epoch == cfg.training.epochs:
-            ckpt_path = os.path.join("output", cfg.project.name, cfg.data.modality, cfg.data.split_name, cfg.project.run_name, "checkpoints")
-            os.makedirs(ckpt_path, exist_ok=True)
-            ckpt_path = os.path.join(ckpt_path, f"epoch_{epoch}.pth")
-            torch.save({
-                "epoch": epoch,
-                "model_state_dict": model.state_dict(),
-                "optimizer_state_dict": opt.state_dict(),
-                "scaler_state_dict": scaler.state_dict(),
-            }, ckpt_path)
-            print(f"[save] checkpoint -> {ckpt_path}")
+        archive_epoch = (epoch % cfg.training.checkpoint_save_every == 0
+                         or epoch == cfg.training.epochs)
+        archive_path = os.path.join(checkpoint_dir, f"epoch_{epoch}.pth")
+        if archive_epoch and not batch_interval:
+            save_checkpoint(training_state(epoch), archive_path)
+            print(f"[save] checkpoint -> {archive_path}")
 
         # Validation
         if cfg.validation.enabled and (epoch % cfg.validation.every_n_epochs == 0 or epoch == cfg.training.epochs):
@@ -333,29 +325,14 @@ def main(cfg: DictConfig):
             print(f"[validation] Epoch {epoch}: Loss={val_running['loss']/n_val_batches:.4f}, "
                 f"MAE={current_val_mae:.3f}, RMSE={current_val_rmse:.3f}")
             # current_val_mae = val_running["mae"] / n_val_batches
-            
 
             if current_val_mae < best_val_mae - min_delta:
                 best_val_mae = current_val_mae
                 epochs_without_improvement = 0
 
-                best_ckpt_dir = os.path.join(
-                    "output",
-                    cfg.project.name,
-                    cfg.data.modality,
-                    cfg.data.split_name,
-                    cfg.project.run_name,
-                    "checkpoints"
-                )
-                os.makedirs(best_ckpt_dir, exist_ok=True)
-
-                best_ckpt_path = os.path.join(best_ckpt_dir, "best.pth")
-
-                torch.save({
-                    "epoch": epoch,
-                    "model_state_dict": model.state_dict(),
-                    "optimizer_state_dict": opt.state_dict(),
-                    "scaler_state_dict": scaler.state_dict(),
+                best_ckpt_path = os.path.join(checkpoint_dir, "best.pth")
+                save_checkpoint({
+                    **training_state(epoch),
                     "best_val_mae": best_val_mae,
                 }, best_ckpt_path)
 
@@ -367,21 +344,22 @@ def main(cfg: DictConfig):
                     f"[early stopping] No improvement: "
                     f"{epochs_without_improvement}/{patience}"
                 )
-        checkpoint = {
-            "epoch": epoch,
-            "model_state_dict": model.state_dict(),
-            "optimizer_state_dict": opt.state_dict(),
-            "scaler_state_dict": scaler.state_dict(),
-            "best_val_mae": best_val_mae,
-            "epochs_without_improvement": epochs_without_improvement,
-        }
-
-        temporary_path = last_checkpoint_path + ".tmp"
-
-        torch.save(checkpoint, temporary_path)
-        os.replace(temporary_path, last_checkpoint_path)
-
-        print(f"[save] last checkpoint -> {last_checkpoint_path}")
+        if batch_interval:
+            state = resume_state(epoch, "epoch")
+            if archive_epoch:
+                save_checkpoint(state, archive_path)
+                print(f"[save] checkpoint -> {archive_path}")
+            save_checkpoint(state, last_checkpoint_path)
+            del state
+            print(f"[save] last checkpoint -> {last_checkpoint_path}")
+            clear_batch(batch_checkpoint_path)
+        else:
+            save_checkpoint({
+                **training_state(epoch),
+                "best_val_mae": best_val_mae,
+                "epochs_without_improvement": epochs_without_improvement,
+            }, last_checkpoint_path)
+            print(f"[save] last checkpoint -> {last_checkpoint_path}")
 
         if cfg.validation.enabled and epochs_without_improvement >= patience:
             print(
@@ -390,12 +368,8 @@ def main(cfg: DictConfig):
             )
             break
 
-
-
     print("CV_FINISHED")
-    sys.stdout.flush()
-    sys.stdout.close()
-    sys.stdout = sys.__stdout__
+
 
 if __name__ == "__main__":
     main()
