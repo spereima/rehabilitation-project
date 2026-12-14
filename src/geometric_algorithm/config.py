@@ -22,6 +22,10 @@ REP_MIN_AMPLITUDE = 8.0
 REP_SMOOTH_FRAC = 0.2
 REP_PROMINENCE = 0.2
 REP_DISTANCE_FRAC = 0.7
+METRIC_SMOOTH_S = 0.7
+SPARC_CUTOFF_HZ = 10.0
+SPARC_AMPLITUDE = 0.05
+REP_MIN_COVERAGE = 0.8
 WINDOW_S = 5.0
 BASELINE_S = (3.5, 4.5)
 
@@ -72,6 +76,11 @@ GT_JSON = Path(os.getenv('REHAB_GT_JSON', ROOT / 'dataset_check' / 'dataset_3d_w
 FUSION_POWER = 2.0
 FUSION_MIN_COVERAGE = 0.5
 ROM_RELIABILITY = (0.25, 0.5)
+YOLO_DIR = Path(os.getenv('REHAB_YOLO_DIR', OUTPUT / 'yolo'))
+YOLO_WEIGHTS = Path(os.getenv('REHAB_YOLO_WEIGHTS', Path(__file__).resolve().parent / 'yolo11m-pose.pt'))
+YOLO_SUPINE_WEIGHTS = Path(os.getenv('REHAB_YOLO_SUPINE_WEIGHTS', ROOT / 'models' / 'yolo' / 'yolo11m-pose-supine.pt'))
+SUPINE_EXERCISES = ('03', '04', '07', '08')
+YOLO_CONF = 0.3
 
 EXPECTED = {'01': ('leg', {'left'}), '02': ('leg', {'left', 'right'}), '03': ('leg', {'left'}), '04': ('leg', {'left'}), '05': ('leg', {'right'}),
     '06': ('leg', {'left', 'right'}), '07': ('leg', {'right'}), '08': ('leg', {'right'}), '09': ('arm', {'left', 'right'}), '10': ('arm', {'left', 'right'}),

@@ -6,6 +6,7 @@ import pandas as pd
 from config import OUTPUT, GT_JSON, CORRECTION_FILE, TRAIN_SUBJECTS, TEST_SUBJECTS, TARGET, CAMERAS, FUSION_POWER
 from correction import read_target_angles, fuse, rom
 
+
 def load_ground_truth(path):
     out = {}
     for rec in json.loads(Path(path).read_text(encoding='utf-8'))['data']:
@@ -83,9 +84,10 @@ def evaluate(test, params):
         for cam in angles:
             col = cam + '_corrected'
             if col in f:
-                rows.append(dict(kind='per camera', subject=subject, exercise=exercise, err=(f[col] - truth.reindex(f.index)).abs().to_numpy()))
+                rows.append(dict(kind='per camera', subject=subject, exercise=exercise,
+                                 err=(f[col] - truth.reindex(f.index)).abs().to_numpy()))
         rows.append(dict(kind='fused', subject=subject, exercise=exercise, err=(f.fused - truth.reindex(f.index)).abs().to_numpy(),
-            rom_err=rom(f.fused.to_numpy(float)) - rom(truth.reindex(f.index).to_numpy(float))))
+                         rom_err=rom(f.fused.to_numpy(float)) - rom(truth.reindex(f.index).to_numpy(float))))
     for kind in ('per camera', 'fused'):
         e = np.concatenate([r['err'] for r in rows if r['kind'] == kind])
         print(f'TEST {kind:10s}: angle MAE {np.nanmean(e):.2f} deg, coverage {100 * np.isfinite(e).mean():.1f}%')
@@ -99,16 +101,27 @@ def main():
     ap.add_argument('--evaluate', action='store_true')
     args = ap.parse_args()
     gt = load_ground_truth(args.gt)
-    train = pairs(TRAIN_SUBJECTS, gt)
+    everything = pairs(TRAIN_SUBJECTS, gt)
+    yolo = everything.camera.str.startswith('y')
+    train = everything[~yolo]
     params = fit(train)
     data = dict(method='hybrid angle + amplitude-matched correction per exercise/camera + weighted 5-camera fusion + fused amplitude scale',
                 angle_column='<joint>_angle_hybrid_smooth of the TARGET side', train_subjects=TRAIN_SUBJECTS,
                 fusion_power=FUSION_POWER, params=params)
     data['fused_scale'] = fit_fused_scale(train, data)
+    if yolo.any():
+        with_yolo = dict(fusion_power=FUSION_POWER, params=fit(everything))
+        with_yolo['fused_scale'] = fit_fused_scale(everything, with_yolo)
+        data['with_yolo'] = with_yolo
     CORRECTION_FILE.write_text(json.dumps(data, indent=1), encoding='utf-8')
     print('saved', CORRECTION_FILE, f'({sum(len(v) for v in params.values())} exercise/camera pairs)')
     if args.evaluate:
-        evaluate(pairs(TEST_SUBJECTS, gt), data)
+        test = pairs(TEST_SUBJECTS, gt)
+        print('masks only:')
+        evaluate(test[~test.camera.str.startswith('y')], data)
+        if 'with_yolo' in data:
+            print('masks + YOLO:')
+            evaluate(test, data)
 
 
 if __name__ == '__main__':

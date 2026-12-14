@@ -11,7 +11,7 @@ def rom(values):
 
 
 def rom_reliability(fused):
-    roms = np.array([rom(fused[c]) for c in fused.columns if c.endswith('_corrected')])
+    roms = np.array([rom(fused[c]) for c in fused.columns if c.endswith('_corrected') and c.startswith('cam')])
     roms = roms[np.isfinite(roms)]
     centre = np.median(roms) if len(roms) else np.nan
     if not centre > 0:
@@ -28,6 +28,10 @@ def angle_column(exercise):
     return TARGET[exercise][1] + '_angle_hybrid_smooth'
 
 
+def yolo_column(exercise):
+    return TARGET[exercise][1] + '_angle_yolo_hybrid_smooth'
+
+
 def correct(values, exercise, camera, params):
     p = params['params'].get(exercise, {}).get(camera)
     if p is None:
@@ -36,6 +40,8 @@ def correct(values, exercise, camera, params):
 
 
 def fuse(angles_by_camera, exercise, params, power=None):
+    if 'with_yolo' in params and any(c.startswith('y') for c in angles_by_camera):
+        params = params['with_yolo']
     power = params.get('fusion_power', FUSION_POWER) if power is None else power
     frames = np.sort(np.unique(np.concatenate([s.index.to_numpy() for s in angles_by_camera.values()])))
     out = pd.DataFrame(index=pd.Index(frames, name='frame'))
@@ -61,7 +67,7 @@ def fuse(angles_by_camera, exercise, params, power=None):
     return out
 
 
-def read_target_angles(per_video, subject, exercise):
+def read_target_angles(per_video, subject, exercise, yolo=True):
     side, _ = TARGET[exercise]
     column = angle_column(exercise)
     result, times = {}, None
@@ -69,12 +75,15 @@ def read_target_angles(per_video, subject, exercise):
         file = per_video / f'{subject}_{exercise}_{cam}' / 'frames.csv'
         if not file.exists():
             continue
-        try:
-            df = pd.read_csv(file, usecols=['frame', 'time_s', 'side', column])
-        except ValueError:
+        header = pd.read_csv(file, nrows=0).columns
+        if column not in header:
             continue
+        extra = [yolo_column(exercise)] if yolo and yolo_column(exercise) in header else []
+        df = pd.read_csv(file, usecols=['frame', 'time_s', 'side', column] + extra)
         df = df[df.side == side].drop_duplicates('frame').set_index('frame')
         result[cam] = df[column]
+        if extra:
+            result['y' + cam] = df[extra[0]]
         times = df.time_s if times is None else times.combine_first(df.time_s)
     return result, times
 
@@ -97,7 +106,7 @@ def fuse_all(output, params=None):
             side, joint = TARGET[exercise]
             spread, reliability = rom_reliability(fused)
             rows.append(dict(subject=subject, exercise=exercise, side=side, joint=joint, frames=len(fused),
-                coverage_pct=round(100 * len(values) / max(len(fused), 1), 2), cameras=len(angles),
+                coverage_pct=round(100 * len(values) / max(len(fused), 1), 2), cameras=sum(not c.startswith('y') for c in angles), yolo_estimates=sum(c.startswith('y') for c in angles),
                 fused_mean=round(float(values.mean()), 2) if len(values) else np.nan,
                 fused_rom=round(float(np.percentile(values, 95) - np.percentile(values, 5)), 2) if len(values) >= 10 else np.nan,
                 camera_rom_spread=round(spread, 3), rom_reliability=reliability))

@@ -9,12 +9,13 @@ from concurrent.futures import ProcessPoolExecutor
 from results import make_summary
 from pipeline import process_video
 from repetitions import video_signals, exercise_period, video_repetitions
+from yolo_points import add_yolo_angles, load_keypoints
 from movement import motion_scores, local_choice, vote_rescue, annotate, with_weight, leg_sides, torso_status, frame_rate
 from config import (BASE, OUTPUT as SOURCE_OUTPUT, CORRECTION_FILE, CAMERAS, WORKERS, SAVE_IMAGES, DEFAULT_WEIGHT, COLOR_TOLERANCE, MIN_AREA,
     MAX_JUMP_REL_SCALE, MAX_GAP_FRAMES, ANGLE_JUMP_DEG, SKIP_S, WINDOW_S, BASELINE_S, COLORS, SUBJECTS, EXERCISES)
 
 OUTPUT = SOURCE_OUTPUT
-VERSION = 'v15_trunk_duration_1'
+VERSION = 'v16_yolo_1'
 GEOMETRY_VERSION = 'geometry_v12_trunk_1'
 WEIGHT = DEFAULT_WEIGHT
 TRUST_LEGACY_CACHE = True
@@ -159,6 +160,7 @@ def job(task):
         summary['active_limbs_count'] = len(chosen)
         summary.update(calculate_rom(df, chosen))
         summary.update(video_repetitions(fps, video_signal, period))
+        df = add_yolo_angles(df, load_keypoints(subject, exercise, cam))
         df.to_csv(folder / 'frames.csv', index=False)
         save_csv([summary], folder / 'summary.csv')
         save_csv(diagnostics, folder / 'diagnostics.csv')
@@ -258,6 +260,8 @@ def main():
     if CORRECTION_FILE.exists():
         from correction import fuse_all
         print('Fused (corrected 5-camera angle):', fuse_all(OUTPUT), 'subject/exercise pairs ->', OUTPUT / 'fused')
+        from rep_metrics import metrics_all
+        print('Repetition metrics:', metrics_all(OUTPUT), 'recordings ->', OUTPUT / 'repetition_metrics.csv')
     print('Finished:', OUTPUT)
     print('Summary:', counts)
 

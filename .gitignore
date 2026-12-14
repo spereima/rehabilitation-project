@@ -231,3 +231,5 @@ venv/
 
 # macOS
 .DS_Store
+
+src/geometric_algorithm/*.pt
