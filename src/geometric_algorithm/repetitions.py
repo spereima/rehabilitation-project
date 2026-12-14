@@ -46,7 +46,7 @@ def autocorrelation(y, fps):
     return ac / ac[0] if ac[0] > 0 else None
 
 
-def exercise_period(videos):
+def exercise_period(videos, limits=REP_PERIOD_RANGE_S):
     acs, fps = [], None
     for rate, signals in videos:
         for s in signals:
@@ -60,7 +60,7 @@ def exercise_period(videos):
         return None
     n = min(len(a) for a in acs)
     mean = sum(a[:n] for a in acs) / len(acs)
-    lo, hi = int(REP_PERIOD_RANGE_S[0] * fps), min(int(REP_PERIOD_RANGE_S[1] * fps), n - 1)
+    lo, hi = int(limits[0] * fps), min(int(limits[1] * fps), n - 1)
     if hi <= lo + 2:
         return None
     seg = mean[lo:hi]
