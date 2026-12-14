@@ -59,14 +59,15 @@ def detect(model, video, out):
     if isinstance(first, BaseException):
         raise first
     sx, sy = first
+    device = 'cuda' if torch.cuda.is_available() else 'cpu'
     while True:
         batch = q.get()
         if batch is None:
             break
         if isinstance(batch, BaseException):
             raise batch
-        x = torch.from_numpy(batch).cuda().permute(0, 3, 1, 2).float().div_(255)
-        for r in model.predict(x, half=True, verbose=False, conf=0.25):
+        x = torch.from_numpy(batch).to(device).permute(0, 3, 1, 2).float().div_(255)
+        for r in model.predict(x, device=device, half=device == 'cuda', verbose=False, conf=0.25):
             if r.boxes is None or len(r.boxes) == 0:
                 boxes.append(np.full(5, np.nan))
                 kps.append(np.full((17, 3), np.nan))
