@@ -1,0 +1,41 @@
+{
+  "origin": "Hashes checked against the archived GMFlow manifests and prediction provenance",
+  "train_frames": 1097164,
+  "test_frames": 348680,
+  "train_subjects": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    21,
+    22,
+    24,
+    25,
+    26
+  ],
+  "test_subjects": [
+    0,
+    3,
+    7,
+    8,
+    20,
+    23
+  ],
+  "files": {
+    "final_train_train.csv": "06d9df4ca8a777f36e3e88b0be0ef3a152c6bd0974c882fd64933e5a8da7a1d6",
+    "final_train_test.csv": "b7ca6e03aa8117180885d20a5ebd1b9c91db5ec3e8239060db765cd2f440c611",
+    "final_train_norm_params.json": "fd92ea150503b6708b71e7a99308d53fd7f8158f241bc08b4952bb76ae628b3b"
+  }
+}

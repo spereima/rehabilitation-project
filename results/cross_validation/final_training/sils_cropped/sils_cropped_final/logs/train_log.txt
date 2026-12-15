@@ -1,0 +1,217 @@
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: SilsFolderDataset
+  splits:
+  - train
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: sils_cropped
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 1
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/final_train.json
+  split_name: final_train
+model:
+  name: BaselineSilsModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 3
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 1
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_final
+  run_name: sils_cropped_final
+validation:
+  enabled: false
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[train] Epoch 1: Loss=0.0266, MAE=3.163, RMSE=4.109
+[save] checkpoint -> output/ucophyrehab_final/sils_cropped/final_train/sils_cropped_final/checkpoints/epoch_1.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: SilsFolderDataset
+  splits:
+  - train
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: sils_cropped
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 1
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/final_train.json
+  split_name: final_train
+model:
+  name: BaselineSilsModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 3
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 1
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_final
+  run_name: sils_cropped_final
+validation:
+  enabled: false
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[train] Epoch 1: Loss=0.0267, MAE=3.176, RMSE=4.122
+[save] checkpoint -> output/ucophyrehab_final/sils_cropped/final_train/sils_cropped_final/checkpoints/epoch_1.pth
+[train] Epoch 2: Loss=0.0074, MAE=1.825, RMSE=2.384
+[save] checkpoint -> output/ucophyrehab_final/sils_cropped/final_train/sils_cropped_final/checkpoints/epoch_2.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: SilsFolderDataset
+  splits:
+  - train
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: sils_cropped
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 1
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/final_train.json
+  split_name: final_train
+model:
+  name: BaselineSilsModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 3
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 1
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_final
+  run_name: sils_cropped_final
+validation:
+  enabled: false
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+Resuming from epoch 3
+[train] Epoch 3: Loss=0.0054, MAE=1.556, RMSE=2.036
+[save] checkpoint -> output/ucophyrehab_final/sils_cropped/final_train/sils_cropped_final/checkpoints/epoch_3.pth
+FINAL_FINISHED

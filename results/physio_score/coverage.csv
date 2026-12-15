@@ -1,0 +1,9 @@
+modality,split,total,valid
+sils,train,1585,1481
+sils,test,407,356
+semantic_segmentation,train,1585,1481
+semantic_segmentation,test,407,356
+of_gmflow,train,1585,1481
+of_gmflow,test,407,356
+sils_cropped,train,1585,1481
+sils_cropped,test,407,356

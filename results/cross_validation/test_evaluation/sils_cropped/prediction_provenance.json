@@ -1,0 +1,11 @@
+{
+  "origin": "Post-run audit of stored artifacts",
+  "checkpoint_sha256": "904cdb3a634851519755ffed13be79f250d86576c59d538aab21199cd8950005",
+  "checkpoint_epoch": 3,
+  "predictions_sha256": "daffb2cda5e71a3b4db1dac8195ba6a2760dc38aa623292886f20399e0a69a93",
+  "angle_cache_sha256": "fa8542e90d6daac5d9994b13b3d4855e97a5be466b339cba0f682c4964bd2c7b",
+  "checkpoint_stamp": "physio_angle_predictions/sils_cropped_final_angles.sha256",
+  "verification": "Epoch 3 matches the checkpoint stamp. Test predictions and the score input agree on numeric frame keys, reference and prediction.",
+  "normalization_sha256": "2fadd30b1da7ecfa8750fb39d07fb44011413b8c91a50efa35495677f3efc715",
+  "normalization_origin": "Reconstructed from the audited development frame set. See final_training/provenance/sils_cropped/manifest_identity.json."
+}

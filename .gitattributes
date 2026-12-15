@@ -1,2 +1,6 @@
 models/**/*.pth filter=lfs diff=lfs merge=lfs -text
 models/**/*.pt filter=lfs diff=lfs merge=lfs -text
+results/cross_validation/*/fold_*/*/*_angles.csv filter=lfs diff=lfs merge=lfs -text
+results/cross_validation/test_evaluation/of_gmflow/all_predictions.csv filter=lfs diff=lfs merge=lfs -text
+results/cross_validation/test_evaluation/sils_cropped/all_predictions.csv filter=lfs diff=lfs merge=lfs -text
+results/physio_score/*.joblib filter=lfs diff=lfs merge=lfs -text

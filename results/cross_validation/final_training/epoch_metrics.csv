@@ -1,0 +1,13 @@
+modality,epoch,train_loss,train_mae,train_rmse,log_entries
+sils,1,0.0279,3.152,4.083,1
+sils,2,0.0075,1.831,2.391,1
+sils,3,0.0055,1.577,2.056,1
+semantic_segmentation,1,0.0265,3.052,3.970,1
+semantic_segmentation,2,0.0075,1.797,2.354,1
+semantic_segmentation,3,0.0055,1.554,2.032,1
+of_gmflow,1,0.3749,12.214,17.296,1
+of_gmflow,2,0.2834,9.584,14.781,1
+of_gmflow,3,0.2558,8.629,13.882,1
+sils_cropped,1,0.0267,3.176,4.122,2
+sils_cropped,2,0.0074,1.825,2.384,1
+sils_cropped,3,0.0054,1.556,2.036,1

@@ -1,0 +1,86 @@
+{
+  "score_run": "ef80b402a989677bc6055025f90c73c471a5f50e9a56564994072c44a68a5faa",
+  "metadata_sha256": "2bcb0d216b16c51c499acac885ac6bc2626ba58eff057ad4b984ec1481e12bc7",
+  "frame_key": [
+    "subject",
+    "exercise",
+    "camera",
+    "frame_id"
+  ],
+  "validation_subjects": [
+    [
+      9,
+      12,
+      16,
+      19,
+      26
+    ],
+    [
+      5,
+      6,
+      10,
+      15
+    ],
+    [
+      1,
+      11,
+      18,
+      22
+    ],
+    [
+      2,
+      13,
+      14,
+      24
+    ],
+    [
+      4,
+      17,
+      21,
+      25
+    ]
+  ],
+  "held_out": [
+    0,
+    3,
+    7,
+    8,
+    20,
+    23
+  ],
+  "files": {
+    "results/physio_score/angle_metrics.csv": "9335fc53a10108ba34807a62160e700d726608b5bf511a4d72df6a5cb31a0638",
+    "results/physio_score/common_repetitions.csv": "545a97aff80b344406625cce823ecd208d504c68788ad70bd2090a58856bbdee",
+    "results/physio_score/comparison_problem_ap.png": "03728e8fb5a1ab41cd7531bf4b286a71c6aedb2337bf124baf6ca63471b36c60",
+    "results/physio_score/comparison_problem_auc.png": "ae5d12381d284f4e99309c982f0495002470db13962e950ed30c34e68f77c52c",
+    "results/physio_score/comparison_score_mae.png": "21247c8d10e061e52c3355be9438d1bf34f2eef78c5459545fecad1baf1a9223",
+    "results/physio_score/comparison_score_rmse.png": "dc6a5b34ae74905d821f80907bbbe94520632998c206f2891003a044db3f7fa1",
+    "results/physio_score/comparison_spearman.png": "f8c8e2eba8dc20bc86d52dfbf102464d2cdbcfcc9ba8adc886d93d4fa5853060",
+    "results/physio_score/coverage.csv": "0a4d97087a624c517030d261b27eea45ba790916e6a162006c9cba9fad44edec",
+    "results/physio_score/feature_identity.json": "ef80b402a989677bc6055025f90c73c471a5f50e9a56564994072c44a68a5faa",
+    "results/physio_score/of_gmflow_features.csv": "9ca098d016845ab0a629b1826f8455cf5398e96f642180f7e4cd696c50c4d653",
+    "results/physio_score/of_gmflow_features_common.csv": "974773eb915171c8024a28411f48b404056ed2016c6c86102db48419cf4e243e",
+    "results/physio_score/of_gmflow_roc.png": "e165133e8c1195c9984f99920563f40caed186d0160382469f4f5cc8f73afdc1",
+    "results/physio_score/of_gmflow_score.png": "8bd4afbc46e160e29636791fa30728af17101b236c0c1050d1b627090867456a",
+    "results/physio_score/of_gmflow_score_model.joblib": "25b28548e349c564f51d0853a967f91fff5bc0acd6e8893e52d855efa9b52f3d",
+    "results/physio_score/primary_comparison.csv": "7e5e70fbdb519c7c5f323c0e9d92fb5d83a331dee9f1c88b096148a728f9d625",
+    "results/physio_score/semantic_segmentation_features.csv": "d428e419a45a7191b848dfa44f14a9933e4c867f1ab21090b15a118f799bdeb5",
+    "results/physio_score/semantic_segmentation_features_common.csv": "f4ecab8ee03a3fa4f34629846c36fa233632cda58b425bdb590132b57be2779d",
+    "results/physio_score/semantic_segmentation_roc.png": "affd6f1658e85f855bbb24ddee8b7bb1e3675a756485a5b8f5293b57b7950a99",
+    "results/physio_score/semantic_segmentation_score.png": "cc244812b2c1fc1f3c4adb32e1c551171a85c747a23ab8e0bee31336a836edfc",
+    "results/physio_score/semantic_segmentation_score_model.joblib": "e68c0e0f4005ecb6ce79e27d02ae7d493fac9910a34dec8c56f8aa917f388cd3",
+    "results/physio_score/sils_cropped_features.csv": "cf0b064884d18ea44a5f8ac93c0410d91da20c256dbb2cdf8205dd9a738ea42d",
+    "results/physio_score/sils_cropped_features_common.csv": "a1cfe6a6247c4038608b0d074111c0afeac02508e5cf8ee617ed7e52a47c57f4",
+    "results/physio_score/sils_cropped_roc.png": "0835885111f22907f86e0b45e9517cc99ad3bc8ca2f8c6d76acf5ce8ef1d84ed",
+    "results/physio_score/sils_cropped_score.png": "416ff4f58eccb34f170f375378b7d8f46a811e01a288d41c831b1cff2946b22f",
+    "results/physio_score/sils_cropped_score_model.joblib": "dae7cd8ee2d2fb09650a5461de1bb571c929cb93ad9099c383fa54e5f6ac1332",
+    "results/physio_score/sils_features.csv": "20b380828332678f9f9cec46e498843ff39ed9f207ec799ab0e55f3f4d367317",
+    "results/physio_score/sils_features_common.csv": "5af5975dd486c647bd05e12627fa1993f2926e4ac2624e2cd6d185953f47b01d",
+    "results/physio_score/sils_roc.png": "df6f22984e4b891b1e48bd10c47b89fd946e04b3f9a5b6b24c3e7e39d82e559b",
+    "results/physio_score/sils_score.png": "5e872c5e821e639d0597bbf5ea0f5dbaf5ebed7c5ce66f8552baf2dcc199f0f1",
+    "results/physio_score/sils_score_model.joblib": "cf6eadd25539f4c79740bc8b1499a005bf68613348381d40cb7eeac3fb8c2180",
+    "results/physio_score/test_metrics.csv": "b6d5ac8a28d50f4906f4c45a39872a6a4958f62b7ff86c9318e5fb55b6b1ce5e",
+    "results/physio_score/test_predictions.csv": "05f00fb4ac35341071f75b3565c5fe6291806b8c5681e05cdbf8f8b53dff6ce0",
+    "results/physio_score/train_loso_metrics.csv": "5ab6e25fc96542495f5b8b02c2c8670e6731e3b17be56e167e9a84e4c5226080"
+  }
+}

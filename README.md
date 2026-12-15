@@ -9,7 +9,7 @@ Built on the [UCOPhyRehab++](https://github.com/AVAuco/ucophyrehabpp) dataset an
 | Member | Main responsibility |
 |---|---|
 | Daryna Prytula | Geometric movement analysis, active-limb detection, joint-angle estimation, movement diagnostics, exploratory repetition analysis, visualisation |
-| Sofiia Pereima | Model training, evaluation, and comparison of joint-angle prediction using silhouettes and semantic segmentation  |
+| Sofiia Pereima | Model training, evaluation, and comparison of joint-angle prediction and repetition-level physiotherapist scores |
 
 ## Problem and motivation
 
@@ -17,7 +17,7 @@ Rehabilitation has become an essential part of life for many Ukrainians. Perform
 
 Exercise quality is usually assessed by a physiotherapist. However, continuous professional supervision is not always possible, especially when patients complete part of their rehabilitation independently. Modern computer vision and movement-analysis methods offer a way to process video recordings automatically and examine human movement and exercise technique.
 
-In this project, we investigate how accurately rehabilitation exercises can be analysed using different visual representations of movement. Our original proposal envisaged a system that takes an exercise recording as input and predicts an exercise-quality score. As a step towards that broader goal, the current work studies joint-angle prediction from silhouettes and semantic segmentation, alongside geometry-based analysis of active limbs, joint angles, range of motion and trunk stability. We have also experimented with repetition counting and smoothness, but these are not part of the current geometric output.
+In this project, we investigate how accurately rehabilitation exercises can be analysed using different visual representations of movement. Our original proposal envisaged a system that takes an exercise recording as input and predicts an exercise-quality score. As a step towards that broader goal, the current work studies joint-angle prediction and repetition-level score estimation alongside geometry-based analysis of active limbs, joint angles, range of motion and trunk stability. We have also experimented with repetition counting and smoothness, but these are not part of the current geometric output.
 
 Our main motivation is to contribute to addressing a problem that matters to many people, with the potential to make rehabilitation easier for patients and support the work of physiotherapists. The project also gives us an opportunity to investigate the capabilities and limitations of modern artificial intelligence and computer vision methods for analysing human movement.
 
@@ -33,13 +33,13 @@ We work with UCOPhyRehab++, a multi-view and multi-modal dataset for rehabilitat
 
 The full nominal participant–exercise–camera combination count is 27 × 16 × 5 = 2,160.
 
-Our geometric pipeline primarily uses semantic segmentation videos. The model experiments explore silhouettes and semantic segmentation as inputs.
+Our geometric pipeline primarily uses semantic segmentation videos. We train a separate angle regressor for each visual representation.
 
 **Data source:** [UCOPhyRehab++ on Zenodo](https://doi.org/10.5281/zenodo.17935736). The dataset is not included in this repository; follow the dataset's own access and licence terms.
 
 ### Visual representations
 
-The dataset includes several visual representations of rehabilitation exercises, including silhouettes, semantic segmentation, TV-L1 and GMFlow optical flow.
+The dataset includes several visual representations of rehabilitation exercises, including full silhouettes (`sils`), semantic segmentation (`semantic_segmentation`), cropped silhouettes (`sils_cropped`), GMFlow optical flow (`of_gmflow`) and TV-L1 optical flow (`of_tvl1`).
 
 ![UCOPhyRehab++ visual representations](img/modalities_sample.png)
 
@@ -49,7 +49,7 @@ The dataset includes several visual representations of rehabilitation exercises,
 
 ```mermaid
 flowchart TD
-    A["UCOPhyRehab++ recordings"] --> B["Silhouette / semantic segmentation inputs"]
+    A["UCOPhyRehab++ recordings"] --> B["Visual representations"]
     B --> C["Learning-based angle prediction — Sofiia"]
     B --> D["Geometric movement analysis — Daryna"]
     C --> E["Angle-prediction evaluation"]
@@ -62,13 +62,9 @@ flowchart TD
 
 ### 1. Learning-based angle prediction
 
-The learning-based pipeline builds on the original UCOPhyRehab++ implementation and uses a ResNet18-based architecture with Hydra configurations. We trained and evaluated two models for joint-angle prediction using silhouettes (SILS) and semantic segmentation, covering all 16 rehabilitation exercises and five camera viewpoints.
+Each ResNet18 regressor predicts one reference joint angle per frame. We use all five cameras and split by participant, keeping every recording of a person in the same partition. Five validation folds of sizes 5, 4, 4, 4 and 4 cover 21 development participants. Each out-of-fold (OOF) prediction comes from a model trained without the participant in that frame. The [split files](results/cross_validation/splits/) also reserve participants **0, 3, 7, 8, 20 and 23** for independent testing.
 
-To prevent data leakage, we split the dataset at the participant level: 21 participants were allocated to development and 6 to independent testing. We performed 5-fold cross-validation separately for both visual modalities, resulting in 10 training runs. Each fold was trained for up to 10 epochs, and the validation results were used to select the final training configuration.
-
-The repository includes epoch-3 checkpoints and inference normalization parameters in `models/sils/` and `models/semantic_segmentation/`. Model weights are tracked using Git LFS.
-
-The final models were evaluated on the six held-out participants using Mean Absolute Error (MAE) and Root Mean Squared Error (RMSE). We also analysed prediction accuracy across exercises, participants and camera viewpoints, as well as movement characteristics derived from predicted joint-angle trajectories.
+After cross-validation we trained a separate final model per representation on all 21 development participants for three epochs. We use its held-out predictions for angle evaluation and downstream score testing. The development score features use only OOF predictions.
 
 ### 2. Geometric movement analysis
 
@@ -107,39 +103,33 @@ We use CSV summaries and visualisations of videos and individual frames to ident
 
 #### Learning-based angle prediction
 
-The final run, `ucophyrehab_final_full_dataset_v1`, started from scratch on the verified training manifests. Each modality used 1,099,290 frames from 21 participants, covering 16 exercises and five cameras. Camera counts ranged from 219,803 to 219,901. The manifests share the same frame keys and reference angles. The [training audit](results/cross_validation/final_training/provenance/) records the participant split, checksums, per-camera counts and missing sequences. The [executed notebook](notebooks/final_training_sils_semantic_full.ipynb) records the training configuration and analysis.
+##### Cross-validation results
 
-Both modalities were evaluated on the same 349,110 frames from six held-out participants. The published checkpoints use the original training normalization (mean `142.070242999122`, standard deviation `29.759031245682298`). The held-out metrics below were recomputed from the saved per-frame predictions.
+| Representation | Folds | CV MAE (°) | CV RMSE (°) | OOF frames | Pooled MAE (°) | Pooled RMSE (°) |
+|---|---:|---:|---:|---:|---:|---:|
+| SILS | 5 | 7.4828 | 7.7508 | 1,099,290 | 7.4979 | 10.6547 |
+| Semantic segmentation | 5 | 7.0768 | 7.3066 | 1,099,290 | 7.1926 | 10.0085 |
+| GMFlow | 5 | 13.0876 | 19.3944 | 1,097,164 | 13.1300 | 19.4104 |
+| Cropped silhouettes | 5 | 6.8270 | 9.5218 | 1,094,213 | 6.8551 | 9.5602 |
 
-| Metric | SILS | Semantic Segmentation |
-|---|---:|---:|
-| Mean best CV MAE | 7.483° | 7.077° |
-| Global out-of-fold (OOF) RMSE | 10.655° | 10.008° |
-| Final test MAE | 7.6497° | 7.2117° |
-| Final test RMSE | 10.7615° | 9.8924° |
-| Test frames | 349,110 | 349,110 |
-| Test sequences | 440 | 440 |
-| Completed CV folds | 5 | 5 |
-| Final checkpoint epoch | 3 | 3 |
+CV columns average the five **saved checkpoint** validation rows. Logged RMSE aggregation differs across training versions. Pooled OOF RMSE uses a single frame-level calculation across all five folds. Coverage varies by representation.
 
-Global OOF RMSE uses the saved predictions for each fold's held-out participants. For each modality, we pooled 1,099,290 matched frames across the five folds, summed the squared errors in degrees, divided by the total number of frames, and took the square root. The fold logs retain the validation RMSE values recorded during training. The test MAE and RMSE also give equal weight to each evaluated frame. Semantic Segmentation had lower MAE and RMSE on the held-out test set.
+[Epoch metrics](results/cross_validation/epoch_metrics.csv) use the last training entry for each validated epoch after a restart. [Fold details](results/cross_validation/best_logged_validation_by_fold.csv) separate the lowest logged MAE from the saved checkpoint. The checkpoint rule requires an MAE decrease greater than 0.01° (patience 3). The [OOF audit](results/cross_validation/oof_by_fold.csv) lists frame counts and CSV hashes.
 
-| Camera | SILS test MAE | Semantic Segmentation test MAE |
-|---|---:|---:|
-| cam0 | 7.991° | 7.688° |
-| cam1 | 7.213° | 6.941° |
-| cam2 | 7.416° | 6.802° |
-| cam3 | 8.609° | 7.045° |
-| cam4 | 7.020° | 7.581° |
+##### Final joint angle prediction results
 
-In addition to frame-level accuracy, we analysed predicted movement trajectories, including:
+| Representation | Test frames | MAE (°) | RMSE (°) | Common MAE (°) | Common RMSE (°) |
+|---|---:|---:|---:|---:|---:|
+| SILS | 349,110 | 7.6497 | 10.7615 | 7.6504 | 10.7622 |
+| Semantic segmentation | 349,110 | 7.2117 | 9.8924 | 7.2128 | 9.8938 |
+| GMFlow | 348,680 | 42.7104 | 51.6114 | 42.7104 | 51.6114 |
+| Cropped silhouettes | 349,110 | 6.9306 | 9.4884 | 6.9306 | 9.4882 |
 
-- Range of Motion (ROM): angular range covered during movement.
-- Angular Velocity: changes in joint angle over time.
-- Repetition Detection: identification of complete and incomplete exercise repetitions.
-- Ground Truth Comparison: comparison of predicted and reference joint-angle trajectories.
+The [full test](results/cross_validation/test_evaluation/final_comparison.csv) weights every available frame equally. The [common test](results/cross_validation/test_evaluation/common_frame_comparison.csv) uses the intersection of 348,680 numeric subject, exercise, camera and frame keys. Cropped silhouettes had the lowest error on both sets.
 
-The [held-out test summaries and plots](results/cross_validation/test_evaluation) and [movement descriptors](results/final_test/movement_descriptors) use these matched predictions. The [cross-validation tables and logs](results/cross_validation) report the epochs recorded for each fold.
+SILS and semantic segmentation use the retrained `ucophyrehab_final_full_dataset_v1` models. Their original normalization files both record mean 142.070242999122 and standard deviation 29.759031245682298. GMFlow uses its own mean 142.08638894870643 and standard deviation 29.748757848631012. Cropped silhouettes use [reconstructed normalization](results/cross_validation/final_training/provenance/sils_cropped/manifest_identity.json) from the development frame set.
+
+[Error analysis](results/cross_validation/test_evaluation/) covers angle bins, cameras, exercises, subjects, trajectories and the largest errors. [Movement analysis](results/final_test/movement_descriptors/) compares range of motion, mean and peak angular speed, mean absolute acceleration as a smoothness proxy, and Pearson correlation. The four-way comparison uses 350 continuous common sequences, raw and Savitzky–Golay smoothed (11 frames, polynomial order 3) at 30 fps. See the [artifact guide](results/cross_validation/README.md) for paths and coverage.
 
 ##### Evaluation on self-recorded videos
 
@@ -151,7 +141,34 @@ The score pipeline uses out-of-fold angle predictions for the 21 development par
 
 The score models use ridge regression to predict deviations from an exercise-specific mean and logistic regression to classify problematic repetitions (scores ≤ 3). Leave-one-subject-out validation on the development participants compares a training-median baseline, an exercise-only baseline, and movement feature sets with and without timing.
 
-The downstream evaluation with the verified final predictions is pending. [Physio Score notebook](notebooks/physio_score_sils_semantic.ipynb)
+##### Physiotherapist score prediction results
+
+The primary **movement + timing** feature set combines fused movement descriptors with repetition duration and recording-relative features. We use Ridge Regression (α = 50) and balanced Logistic Regression (C = 0.05). The common cohort includes 1,481 development and 356 test repetitions. Of the test repetitions, 27 had scores ≤ 3. MAE and RMSE are in score points on a 1–5 scale.
+
+| Representation or baseline | MAE | RMSE | Spearman ρ | Within-recording ρ | ROC-AUC | AP |
+|---|---:|---:|---:|---:|---:|---:|
+| Training median | 0.5337 | 0.7306 | — | — | — | — |
+| Exercise only | 0.5550 | 0.6148 | 0.1713 | — | 0.7120 | 0.1611 |
+| SILS | 0.5408 | 0.6119 | 0.1745 | 0.0461 | 0.7039 | 0.1972 |
+| Semantic segmentation | 0.5311 | 0.6220 | 0.2008 | 0.0296 | 0.6652 | 0.1518 |
+| GMFlow | 0.6137 | 0.8697 | 0.3287 | −0.0021 | 0.6805 | 0.1942 |
+| Cropped silhouettes | 0.5307 | 0.6066 | 0.2358 | 0.0571 | 0.6528 | 0.1701 |
+
+Cropped silhouettes reduced MAE by 0.0030 points relative to the training median. Exercise only had the highest ROC-AUC. SILS achieved the highest average precision (AP). The small held-out cohort limits interpretation of these differences.
+
+[LOSO](results/physio_score/train_loso_metrics.csv) and [test](results/physio_score/test_metrics.csv) tables include movement alone and each camera + timing. Within-recording ρ averages defined subject–exercise correlations using raw regression outputs. The exported score predictions are clipped to [1, 5]. Relative descriptors use full recordings. This is an offline evaluation with annotated repetition boundaries. [Score notebook](notebooks/physio_score_four_modalities.ipynb) · [Outputs](results/physio_score/)
+
+##### Experiment completion status
+
+| Representation | CV and OOF | Final training and test | Score evaluation |
+|---|---|---|---|
+| SILS | 5/5 | Complete | Complete |
+| Semantic segmentation | 5/5 | Complete | Complete |
+| GMFlow | 5/5 | Complete | Complete |
+| Cropped silhouettes | 5/5 | Complete | Complete |
+| TV-L1 | In progress | Pending verification | Excluded |
+
+After TV-L1 completes, verify fold 5 and any manual stop, audit its predictions, then rebuild the common cohort for all five representations before comparing scores.
 
 #### Geometric movement analysis
 
@@ -188,7 +205,7 @@ The application allows users to upload preprocessed SILS or Semantic Segmentatio
 
 The application currently supports uploaded preprocessed MP4 videos rather than raw camera footage or real-time camera input.
 
-The videos below show how our Streamlit application works.
+These earlier demos illustrate the interface and may show predictions from previous weights. See the [MP4 and GIF files](rehab_site/demo/).
 
 ![Silhouette demo](rehab_site/demo/demo1.gif)
 
@@ -225,7 +242,7 @@ python -m pip install -r requirements.txt
 
 ### Download trained models
 
-The final SILS and Semantic Segmentation model checkpoints are stored using Git Large File Storage (Git LFS).
+The final model checkpoints, score models and OOF predictions are stored using Git Large File Storage (Git LFS).
 
 Install Git LFS if it is not already available, then run:
 
@@ -267,11 +284,15 @@ The data was organised into participant-disjoint development and test sets, with
 
 ### 2. Five-fold cross-validation
 
-The [cross-validation notebook](notebooks/cross_validation_sils_segm.ipynb) contains the five participant-based folds, their execution settings and validation outputs. Each fold ran for up to 10 epochs. The validation results informed the final training configuration.
+The [cross-validation notebook](notebooks/cross_validation_sils_segm.ipynb) contains the five participant-based folds, their execution settings and run configuration. Use its CV section for the five folds. Each fold ran for up to 10 epochs. The validation results informed the final training configuration.
 
 ### 3. Final training and evaluation
 
-The [executed final notebook](notebooks/final_training_sils_semantic_full.ipynb) records the Hydra overrides, manifest checks, three-epoch training, held-out evaluation and movement descriptor analysis for `ucophyrehab_final_full_dataset_v1`. The [provenance directory](results/cross_validation/final_training/provenance/) maps the run's Drive inputs to the repository. Use the notebook's run-specific settings to reproduce the published results.
+The [final notebook](notebooks/final_training_sils_semantic_full.ipynb) records the Hydra overrides, manifest checks, three-epoch training, held-out evaluation and movement descriptor analysis for `ucophyrehab_final_full_dataset_v1`. The [provenance directory](results/cross_validation/final_training/provenance/) maps the run's Drive inputs to the repository. Use the notebook's run-specific settings to reproduce the published results.
+
+For cropped silhouettes use the [combined notebook](notebooks/cross_validation_gmflow_opticalflow_cropped_sils_oof.ipynb). Skip the manual TV-L1 fold 5 recovery cell during normal execution. The [GMFlow notebook](notebooks/cross_validation_gmflow_only_oof_final.ipynb) contains the dedicated CV, OOF and final run. Both use `dataset_check_frames_small_additional.zip`. Keep original Drive paths and use an isolated copy for training because the notebooks write results. TV-L1 [training](notebooks/final_training_tvl1_only.ipynb) and [scoring](notebooks/physio_score_tvl1_only.ipynb) are work in progress.
+
+The [four-way score notebook](notebooks/physio_score_four_modalities.ipynb) requires the original angle caches, checkpoint stamps, splits and annotations listed in the artifact guide. Use pandas 2.x for the notebook's writable NumPy views. It builds features, holds one development participant out at a time, then fits the primary models on the development cohort.
 
 The `sample_experiment` wrappers in `scripts/` and the split-1 and split-2 configurations remain available for the UCOPhyRehab++ reference workflows.
 
@@ -280,11 +301,12 @@ The `sample_experiment` wrappers in `scripts/` and the split-1 and split-2 confi
 The published [held-out predictions](results/cross_validation/test_evaluation/) support camera and sequence diagnostics without rerunning inference. Run from the repository root:
 
 ```bash
+python scripts/verify_saved_results.py
 python scripts/analyze_all_cameras.py
 python -m src.analysis.error_analysis sils 0 4 cam1
 ```
 
-These commands write diagnostic files under `output/`. The published [movement descriptors](results/final_test/movement_descriptors/) were computed with the code and settings recorded in the final notebook.
+The verifier reads the stored files without model inference. The two diagnostic commands analyse the original SILS and semantic segmentation runs. The published [movement descriptors](results/final_test/movement_descriptors/) were computed with the code and settings recorded in the final notebook.
 
 ### Running the geometric pipeline
 
@@ -310,16 +332,22 @@ rehabilitation-project/
 │   ├── model/
 │   ├── training/
 │   └── default.yaml
-├── dataset_check_frames/        
 ├── img/                          
 ├── models/
+│   ├── yolo/
+│   ├── of_gmflow/
+│   ├── sils_cropped/
 │   ├── sils/
 │   └── semantic_segmentation/
 ├── notebooks/
 │   ├── cross_validation_sils_segm.ipynb
 │   ├── cross_view_evaluation.ipynb
 │   ├── final_training_sils_semantic_full.ipynb
-│   └── physio_score_sils_semantic.ipynb  # Repetition-level score prediction
+│   ├── cross_validation_gmflow_only_oof_final.ipynb
+│   ├── cross_validation_gmflow_opticalflow_cropped_sils_oof.ipynb
+│   ├── final_training_tvl1_only.ipynb
+│   ├── physio_score_four_modalities.ipynb
+│   └── physio_score_tvl1_only.ipynb
 ├── rehab_site/
 │   ├── demo/
 │   ├── app.py
@@ -327,6 +355,7 @@ rehabilitation-project/
 ├── results/    
 │   ├── cross_validation/
 │   ├── final_test/
+│   ├── physio_score/
 │   └── geometric_algorithm_results/
 │       ├── all_summary.csv
 │       └── examples_gifs/
@@ -392,10 +421,10 @@ In our local performance tests, processing 480 videos took approximately 6 minut
 - A 2D camera view may not capture out-of-plane movement or compensation correctly.
 - Generalisation to newly recorded videos requires consistent camera setup and external testing.
 
-For the final version, we plan to:
+Next steps
 1. Check the accuracy of the geometric algorithm using manually labelled keypoints.
 2. Improve the geometric algorithm's performance on exercises where it still has problems.
-3. Train and evaluate GMFlow, TV-L1 optical flow, and Cropped Silhouettes models, then compare all five movement representations.
+3. Finish TV-L1 and compare all five representations on shared frames and repetitions.
 4. Try to combine the geometric algorithm and the machine learning models into one system. This would allow us to combine joint-angle prediction with active-limb detection, movement tracking and trunk stability analysis. We also want to see whether combining both approaches can improve accuracy and reliability.
 5. Develop a real-time rehabilitation exercise analysis platform that uses a camera to track movements and give users feedback on how they perform exercises, without having to upload videos first.
 6. Improve repetition counting and movement smoothness analysis, test them using manually labelled repetitions, and include them in the final version once the results are reliable.

@@ -1,0 +1,247 @@
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_gmflow
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_2.json
+  split_name: fold_2
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 2
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_gmflow_fold_2
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[train] Epoch 1: Loss=0.3786, MAE=12.224, RMSE=17.314
+[validation] Epoch 1: Loss=1.5331, MAE=26.179, RMSE=36.691
+[save] best checkpoint -> output/ucophyrehab_5fold_all_cameras/of_gmflow/fold_2/of_gmflow_fold_2/checkpoints/best.pth, MAE=26.179
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_gmflow/fold_2/of_gmflow_fold_2/checkpoints/last.pth
+[train] Epoch 2: Loss=0.2817, MAE=9.467, RMSE=14.665
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_gmflow
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_2.json
+  split_name: fold_2
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 2
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_gmflow_fold_2
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+Resuming training from epoch 2
+Best validation MAE: 26.179
+Epochs without improvement: 0/3
+[train] Epoch 2: Loss=0.2817, MAE=9.466, RMSE=14.663
+[validation] Epoch 2: Loss=0.4507, MAE=13.789, RMSE=19.888
+[save] best checkpoint -> output/ucophyrehab_5fold_all_cameras/of_gmflow/fold_2/of_gmflow_fold_2/checkpoints/best.pth, MAE=13.789
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_gmflow/fold_2/of_gmflow_fold_2/checkpoints/last.pth
+[train] Epoch 3: Loss=0.2524, MAE=8.473, RMSE=13.710
+[validation] Epoch 3: Loss=0.8785, MAE=20.574, RMSE=27.772
+[early stopping] No improvement: 1/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_gmflow/fold_2/of_gmflow_fold_2/checkpoints/last.pth
+[train] Epoch 4: Loss=0.2353, MAE=7.876, RMSE=13.117
+[validation] Epoch 4: Loss=0.4230, MAE=13.144, RMSE=19.269
+[save] best checkpoint -> output/ucophyrehab_5fold_all_cameras/of_gmflow/fold_2/of_gmflow_fold_2/checkpoints/best.pth, MAE=13.144
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_gmflow/fold_2/of_gmflow_fold_2/checkpoints/last.pth
+[train] Epoch 5: Loss=0.2238, MAE=7.471, RMSE=12.715
+[validation] Epoch 5: Loss=1.0167, MAE=21.630, RMSE=29.876
+[early stopping] No improvement: 1/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_gmflow/fold_2/of_gmflow_fold_2/checkpoints/last.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_gmflow
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_2.json
+  split_name: fold_2
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 2
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_gmflow_fold_2
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+Resuming training from epoch 6
+Best validation MAE: 13.144
+Epochs without improvement: 1/3
+[train] Epoch 6: Loss=0.2164, MAE=7.201, RMSE=12.451
+[validation] Epoch 6: Loss=0.5342, MAE=15.805, RMSE=21.680
+[early stopping] No improvement: 2/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_gmflow/fold_2/of_gmflow_fold_2/checkpoints/last.pth
+[train] Epoch 7: Loss=0.2105, MAE=6.986, RMSE=12.233
+[validation] Epoch 7: Loss=0.4442, MAE=13.521, RMSE=19.769
+[early stopping] No improvement: 3/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_gmflow/fold_2/of_gmflow_fold_2/checkpoints/last.pth
+[early stopping] Stopped at epoch 7. Best validation MAE: 13.144
+CV_FINISHED

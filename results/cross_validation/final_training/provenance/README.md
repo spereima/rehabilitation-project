@@ -17,7 +17,7 @@ Drive ROOT: `/content/drive/MyDrive/rehabilitation-project-data/cross_validation
 | `artifacts/<modality>/manifests/final_train_norm_params.json` | `models/<modality>/final_train_norm_params.json` |
 | `test_results/` consolidated predictions, provenance, summaries, comparisons and plots | [test_evaluation](../../test_evaluation/) |
 | `movement_descriptors/` | [movement descriptors](../../../final_test/movement_descriptors/) |
-| `physio_angle_predictions/` | Drive; staged inputs for the [Physio Score notebook](../../../../notebooks/physio_score_sils_semantic.ipynb) |
+| `physio_angle_predictions/` | Drive; staged inputs for the [Physio Score notebook](../../../../notebooks/physio_score_four_modalities.ipynb) |
 
 The frame manifests and epochs 1–2 remain on Drive. The SHA256 values of the frame manifests, split and normalization are in each `manifest_identity.json`. Each `FINISHED` gives the SHA256 values for all three checkpoints. The held-out prediction provenance ties the consolidated CSV to epoch 3, the corresponding test manifest and the original normalization. The Physio Score exports are byte-identical copies of the corresponding held-out CSV and provenance.
 

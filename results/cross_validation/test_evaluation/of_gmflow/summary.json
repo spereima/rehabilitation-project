@@ -1,0 +1,7 @@
+{
+    "modality": "of_gmflow",
+    "test_frames": 348680,
+    "test_mae": 42.710357233991544,
+    "test_rmse": 51.61143834499125,
+    "checkpoint_epoch": 3
+}

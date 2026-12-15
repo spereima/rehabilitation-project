@@ -1,0 +1,287 @@
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_gmflow
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/final_train.json
+  split_name: final_train
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 3
+  batch_size: 16
+  num_workers: 2
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 1
+  checkpoint_save_every_batches: 1000
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_final
+  run_name: of_gmflow_final
+validation:
+  enabled: false
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[batch] Epoch 1/3 Batch 1000/68573: Loss=0.7886, MAE=21.043, RMSE=25.895; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 2000/68573: Loss=0.7088, MAE=19.560, RMSE=24.479; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 3000/68573: Loss=0.6583, MAE=18.596, RMSE=23.524; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 4000/68573: Loss=0.6238, MAE=17.890, RMSE=22.858; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 5000/68573: Loss=0.6008, MAE=17.412, RMSE=22.406; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 6000/68573: Loss=0.5812, MAE=17.016, RMSE=22.009; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 7000/68573: Loss=0.5650, MAE=16.686, RMSE=21.679; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 8000/68573: Loss=0.5507, MAE=16.383, RMSE=21.379; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 9000/68573: Loss=0.5395, MAE=16.150, RMSE=21.153; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 10000/68573: Loss=0.5293, MAE=15.936, RMSE=20.937; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 11000/68573: Loss=0.5212, MAE=15.765, RMSE=20.769; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 12000/68573: Loss=0.5131, MAE=15.580, RMSE=20.589; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 13000/68573: Loss=0.5056, MAE=15.419, RMSE=20.426; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 14000/68573: Loss=0.4984, MAE=15.262, RMSE=20.266; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 15000/68573: Loss=0.4922, MAE=15.118, RMSE=20.127; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 16000/68573: Loss=0.4866, MAE=14.991, RMSE=20.005; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 17000/68573: Loss=0.4826, MAE=14.886, RMSE=19.915; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 18000/68573: Loss=0.4776, MAE=14.768, RMSE=19.798; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 19000/68573: Loss=0.4726, MAE=14.653, RMSE=19.683; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 20000/68573: Loss=0.4681, MAE=14.554, RMSE=19.580; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 21000/68573: Loss=0.4640, MAE=14.460, RMSE=19.487; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 22000/68573: Loss=0.4604, MAE=14.378, RMSE=19.405; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 23000/68573: Loss=0.4573, MAE=14.303, RMSE=19.335; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 24000/68573: Loss=0.4543, MAE=14.226, RMSE=19.263; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 25000/68573: Loss=0.4510, MAE=14.147, RMSE=19.187; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 26000/68573: Loss=0.4479, MAE=14.070, RMSE=19.114; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 27000/68573: Loss=0.4450, MAE=13.999, RMSE=19.046; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 28000/68573: Loss=0.4414, MAE=13.919, RMSE=18.961; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 29000/68573: Loss=0.4386, MAE=13.852, RMSE=18.896; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 30000/68573: Loss=0.4359, MAE=13.786, RMSE=18.830; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 31000/68573: Loss=0.4330, MAE=13.717, RMSE=18.760; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 32000/68573: Loss=0.4304, MAE=13.656, RMSE=18.699; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 33000/68573: Loss=0.4283, MAE=13.601, RMSE=18.647; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 34000/68573: Loss=0.4258, MAE=13.540, RMSE=18.586; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 35000/68573: Loss=0.4236, MAE=13.485, RMSE=18.532; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 36000/68573: Loss=0.4215, MAE=13.433, RMSE=18.481; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 37000/68573: Loss=0.4195, MAE=13.381, RMSE=18.433; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 38000/68573: Loss=0.4174, MAE=13.331, RMSE=18.383; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 39000/68573: Loss=0.4155, MAE=13.282, RMSE=18.334; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 40000/68573: Loss=0.4139, MAE=13.239, RMSE=18.294; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 41000/68573: Loss=0.4119, MAE=13.193, RMSE=18.247; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 42000/68573: Loss=0.4100, MAE=13.146, RMSE=18.199; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 43000/68573: Loss=0.4083, MAE=13.101, RMSE=18.156; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 44000/68573: Loss=0.4066, MAE=13.059, RMSE=18.116; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 45000/68573: Loss=0.4048, MAE=13.015, RMSE=18.069; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 46000/68573: Loss=0.4031, MAE=12.971, RMSE=18.027; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 47000/68573: Loss=0.4015, MAE=12.932, RMSE=17.987; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 48000/68573: Loss=0.3999, MAE=12.891, RMSE=17.946; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 49000/68573: Loss=0.3983, MAE=12.851, RMSE=17.908; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 50000/68573: Loss=0.3968, MAE=12.811, RMSE=17.868; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 51000/68573: Loss=0.3952, MAE=12.770, RMSE=17.826; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 52000/68573: Loss=0.3940, MAE=12.735, RMSE=17.795; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 53000/68573: Loss=0.3927, MAE=12.700, RMSE=17.761; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 54000/68573: Loss=0.3914, MAE=12.665, RMSE=17.729; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 55000/68573: Loss=0.3903, MAE=12.634, RMSE=17.700; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 56000/68573: Loss=0.3889, MAE=12.596, RMSE=17.664; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 57000/68573: Loss=0.3877, MAE=12.562, RMSE=17.631; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 58000/68573: Loss=0.3866, MAE=12.531, RMSE=17.603; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 59000/68573: Loss=0.3853, MAE=12.498, RMSE=17.569; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 60000/68573: Loss=0.3843, MAE=12.466, RMSE=17.540; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 61000/68573: Loss=0.3830, MAE=12.432, RMSE=17.507; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 62000/68573: Loss=0.3820, MAE=12.402, RMSE=17.480; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 63000/68573: Loss=0.3808, MAE=12.371, RMSE=17.448; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 64000/68573: Loss=0.3797, MAE=12.342, RMSE=17.420; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 65000/68573: Loss=0.3787, MAE=12.314, RMSE=17.396; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 66000/68573: Loss=0.3777, MAE=12.287, RMSE=17.370; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 67000/68573: Loss=0.3767, MAE=12.259, RMSE=17.343; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 68000/68573: Loss=0.3756, MAE=12.230, RMSE=17.313; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 1/3 Batch 68573/68573: Loss=0.3749, MAE=12.214, RMSE=17.296; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[train] Epoch 1: Loss=0.3749, MAE=12.214, RMSE=17.296
+[save] checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/epoch_1.pth
+[save] last checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/last.pth
+[batch] Epoch 2/3 Batch 1000/68573: Loss=0.3059, MAE=10.292, RMSE=15.486; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 2000/68573: Loss=0.2993, MAE=10.161, RMSE=15.268; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 3000/68573: Loss=0.3019, MAE=10.200, RMSE=15.342; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 4000/68573: Loss=0.3018, MAE=10.186, RMSE=15.341; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 5000/68573: Loss=0.3016, MAE=10.175, RMSE=15.341; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 6000/68573: Loss=0.3018, MAE=10.169, RMSE=15.338; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 7000/68573: Loss=0.3007, MAE=10.139, RMSE=15.301; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 8000/68573: Loss=0.3010, MAE=10.137, RMSE=15.307; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 9000/68573: Loss=0.3006, MAE=10.125, RMSE=15.301; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 10000/68573: Loss=0.2996, MAE=10.106, RMSE=15.274; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 11000/68573: Loss=0.2991, MAE=10.092, RMSE=15.258; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 12000/68573: Loss=0.2981, MAE=10.074, RMSE=15.227; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 13000/68573: Loss=0.2989, MAE=10.080, RMSE=15.252; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 14000/68573: Loss=0.2988, MAE=10.077, RMSE=15.250; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 15000/68573: Loss=0.2994, MAE=10.082, RMSE=15.267; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 16000/68573: Loss=0.2990, MAE=10.069, RMSE=15.258; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 17000/68573: Loss=0.2988, MAE=10.063, RMSE=15.251; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 18000/68573: Loss=0.2980, MAE=10.042, RMSE=15.229; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 19000/68573: Loss=0.2972, MAE=10.025, RMSE=15.211; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 20000/68573: Loss=0.2972, MAE=10.020, RMSE=15.210; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 21000/68573: Loss=0.2967, MAE=10.009, RMSE=15.194; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 22000/68573: Loss=0.2959, MAE=9.990, RMSE=15.169; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 23000/68573: Loss=0.2956, MAE=9.978, RMSE=15.159; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 24000/68573: Loss=0.2956, MAE=9.976, RMSE=15.160; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 25000/68573: Loss=0.2956, MAE=9.973, RMSE=15.160; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 26000/68573: Loss=0.2951, MAE=9.960, RMSE=15.145; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 27000/68573: Loss=0.2941, MAE=9.942, RMSE=15.119; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 28000/68573: Loss=0.2939, MAE=9.934, RMSE=15.112; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 29000/68573: Loss=0.2939, MAE=9.929, RMSE=15.112; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 30000/68573: Loss=0.2940, MAE=9.925, RMSE=15.113; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 31000/68573: Loss=0.2934, MAE=9.913, RMSE=15.096; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 32000/68573: Loss=0.2929, MAE=9.902, RMSE=15.080; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 33000/68573: Loss=0.2927, MAE=9.894, RMSE=15.073; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 34000/68573: Loss=0.2922, MAE=9.884, RMSE=15.061; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 35000/68573: Loss=0.2919, MAE=9.875, RMSE=15.054; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 36000/68573: Loss=0.2914, MAE=9.863, RMSE=15.038; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 37000/68573: Loss=0.2911, MAE=9.853, RMSE=15.029; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 38000/68573: Loss=0.2907, MAE=9.841, RMSE=15.017; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 39000/68573: Loss=0.2904, MAE=9.832, RMSE=15.009; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 40000/68573: Loss=0.2908, MAE=9.832, RMSE=15.017; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 41000/68573: Loss=0.2906, MAE=9.824, RMSE=15.009; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 42000/68573: Loss=0.2902, MAE=9.814, RMSE=14.999; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 43000/68573: Loss=0.2898, MAE=9.801, RMSE=14.986; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 44000/68573: Loss=0.2896, MAE=9.794, RMSE=14.980; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 45000/68573: Loss=0.2892, MAE=9.782, RMSE=14.966; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 46000/68573: Loss=0.2887, MAE=9.768, RMSE=14.951; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 47000/68573: Loss=0.2885, MAE=9.759, RMSE=14.944; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 48000/68573: Loss=0.2881, MAE=9.749, RMSE=14.933; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 49000/68573: Loss=0.2880, MAE=9.742, RMSE=14.928; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 50000/68573: Loss=0.2879, MAE=9.735, RMSE=14.925; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 51000/68573: Loss=0.2875, MAE=9.725, RMSE=14.912; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 52000/68573: Loss=0.2875, MAE=9.718, RMSE=14.911; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 53000/68573: Loss=0.2871, MAE=9.706, RMSE=14.898; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 54000/68573: Loss=0.2868, MAE=9.696, RMSE=14.888; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 55000/68573: Loss=0.2867, MAE=9.691, RMSE=14.885; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 56000/68573: Loss=0.2864, MAE=9.681, RMSE=14.876; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 57000/68573: Loss=0.2862, MAE=9.673, RMSE=14.869; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 58000/68573: Loss=0.2861, MAE=9.669, RMSE=14.865; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 59000/68573: Loss=0.2859, MAE=9.662, RMSE=14.859; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 60000/68573: Loss=0.2855, MAE=9.651, RMSE=14.846; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 61000/68573: Loss=0.2852, MAE=9.642, RMSE=14.837; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 62000/68573: Loss=0.2848, MAE=9.631, RMSE=14.824; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 63000/68573: Loss=0.2846, MAE=9.624, RMSE=14.817; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 64000/68573: Loss=0.2843, MAE=9.615, RMSE=14.808; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 65000/68573: Loss=0.2840, MAE=9.607, RMSE=14.800; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 66000/68573: Loss=0.2838, MAE=9.600, RMSE=14.794; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 67000/68573: Loss=0.2836, MAE=9.593, RMSE=14.787; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 68000/68573: Loss=0.2835, MAE=9.587, RMSE=14.783; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 2/3 Batch 68573/68573: Loss=0.2834, MAE=9.584, RMSE=14.781; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[train] Epoch 2: Loss=0.2834, MAE=9.584, RMSE=14.781
+[save] checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/epoch_2.pth
+[save] last checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/last.pth
+[batch] Epoch 3/3 Batch 1000/68573: Loss=0.2466, MAE=8.543, RMSE=13.586; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 2000/68573: Loss=0.2495, MAE=8.653, RMSE=13.737; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 3000/68573: Loss=0.2541, MAE=8.713, RMSE=13.845; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 4000/68573: Loss=0.2604, MAE=8.822, RMSE=14.028; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 5000/68573: Loss=0.2616, MAE=8.847, RMSE=14.068; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 6000/68573: Loss=0.2622, MAE=8.865, RMSE=14.098; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 7000/68573: Loss=0.2619, MAE=8.861, RMSE=14.092; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 8000/68573: Loss=0.2599, MAE=8.825, RMSE=14.032; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 9000/68573: Loss=0.2606, MAE=8.838, RMSE=14.051; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 10000/68573: Loss=0.2611, MAE=8.846, RMSE=14.068; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 11000/68573: Loss=0.2611, MAE=8.847, RMSE=14.068; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 12000/68573: Loss=0.2615, MAE=8.851, RMSE=14.079; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 13000/68573: Loss=0.2618, MAE=8.851, RMSE=14.085; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 14000/68573: Loss=0.2616, MAE=8.845, RMSE=14.080; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 15000/68573: Loss=0.2619, MAE=8.843, RMSE=14.085; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 16000/68573: Loss=0.2620, MAE=8.845, RMSE=14.096; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 17000/68573: Loss=0.2617, MAE=8.840, RMSE=14.087; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 18000/68573: Loss=0.2616, MAE=8.838, RMSE=14.084; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 19000/68573: Loss=0.2610, MAE=8.827, RMSE=14.068; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 20000/68573: Loss=0.2603, MAE=8.813, RMSE=14.045; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 21000/68573: Loss=0.2596, MAE=8.798, RMSE=14.020; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 22000/68573: Loss=0.2596, MAE=8.794, RMSE=14.020; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 23000/68573: Loss=0.2598, MAE=8.796, RMSE=14.025; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 24000/68573: Loss=0.2598, MAE=8.793, RMSE=14.027; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 25000/68573: Loss=0.2603, MAE=8.800, RMSE=14.041; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 26000/68573: Loss=0.2598, MAE=8.789, RMSE=14.026; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 27000/68573: Loss=0.2600, MAE=8.786, RMSE=14.027; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 28000/68573: Loss=0.2600, MAE=8.784, RMSE=14.027; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 29000/68573: Loss=0.2602, MAE=8.783, RMSE=14.029; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 30000/68573: Loss=0.2604, MAE=8.784, RMSE=14.034; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 31000/68573: Loss=0.2604, MAE=8.783, RMSE=14.033; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 32000/68573: Loss=0.2601, MAE=8.778, RMSE=14.028; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 33000/68573: Loss=0.2602, MAE=8.777, RMSE=14.029; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 34000/68573: Loss=0.2600, MAE=8.770, RMSE=14.022; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 35000/68573: Loss=0.2601, MAE=8.770, RMSE=14.027; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 36000/68573: Loss=0.2601, MAE=8.769, RMSE=14.027; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 37000/68573: Loss=0.2599, MAE=8.765, RMSE=14.021; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 38000/68573: Loss=0.2598, MAE=8.761, RMSE=14.018; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 39000/68573: Loss=0.2598, MAE=8.760, RMSE=14.016; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 40000/68573: Loss=0.2594, MAE=8.753, RMSE=14.007; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 41000/68573: Loss=0.2591, MAE=8.745, RMSE=13.995; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 42000/68573: Loss=0.2591, MAE=8.743, RMSE=13.995; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 43000/68573: Loss=0.2592, MAE=8.744, RMSE=14.000; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 44000/68573: Loss=0.2590, MAE=8.738, RMSE=13.993; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 45000/68573: Loss=0.2591, MAE=8.736, RMSE=13.993; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 46000/68573: Loss=0.2588, MAE=8.731, RMSE=13.986; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 47000/68573: Loss=0.2587, MAE=8.726, RMSE=13.982; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 48000/68573: Loss=0.2587, MAE=8.723, RMSE=13.981; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 49000/68573: Loss=0.2585, MAE=8.718, RMSE=13.973; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 50000/68573: Loss=0.2582, MAE=8.711, RMSE=13.964; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 51000/68573: Loss=0.2581, MAE=8.705, RMSE=13.959; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 52000/68573: Loss=0.2582, MAE=8.705, RMSE=13.962; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 53000/68573: Loss=0.2581, MAE=8.700, RMSE=13.957; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 54000/68573: Loss=0.2578, MAE=8.693, RMSE=13.947; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 55000/68573: Loss=0.2576, MAE=8.688, RMSE=13.941; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 56000/68573: Loss=0.2573, MAE=8.682, RMSE=13.934; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 57000/68573: Loss=0.2572, MAE=8.679, RMSE=13.930; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 58000/68573: Loss=0.2572, MAE=8.675, RMSE=13.927; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 59000/68573: Loss=0.2568, MAE=8.667, RMSE=13.916; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 60000/68573: Loss=0.2567, MAE=8.663, RMSE=13.914; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 61000/68573: Loss=0.2566, MAE=8.659, RMSE=13.910; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 62000/68573: Loss=0.2564, MAE=8.652, RMSE=13.902; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 63000/68573: Loss=0.2561, MAE=8.647, RMSE=13.895; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 64000/68573: Loss=0.2561, MAE=8.644, RMSE=13.892; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 65000/68573: Loss=0.2560, MAE=8.640, RMSE=13.889; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 66000/68573: Loss=0.2559, MAE=8.638, RMSE=13.887; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 67000/68573: Loss=0.2558, MAE=8.633, RMSE=13.884; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 68000/68573: Loss=0.2559, MAE=8.632, RMSE=13.886; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[batch] Epoch 3/3 Batch 68573/68573: Loss=0.2558, MAE=8.629, RMSE=13.882; saved checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/batch_last.pth
+[train] Epoch 3: Loss=0.2558, MAE=8.629, RMSE=13.882
+[save] checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/epoch_3.pth
+[save] last checkpoint -> output/ucophyrehab_final/of_gmflow/final_train/of_gmflow_final/checkpoints/last.pth
+FINAL_FINISHED

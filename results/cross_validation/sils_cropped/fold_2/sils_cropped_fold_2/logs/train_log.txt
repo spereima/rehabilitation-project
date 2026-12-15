@@ -1,0 +1,181 @@
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: SilsFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: sils_cropped
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 1
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_2.json
+  split_name: fold_2
+model:
+  name: BaselineSilsModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: sils_cropped_fold_2
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[train] Epoch 1: Loss=0.0280, MAE=3.205, RMSE=4.168
+[validation] Epoch 1: Loss=0.0940, MAE=6.900, RMSE=9.094
+[save] best checkpoint -> output/ucophyrehab_5fold_all_cameras/sils_cropped/fold_2/sils_cropped_fold_2/checkpoints/best.pth, MAE=6.900
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/sils_cropped/fold_2/sils_cropped_fold_2/checkpoints/last.pth
+[train] Epoch 2: Loss=0.0077, MAE=1.832, RMSE=2.398
+[validation] Epoch 2: Loss=0.0849, MAE=6.568, RMSE=8.640
+[save] best checkpoint -> output/ucophyrehab_5fold_all_cameras/sils_cropped/fold_2/sils_cropped_fold_2/checkpoints/best.pth, MAE=6.568
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/sils_cropped/fold_2/sils_cropped_fold_2/checkpoints/last.pth
+[train] Epoch 3: Loss=0.0056, MAE=1.549, RMSE=2.030
+[validation] Epoch 3: Loss=0.0865, MAE=6.640, RMSE=8.722
+[early stopping] No improvement: 1/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/sils_cropped/fold_2/sils_cropped_fold_2/checkpoints/last.pth
+[train] Epoch 4: Loss=0.0045, MAE=1.403, RMSE=1.835
+[validation] Epoch 4: Loss=0.0849, MAE=6.480, RMSE=8.640
+[save] best checkpoint -> output/ucophyrehab_5fold_all_cameras/sils_cropped/fold_2/sils_cropped_fold_2/checkpoints/best.pth, MAE=6.480
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/sils_cropped/fold_2/sils_cropped_fold_2/checkpoints/last.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: SilsFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: sils_cropped
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 1
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_2.json
+  split_name: fold_2
+model:
+  name: BaselineSilsModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: sils_cropped_fold_2
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+Resuming training from epoch 5
+Best validation MAE: 6.480
+Epochs without improvement: 0/3
+[train] Epoch 5: Loss=0.0039, MAE=1.312, RMSE=1.715
+[validation] Epoch 5: Loss=0.0841, MAE=6.498, RMSE=8.602
+[early stopping] No improvement: 1/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/sils_cropped/fold_2/sils_cropped_fold_2/checkpoints/last.pth
+[train] Epoch 6: Loss=0.0035, MAE=1.244, RMSE=1.629
+[validation] Epoch 6: Loss=0.0822, MAE=6.463, RMSE=8.504
+[save] best checkpoint -> output/ucophyrehab_5fold_all_cameras/sils_cropped/fold_2/sils_cropped_fold_2/checkpoints/best.pth, MAE=6.463
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/sils_cropped/fold_2/sils_cropped_fold_2/checkpoints/last.pth
+[train] Epoch 7: Loss=0.0033, MAE=1.201, RMSE=1.571
+[validation] Epoch 7: Loss=0.0866, MAE=6.586, RMSE=8.731
+[early stopping] No improvement: 1/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/sils_cropped/fold_2/sils_cropped_fold_2/checkpoints/last.pth
+[train] Epoch 8: Loss=0.0031, MAE=1.170, RMSE=1.531
+[validation] Epoch 8: Loss=0.0846, MAE=6.457, RMSE=8.627
+[early stopping] No improvement: 2/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/sils_cropped/fold_2/sils_cropped_fold_2/checkpoints/last.pth
+[train] Epoch 9: Loss=0.0031, MAE=1.144, RMSE=1.498
+[validation] Epoch 9: Loss=0.0868, MAE=6.641, RMSE=8.739
+[early stopping] No improvement: 3/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/sils_cropped/fold_2/sils_cropped_fold_2/checkpoints/last.pth
+[early stopping] Stopped at epoch 9. Best validation MAE: 6.463
+CV_FINISHED
