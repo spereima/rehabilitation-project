@@ -233,3 +233,10 @@ venv/
 .DS_Store
 
 src/geometric_algorithm/*.pt
+
+# Demo: videos, precomputed data and weights live only in the Hugging Face Space
+demo/videos/
+demo/data/
+demo/jobs/
+demo/models/*.pt
+demo/models/*.joblib
