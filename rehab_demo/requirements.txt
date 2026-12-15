@@ -1,0 +1,13 @@
+fastapi==0.168.0
+uvicorn==0.56.0
+python-multipart
+numpy==2.5.4
+pandas==2.3.3
+scipy==1.18.1
+scikit-learn==1.6.1
+joblib
+opencv-python-headless==5.1.0.95
+ultralytics==8.4.216
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.11.0
+torchvision==0.26.0
