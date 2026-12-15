@@ -1,0 +1,881 @@
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_1.json
+  split_name: fold_1
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_1
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[train] Epoch 1: Loss=0.1065, MAE=5.970, RMSE=8.330
+[validation] Epoch 1: Loss=0.1634, MAE=9.021, RMSE=12.198
+[save] best checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/best.pth, MAE=9.021
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/last.pth
+[train] Epoch 2: Loss=0.0403, MAE=3.332, RMSE=4.853
+[validation] Epoch 2: Loss=0.1388, MAE=8.201, RMSE=11.243
+[save] best checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/best.pth, MAE=8.201
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/last.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_1.json
+  split_name: fold_1
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_1
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+Resuming training from epoch 3
+Best validation MAE: 8.201
+Epochs without improvement: 0/3
+[batch save] Epoch 3, batch 500/51572
+[batch save] Epoch 3, batch 1000/51572
+[batch save] Epoch 3, batch 1500/51572
+[batch save] Epoch 3, batch 2000/51572
+[batch save] Epoch 3, batch 2500/51572
+[batch save] Epoch 3, batch 3000/51572
+[batch save] Epoch 3, batch 3500/51572
+[batch save] Epoch 3, batch 4000/51572
+[batch save] Epoch 3, batch 4500/51572
+[batch save] Epoch 3, batch 5000/51572
+[batch save] Epoch 3, batch 5500/51572
+[batch save] Epoch 3, batch 6000/51572
+[batch save] Epoch 3, batch 6500/51572
+[batch save] Epoch 3, batch 7000/51572
+[batch save] Epoch 3, batch 7500/51572
+[batch save] Epoch 3, batch 8000/51572
+[batch save] Epoch 3, batch 8500/51572
+[batch save] Epoch 3, batch 9000/51572
+[batch save] Epoch 3, batch 9500/51572
+[batch save] Epoch 3, batch 10000/51572
+[batch save] Epoch 3, batch 10500/51572
+[batch save] Epoch 3, batch 11000/51572
+[batch save] Epoch 3, batch 11500/51572
+[batch save] Epoch 3, batch 12000/51572
+[batch save] Epoch 3, batch 12500/51572
+[batch save] Epoch 3, batch 13000/51572
+[batch save] Epoch 3, batch 13500/51572
+[batch save] Epoch 3, batch 14000/51572
+[batch save] Epoch 3, batch 14500/51572
+[batch save] Epoch 3, batch 15000/51572
+[batch save] Epoch 3, batch 15500/51572
+[batch save] Epoch 3, batch 16000/51572
+[batch save] Epoch 3, batch 16500/51572
+[batch save] Epoch 3, batch 17000/51572
+[batch save] Epoch 3, batch 17500/51572
+[batch save] Epoch 3, batch 18000/51572
+[batch save] Epoch 3, batch 18500/51572
+[batch save] Epoch 3, batch 19000/51572
+[batch save] Epoch 3, batch 19500/51572
+[batch save] Epoch 3, batch 20000/51572
+[batch save] Epoch 3, batch 20500/51572
+[batch save] Epoch 3, batch 21000/51572
+[batch save] Epoch 3, batch 21500/51572
+[batch save] Epoch 3, batch 22000/51572
+[batch save] Epoch 3, batch 22500/51572
+[batch save] Epoch 3, batch 23000/51572
+[batch save] Epoch 3, batch 23500/51572
+[batch save] Epoch 3, batch 24000/51572
+[batch save] Epoch 3, batch 24500/51572
+[batch save] Epoch 3, batch 25000/51572
+[batch save] Epoch 3, batch 25500/51572
+[batch save] Epoch 3, batch 26000/51572
+[batch save] Epoch 3, batch 26500/51572
+[batch save] Epoch 3, batch 27000/51572
+[batch save] Epoch 3, batch 27500/51572
+[batch save] Epoch 3, batch 28000/51572
+[batch save] Epoch 3, batch 28500/51572
+[batch save] Epoch 3, batch 29000/51572
+[batch save] Epoch 3, batch 29500/51572
+[batch save] Epoch 3, batch 30000/51572
+[batch save] Epoch 3, batch 30500/51572
+[batch save] Epoch 3, batch 31000/51572
+[batch save] Epoch 3, batch 31500/51572
+[batch save] Epoch 3, batch 32000/51572
+[batch save] Epoch 3, batch 32500/51572
+[batch save] Epoch 3, batch 33000/51572
+[batch save] Epoch 3, batch 33500/51572
+[batch save] Epoch 3, batch 34000/51572
+[batch save] Epoch 3, batch 34500/51572
+[batch save] Epoch 3, batch 35000/51572
+[batch save] Epoch 3, batch 35500/51572
+[batch save] Epoch 3, batch 36000/51572
+[batch save] Epoch 3, batch 36500/51572
+[batch save] Epoch 3, batch 37000/51572
+[batch save] Epoch 3, batch 37500/51572
+[batch save] Epoch 3, batch 38000/51572
+[batch save] Epoch 3, batch 38500/51572
+[batch save] Epoch 3, batch 39000/51572
+[batch save] Epoch 3, batch 39500/51572
+[batch save] Epoch 3, batch 40000/51572
+[batch save] Epoch 3, batch 40500/51572
+[batch save] Epoch 3, batch 41000/51572
+[batch save] Epoch 3, batch 41500/51572
+[batch save] Epoch 3, batch 42000/51572
+[batch save] Epoch 3, batch 42500/51572
+[batch save] Epoch 3, batch 43000/51572
+[batch save] Epoch 3, batch 43500/51572
+[batch save] Epoch 3, batch 44000/51572
+[batch save] Epoch 3, batch 44500/51572
+[batch save] Epoch 3, batch 45000/51572
+[batch save] Epoch 3, batch 45500/51572
+[batch save] Epoch 3, batch 46000/51572
+[batch save] Epoch 3, batch 46500/51572
+[batch save] Epoch 3, batch 47000/51572
+[batch save] Epoch 3, batch 47500/51572
+[batch save] Epoch 3, batch 48000/51572
+[batch save] Epoch 3, batch 48500/51572
+[batch save] Epoch 3, batch 49000/51572
+[batch save] Epoch 3, batch 49500/51572
+[batch save] Epoch 3, batch 50000/51572
+[batch save] Epoch 3, batch 50500/51572
+[batch save] Epoch 3, batch 51000/51572
+[batch save] Epoch 3, batch 51500/51572
+[batch save] Epoch 3, batch 51572/51572
+[train] Epoch 3: Loss=0.0294, MAE=2.756, RMSE=4.004
+[validation] Epoch 3: Loss=0.3732, MAE=13.526, RMSE=18.434
+[early stopping] No improvement: 1/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/last.pth
+[batch save] Epoch 4, batch 500/51572
+[batch save] Epoch 4, batch 1000/51572
+[batch save] Epoch 4, batch 1500/51572
+[batch save] Epoch 4, batch 2000/51572
+[batch save] Epoch 4, batch 2500/51572
+[batch save] Epoch 4, batch 3000/51572
+[batch save] Epoch 4, batch 3500/51572
+[batch save] Epoch 4, batch 4000/51572
+[batch save] Epoch 4, batch 4500/51572
+[batch save] Epoch 4, batch 5000/51572
+[batch save] Epoch 4, batch 5500/51572
+[batch save] Epoch 4, batch 6000/51572
+[batch save] Epoch 4, batch 6500/51572
+[batch save] Epoch 4, batch 7000/51572
+[batch save] Epoch 4, batch 7500/51572
+[batch save] Epoch 4, batch 8000/51572
+[batch save] Epoch 4, batch 8500/51572
+[batch save] Epoch 4, batch 9000/51572
+[batch save] Epoch 4, batch 9500/51572
+[batch save] Epoch 4, batch 10000/51572
+[batch save] Epoch 4, batch 10500/51572
+[batch save] Epoch 4, batch 11000/51572
+[batch save] Epoch 4, batch 11500/51572
+[batch save] Epoch 4, batch 12000/51572
+[batch save] Epoch 4, batch 12500/51572
+[batch save] Epoch 4, batch 13000/51572
+[batch save] Epoch 4, batch 13500/51572
+[batch save] Epoch 4, batch 14000/51572
+[batch save] Epoch 4, batch 14500/51572
+[batch save] Epoch 4, batch 15000/51572
+[batch save] Epoch 4, batch 15500/51572
+[batch save] Epoch 4, batch 16000/51572
+[batch save] Epoch 4, batch 16500/51572
+[batch save] Epoch 4, batch 17000/51572
+[batch save] Epoch 4, batch 17500/51572
+[batch save] Epoch 4, batch 18000/51572
+[batch save] Epoch 4, batch 18500/51572
+[batch save] Epoch 4, batch 19000/51572
+[batch save] Epoch 4, batch 19500/51572
+[batch save] Epoch 4, batch 20000/51572
+[batch save] Epoch 4, batch 20500/51572
+[batch save] Epoch 4, batch 21000/51572
+[batch save] Epoch 4, batch 21500/51572
+[batch save] Epoch 4, batch 22000/51572
+[batch save] Epoch 4, batch 22500/51572
+[batch save] Epoch 4, batch 23000/51572
+[batch save] Epoch 4, batch 23500/51572
+[batch save] Epoch 4, batch 24000/51572
+[batch save] Epoch 4, batch 24500/51572
+[batch save] Epoch 4, batch 25000/51572
+[batch save] Epoch 4, batch 25500/51572
+[batch save] Epoch 4, batch 26000/51572
+[batch save] Epoch 4, batch 26500/51572
+[batch save] Epoch 4, batch 27000/51572
+[batch save] Epoch 4, batch 27500/51572
+[batch save] Epoch 4, batch 28000/51572
+[batch save] Epoch 4, batch 28500/51572
+[batch save] Epoch 4, batch 29000/51572
+[batch save] Epoch 4, batch 29500/51572
+[batch save] Epoch 4, batch 30000/51572
+[batch save] Epoch 4, batch 30500/51572
+[batch save] Epoch 4, batch 31000/51572
+[batch save] Epoch 4, batch 31500/51572
+[batch save] Epoch 4, batch 32000/51572
+[batch save] Epoch 4, batch 32500/51572
+[batch save] Epoch 4, batch 33000/51572
+[batch save] Epoch 4, batch 33500/51572
+[batch save] Epoch 4, batch 34000/51572
+[batch save] Epoch 4, batch 34500/51572
+[batch save] Epoch 4, batch 35000/51572
+[batch save] Epoch 4, batch 35500/51572
+[batch save] Epoch 4, batch 36000/51572
+[batch save] Epoch 4, batch 36500/51572
+[batch save] Epoch 4, batch 37000/51572
+[batch save] Epoch 4, batch 37500/51572
+[batch save] Epoch 4, batch 38000/51572
+[batch save] Epoch 4, batch 38500/51572
+[batch save] Epoch 4, batch 39000/51572
+[batch save] Epoch 4, batch 39500/51572
+[batch save] Epoch 4, batch 40000/51572
+[batch save] Epoch 4, batch 40500/51572
+[batch save] Epoch 4, batch 41000/51572
+[batch save] Epoch 4, batch 41500/51572
+[batch save] Epoch 4, batch 42000/51572
+[batch save] Epoch 4, batch 42500/51572
+[batch save] Epoch 4, batch 43000/51572
+[batch save] Epoch 4, batch 43500/51572
+[batch save] Epoch 4, batch 44000/51572
+[batch save] Epoch 4, batch 44500/51572
+[batch save] Epoch 4, batch 45000/51572
+[batch save] Epoch 4, batch 45500/51572
+[batch save] Epoch 4, batch 46000/51572
+[batch save] Epoch 4, batch 46500/51572
+[batch save] Epoch 4, batch 47000/51572
+[batch save] Epoch 4, batch 47500/51572
+[batch save] Epoch 4, batch 48000/51572
+[batch save] Epoch 4, batch 48500/51572
+[batch save] Epoch 4, batch 49000/51572
+[batch save] Epoch 4, batch 49500/51572
+[batch save] Epoch 4, batch 50000/51572
+[batch save] Epoch 4, batch 50500/51572
+[batch save] Epoch 4, batch 51000/51572
+[batch save] Epoch 4, batch 51500/51572
+[batch save] Epoch 4, batch 51572/51572
+[train] Epoch 4: Loss=0.0239, MAE=2.456, RMSE=3.551
+[validation] Epoch 4: Loss=0.1381, MAE=8.098, RMSE=11.215
+[save] best checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/best.pth, MAE=8.098
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/last.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_1.json
+  split_name: fold_1
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_1
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+Resuming training from epoch 5
+Best validation MAE: 8.098
+Epochs without improvement: 0/3
+[batch save] Epoch 5, batch 500/51572
+[batch save] Epoch 5, batch 1000/51572
+[batch save] Epoch 5, batch 1500/51572
+[batch save] Epoch 5, batch 2000/51572
+[batch save] Epoch 5, batch 2500/51572
+[batch save] Epoch 5, batch 3000/51572
+[batch save] Epoch 5, batch 3500/51572
+[batch save] Epoch 5, batch 4000/51572
+[batch save] Epoch 5, batch 4500/51572
+[batch save] Epoch 5, batch 5000/51572
+[batch save] Epoch 5, batch 5500/51572
+[batch save] Epoch 5, batch 6000/51572
+[batch save] Epoch 5, batch 6500/51572
+[batch save] Epoch 5, batch 7000/51572
+[batch save] Epoch 5, batch 7500/51572
+[batch save] Epoch 5, batch 8000/51572
+[batch save] Epoch 5, batch 8500/51572
+[batch save] Epoch 5, batch 9000/51572
+[batch save] Epoch 5, batch 9500/51572
+[batch save] Epoch 5, batch 10000/51572
+[batch save] Epoch 5, batch 10500/51572
+[batch save] Epoch 5, batch 11000/51572
+[batch save] Epoch 5, batch 11500/51572
+[batch save] Epoch 5, batch 12000/51572
+[batch save] Epoch 5, batch 12500/51572
+[batch save] Epoch 5, batch 13000/51572
+[batch save] Epoch 5, batch 13500/51572
+[batch save] Epoch 5, batch 14000/51572
+[batch save] Epoch 5, batch 14500/51572
+[batch save] Epoch 5, batch 15000/51572
+[batch save] Epoch 5, batch 15500/51572
+[batch save] Epoch 5, batch 16000/51572
+[batch save] Epoch 5, batch 16500/51572
+[batch save] Epoch 5, batch 17000/51572
+[batch save] Epoch 5, batch 17500/51572
+[batch save] Epoch 5, batch 18000/51572
+[batch save] Epoch 5, batch 18500/51572
+[batch save] Epoch 5, batch 19000/51572
+[batch save] Epoch 5, batch 19500/51572
+[batch save] Epoch 5, batch 20000/51572
+[batch save] Epoch 5, batch 20500/51572
+[batch save] Epoch 5, batch 21000/51572
+[batch save] Epoch 5, batch 21500/51572
+[batch save] Epoch 5, batch 22000/51572
+[batch save] Epoch 5, batch 22500/51572
+[batch save] Epoch 5, batch 23000/51572
+[batch save] Epoch 5, batch 23500/51572
+[batch save] Epoch 5, batch 24000/51572
+[batch save] Epoch 5, batch 24500/51572
+[batch save] Epoch 5, batch 25000/51572
+[batch save] Epoch 5, batch 25500/51572
+[batch save] Epoch 5, batch 26000/51572
+[batch save] Epoch 5, batch 26500/51572
+[batch save] Epoch 5, batch 27000/51572
+[batch save] Epoch 5, batch 27500/51572
+[batch save] Epoch 5, batch 28000/51572
+[batch save] Epoch 5, batch 28500/51572
+[batch save] Epoch 5, batch 29000/51572
+[batch save] Epoch 5, batch 29500/51572
+[batch save] Epoch 5, batch 30000/51572
+[batch save] Epoch 5, batch 30500/51572
+[batch save] Epoch 5, batch 31000/51572
+[batch save] Epoch 5, batch 31500/51572
+[batch save] Epoch 5, batch 32000/51572
+[batch save] Epoch 5, batch 32500/51572
+[batch save] Epoch 5, batch 33000/51572
+[batch save] Epoch 5, batch 33500/51572
+[batch save] Epoch 5, batch 34000/51572
+[batch save] Epoch 5, batch 34500/51572
+[batch save] Epoch 5, batch 35000/51572
+[batch save] Epoch 5, batch 35500/51572
+[batch save] Epoch 5, batch 36000/51572
+[batch save] Epoch 5, batch 36500/51572
+[batch save] Epoch 5, batch 37000/51572
+[batch save] Epoch 5, batch 37500/51572
+[batch save] Epoch 5, batch 38000/51572
+[batch save] Epoch 5, batch 38500/51572
+[batch save] Epoch 5, batch 39000/51572
+[batch save] Epoch 5, batch 39500/51572
+[batch save] Epoch 5, batch 40000/51572
+[batch save] Epoch 5, batch 40500/51572
+[batch save] Epoch 5, batch 41000/51572
+[batch save] Epoch 5, batch 41500/51572
+[batch save] Epoch 5, batch 42000/51572
+[batch save] Epoch 5, batch 42500/51572
+[batch save] Epoch 5, batch 43000/51572
+[batch save] Epoch 5, batch 43500/51572
+[batch save] Epoch 5, batch 44000/51572
+[batch save] Epoch 5, batch 44500/51572
+[batch save] Epoch 5, batch 45000/51572
+[batch save] Epoch 5, batch 45500/51572
+[batch save] Epoch 5, batch 46000/51572
+[batch save] Epoch 5, batch 46500/51572
+[batch save] Epoch 5, batch 47000/51572
+[batch save] Epoch 5, batch 47500/51572
+[batch save] Epoch 5, batch 48000/51572
+[batch save] Epoch 5, batch 48500/51572
+[batch save] Epoch 5, batch 49000/51572
+[batch save] Epoch 5, batch 49500/51572
+[batch save] Epoch 5, batch 50000/51572
+[batch save] Epoch 5, batch 50500/51572
+[batch save] Epoch 5, batch 51000/51572
+[batch save] Epoch 5, batch 51500/51572
+[batch save] Epoch 5, batch 51572/51572
+[train] Epoch 5: Loss=0.0201, MAE=2.265, RMSE=3.250
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_1.json
+  split_name: fold_1
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 0
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_1
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[resume] Ignoring unreadable checkpoint output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth: Ran out of input
+[resume] From epoch 5
+[train] Epoch 5: Loss=0.0202, MAE=2.269, RMSE=3.253
+[validation] Epoch 5: Loss=0.1662, MAE=8.929, RMSE=12.303
+[early stopping] No improvement: 1/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/last.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_1.json
+  split_name: fold_1
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 0
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_1
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[resume] Ignoring unreadable checkpoint output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth: Ran out of input
+[resume] From epoch 6
+[train] Epoch 6: Loss=0.0181, MAE=2.144, RMSE=3.064
+[validation] Epoch 6: Loss=0.1560, MAE=8.481, RMSE=11.919
+[early stopping] No improvement: 2/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/last.pth
+[train] Epoch 7: Loss=0.0162, MAE=2.048, RMSE=2.909
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_1.json
+  split_name: fold_1
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 0
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_1
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[resume] From epoch 7
+[train] Epoch 7: Loss=0.0138, MAE=1.816, RMSE=2.555
+[validation] Epoch 7: Loss=0.1499, MAE=8.045, RMSE=11.501
+[save] best checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/best.pth, MAE=8.045
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/last.pth
+[train] Epoch 8: Loss=0.0098, MAE=1.540, RMSE=2.125
+[validation] Epoch 8: Loss=0.1347, MAE=7.626, RMSE=10.903
+[save] best checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/best.pth, MAE=7.626
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/last.pth
+[train] Epoch 9: Loss=0.0075, MAE=1.414, RMSE=1.928
+[validation] Epoch 9: Loss=0.1520, MAE=7.994, RMSE=11.582
+[early stopping] No improvement: 1/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/last.pth
+[train] Epoch 10: Loss=0.0066, MAE=1.318, RMSE=1.793
+[save] checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/epoch_10.pth
+[validation] Epoch 10: Loss=0.1528, MAE=8.268, RMSE=11.611
+[early stopping] No improvement: 2/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/last.pth
+CV_FINISHED
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_1.json
+  split_name: fold_1
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 1000
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_1
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[resume] From epoch 7
+[batch] Epoch 7/10 Batch 1000/51572: Loss=0.0123, MAE=1.959, RMSE=2.717; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 2000/51572: Loss=0.0151, MAE=2.008, RMSE=2.831; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 3000/51572: Loss=0.0146, MAE=2.002, RMSE=2.810; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 4000/51572: Loss=0.0150, MAE=2.007, RMSE=2.824; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 5000/51572: Loss=0.0161, MAE=2.025, RMSE=2.874; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 6000/51572: Loss=0.0160, MAE=2.021, RMSE=2.862; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 7000/51572: Loss=0.0155, MAE=2.019, RMSE=2.850; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 8000/51572: Loss=0.0153, MAE=2.018, RMSE=2.843; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 9000/51572: Loss=0.0155, MAE=2.026, RMSE=2.857; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 10000/51572: Loss=0.0157, MAE=2.031, RMSE=2.871; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 11000/51572: Loss=0.0158, MAE=2.036, RMSE=2.877; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 12000/51572: Loss=0.0158, MAE=2.037, RMSE=2.879; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 13000/51572: Loss=0.0156, MAE=2.035, RMSE=2.873; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 14000/51572: Loss=0.0156, MAE=2.035, RMSE=2.871; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 15000/51572: Loss=0.0154, MAE=2.033, RMSE=2.865; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 16000/51572: Loss=0.0155, MAE=2.033, RMSE=2.867; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 17000/51572: Loss=0.0155, MAE=2.033, RMSE=2.868; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 18000/51572: Loss=0.0155, MAE=2.033, RMSE=2.868; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 19000/51572: Loss=0.0154, MAE=2.032, RMSE=2.865; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_1/of_tvl1_fold_1/checkpoints/batch_last.pth

@@ -4,3 +4,13 @@ results/cross_validation/*/fold_*/*/*_angles.csv filter=lfs diff=lfs merge=lfs -
 results/cross_validation/test_evaluation/of_gmflow/all_predictions.csv filter=lfs diff=lfs merge=lfs -text
 results/cross_validation/test_evaluation/sils_cropped/all_predictions.csv filter=lfs diff=lfs merge=lfs -text
 results/physio_score/*.joblib filter=lfs diff=lfs merge=lfs -text
+results/cross_validation/of_tvl1/angle_predictions/of_tvl1_fold_3_angles.csv filter=lfs diff=lfs merge=lfs -text
+results/cross_validation/of_tvl1/angle_predictions/of_tvl1_fold_2_angles.csv filter=lfs diff=lfs merge=lfs -text
+results/cross_validation/of_tvl1/angle_predictions/of_tvl1_fold_4_angles.csv filter=lfs diff=lfs merge=lfs -text
+results/cross_validation/of_tvl1/angle_predictions/of_tvl1_fold_5_angles.csv filter=lfs diff=lfs merge=lfs -text
+results/cross_validation/of_tvl1/angle_predictions/of_tvl1_fold_1_angles.csv filter=lfs diff=lfs merge=lfs -text
+results/cross_validation/of_tvl1/angle_predictions/of_tvl1_all_angles.csv filter=lfs diff=lfs merge=lfs -text
+results/cross_validation/of_tvl1/angle_predictions/of_tvl1_final_angles.csv filter=lfs diff=lfs merge=lfs -text
+results/cross_validation/test_evaluation/of_tvl1/all_predictions.csv filter=lfs diff=lfs merge=lfs -text
+results/cross_validation/final_training/of_tvl1/final_train/of_tvl1_final/manifests/final_train_test.csv filter=lfs diff=lfs merge=lfs -text
+results/cross_validation/final_training/of_tvl1/final_train/of_tvl1_final/manifests/final_train_train.csv filter=lfs diff=lfs merge=lfs -text

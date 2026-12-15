@@ -1,0 +1,6 @@
+{
+  "status": "manually_completed",
+  "completed_epochs": 1,
+  "original_planned_epochs": 3,
+  "reason": "time_budget"
+}

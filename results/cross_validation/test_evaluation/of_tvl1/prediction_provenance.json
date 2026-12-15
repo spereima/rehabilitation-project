@@ -1,0 +1,23 @@
+{
+  "checkpoint": {
+    "path": "/content/drive/MyDrive/rehabilitation-project-data/cross_validation/output/ucophyrehab_final/of_tvl1/final_train/of_tvl1_final/checkpoints/epoch_1.pth",
+    "sha256": "5c2e3f48fdd69456bd4d98e8ebc6b9185a239d6332d45ebea76f77dcdf8950db"
+  },
+  "normalization": {
+    "path": "/content/drive/MyDrive/rehabilitation-project-data/cross_validation/output/ucophyrehab_final/of_tvl1/final_train/of_tvl1_final/manifests/final_train_norm_params.json",
+    "sha256": "7ef0a8180bdc2c02ec8eeade3c082f6b8c732514f046b49449cbe951122f0f6d"
+  },
+  "train_manifest": {
+    "path": "/content/drive/MyDrive/rehabilitation-project-data/cross_validation/output/ucophyrehab_final/of_tvl1/final_train/of_tvl1_final/manifests/final_train_train.csv",
+    "sha256": "b654027a9a78ef77d53c98157d65182508830a3cd7829035d6df9c79bc3f2313"
+  },
+  "test_manifest": {
+    "path": "/content/drive/MyDrive/rehabilitation-project-data/cross_validation/output/ucophyrehab_final/of_tvl1/final_train/of_tvl1_final/manifests/final_train_test.csv",
+    "sha256": "71d997b23f696775974bae4b9b612a35d6de1346a76be613ce41feb1fcdca9f6"
+  },
+  "predictions": {
+    "path": "/content/drive/MyDrive/rehabilitation-project-data/cross_validation/output/ucophyrehab_final/test_results/of_tvl1/all_predictions.csv",
+    "sha256": "742fbc83eccd7f04f9782a7403af88bc2291d72c89c00d234226daf7b306a51d"
+  },
+  "source_commit": "fdc4d6265116535a21418da1bfb09406542086d9"
+}

@@ -1,0 +1,7 @@
+{
+    "modality": "of_tvl1",
+    "test_frames": 348680,
+    "test_mae": 8.718164098219905,
+    "test_rmse": 13.291529100158598,
+    "checkpoint_epoch": 1
+}

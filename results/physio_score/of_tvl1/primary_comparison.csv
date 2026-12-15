@@ -1,0 +1,2 @@
+modality,feature_set,score_mae,score_rmse,spearman,within_recording_rho,problem_auc,problem_ap,problem_rate
+of_tvl1,movement + timing,0.5389030395170713,0.6212250296756734,0.1569422030145823,0.07579647708037685,0.675897782280761,0.202410899313859,0.07584269662921349

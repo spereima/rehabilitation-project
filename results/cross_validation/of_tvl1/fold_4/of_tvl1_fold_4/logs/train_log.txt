@@ -1,0 +1,1487 @@
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_4.json
+  split_name: fold_4
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 1000
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_4
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[batch] Epoch 1/10 Batch 1000/56611: Loss=0.6068, MAE=17.467, RMSE=22.404; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 2000/56611: Loss=0.5044, MAE=15.522, RMSE=20.252; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 3000/56611: Loss=0.4339, MAE=14.153, RMSE=18.594; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 4000/56611: Loss=0.3838, MAE=13.150, RMSE=17.347; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 5000/56611: Loss=0.3483, MAE=12.389, RMSE=16.406; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 6000/56611: Loss=0.3209, MAE=11.800, RMSE=15.659; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 7000/56611: Loss=0.2975, MAE=11.294, RMSE=15.001; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 8000/56611: Loss=0.2806, MAE=10.912, RMSE=14.521; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 9000/56611: Loss=0.2658, MAE=10.560, RMSE=14.076; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 10000/56611: Loss=0.2532, MAE=10.263, RMSE=13.699; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 11000/56611: Loss=0.2424, MAE=9.996, RMSE=13.364; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_4.json
+  split_name: fold_4
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 1000
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_4
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[resume] Epoch 1, after batch 11000/56611
+[batch] Epoch 1/10 Batch 12000/56611: Loss=0.2325, MAE=9.750, RMSE=13.050; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 13000/56611: Loss=0.2236, MAE=9.514, RMSE=12.758; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 14000/56611: Loss=0.2152, MAE=9.294, RMSE=12.478; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 15000/56611: Loss=0.2078, MAE=9.096, RMSE=12.227; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 16000/56611: Loss=0.2015, MAE=8.916, RMSE=12.007; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 17000/56611: Loss=0.1953, MAE=8.742, RMSE=11.788; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 18000/56611: Loss=0.1896, MAE=8.586, RMSE=11.587; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 19000/56611: Loss=0.1846, MAE=8.439, RMSE=11.404; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 20000/56611: Loss=0.1799, MAE=8.299, RMSE=11.227; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 21000/56611: Loss=0.1755, MAE=8.168, RMSE=11.064; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 22000/56611: Loss=0.1714, MAE=8.044, RMSE=10.909; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 23000/56611: Loss=0.1675, MAE=7.925, RMSE=10.757; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 24000/56611: Loss=0.1637, MAE=7.812, RMSE=10.612; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 25000/56611: Loss=0.1604, MAE=7.709, RMSE=10.483; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 26000/56611: Loss=0.1570, MAE=7.606, RMSE=10.350; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 27000/56611: Loss=0.1538, MAE=7.509, RMSE=10.225; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 28000/56611: Loss=0.1509, MAE=7.417, RMSE=10.109; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 29000/56611: Loss=0.1483, MAE=7.329, RMSE=10.001; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 30000/56611: Loss=0.1457, MAE=7.243, RMSE=9.890; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 31000/56611: Loss=0.1431, MAE=7.161, RMSE=9.787; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 32000/56611: Loss=0.1407, MAE=7.082, RMSE=9.688; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 33000/56611: Loss=0.1385, MAE=7.008, RMSE=9.593; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 34000/56611: Loss=0.1364, MAE=6.937, RMSE=9.505; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 35000/56611: Loss=0.1345, MAE=6.870, RMSE=9.425; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 36000/56611: Loss=0.1326, MAE=6.802, RMSE=9.339; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 37000/56611: Loss=0.1306, MAE=6.735, RMSE=9.253; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 38000/56611: Loss=0.1288, MAE=6.674, RMSE=9.177; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 39000/56611: Loss=0.1270, MAE=6.612, RMSE=9.096; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 40000/56611: Loss=0.1253, MAE=6.552, RMSE=9.023; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 41000/56611: Loss=0.1238, MAE=6.497, RMSE=8.953; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 42000/56611: Loss=0.1222, MAE=6.443, RMSE=8.885; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 43000/56611: Loss=0.1208, MAE=6.393, RMSE=8.823; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 44000/56611: Loss=0.1192, MAE=6.340, RMSE=8.752; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 45000/56611: Loss=0.1180, MAE=6.293, RMSE=8.695; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 46000/56611: Loss=0.1167, MAE=6.247, RMSE=8.637; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 47000/56611: Loss=0.1154, MAE=6.199, RMSE=8.574; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 48000/56611: Loss=0.1141, MAE=6.153, RMSE=8.516; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 49000/56611: Loss=0.1129, MAE=6.109, RMSE=8.461; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 50000/56611: Loss=0.1117, MAE=6.065, RMSE=8.404; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 51000/56611: Loss=0.1105, MAE=6.023, RMSE=8.349; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 52000/56611: Loss=0.1093, MAE=5.982, RMSE=8.295; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 53000/56611: Loss=0.1082, MAE=5.942, RMSE=8.243; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 54000/56611: Loss=0.1071, MAE=5.901, RMSE=8.189; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 55000/56611: Loss=0.1060, MAE=5.863, RMSE=8.139; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 56000/56611: Loss=0.1049, MAE=5.824, RMSE=8.088; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 1/10 Batch 56611/56611: Loss=0.1042, MAE=5.800, RMSE=8.056; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[train] Epoch 1: Loss=0.1042, MAE=5.800, RMSE=8.056
+[validation] Epoch 1: Loss=0.1719, MAE=8.451, RMSE=12.280
+[save] best checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/best.pth, MAE=8.451
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/last.pth
+[batch] Epoch 2/10 Batch 1000/56611: Loss=0.0403, MAE=3.506, RMSE=4.938; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 2000/56611: Loss=0.0444, MAE=3.559, RMSE=5.102; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 3000/56611: Loss=0.0467, MAE=3.603, RMSE=5.210; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 4000/56611: Loss=0.0470, MAE=3.619, RMSE=5.240; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 5000/56611: Loss=0.0460, MAE=3.589, RMSE=5.183; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 6000/56611: Loss=0.0465, MAE=3.591, RMSE=5.198; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 7000/56611: Loss=0.0456, MAE=3.583, RMSE=5.175; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_4.json
+  split_name: fold_4
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 1000
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_4
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[resume] Epoch 2, after batch 7000/56611
+[batch] Epoch 2/10 Batch 8000/56611: Loss=0.0455, MAE=3.573, RMSE=5.161; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 9000/56611: Loss=0.0457, MAE=3.567, RMSE=5.162; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_4.json
+  split_name: fold_4
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 1000
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_4
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[resume] Epoch 2, after batch 9000/56611
+[batch] Epoch 2/10 Batch 10000/56611: Loss=0.0453, MAE=3.553, RMSE=5.140; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 11000/56611: Loss=0.0452, MAE=3.550, RMSE=5.136; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 12000/56611: Loss=0.0450, MAE=3.539, RMSE=5.119; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 13000/56611: Loss=0.0448, MAE=3.531, RMSE=5.108; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 14000/56611: Loss=0.0446, MAE=3.522, RMSE=5.091; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 15000/56611: Loss=0.0446, MAE=3.518, RMSE=5.089; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 16000/56611: Loss=0.0445, MAE=3.512, RMSE=5.082; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 17000/56611: Loss=0.0447, MAE=3.509, RMSE=5.085; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 18000/56611: Loss=0.0449, MAE=3.507, RMSE=5.089; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 19000/56611: Loss=0.0449, MAE=3.501, RMSE=5.087; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 20000/56611: Loss=0.0447, MAE=3.491, RMSE=5.071; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 21000/56611: Loss=0.0444, MAE=3.480, RMSE=5.052; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 22000/56611: Loss=0.0440, MAE=3.468, RMSE=5.031; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 23000/56611: Loss=0.0438, MAE=3.460, RMSE=5.020; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 24000/56611: Loss=0.0435, MAE=3.449, RMSE=5.000; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 25000/56611: Loss=0.0433, MAE=3.444, RMSE=4.991; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 26000/56611: Loss=0.0433, MAE=3.441, RMSE=4.988; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 27000/56611: Loss=0.0431, MAE=3.432, RMSE=4.977; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 28000/56611: Loss=0.0430, MAE=3.426, RMSE=4.970; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 29000/56611: Loss=0.0428, MAE=3.418, RMSE=4.956; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 30000/56611: Loss=0.0427, MAE=3.412, RMSE=4.948; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 31000/56611: Loss=0.0425, MAE=3.405, RMSE=4.937; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 32000/56611: Loss=0.0423, MAE=3.397, RMSE=4.924; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 33000/56611: Loss=0.0422, MAE=3.389, RMSE=4.913; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 34000/56611: Loss=0.0422, MAE=3.384, RMSE=4.907; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 35000/56611: Loss=0.0421, MAE=3.379, RMSE=4.900; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 36000/56611: Loss=0.0422, MAE=3.374, RMSE=4.897; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 37000/56611: Loss=0.0419, MAE=3.365, RMSE=4.883; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 38000/56611: Loss=0.0417, MAE=3.357, RMSE=4.868; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 39000/56611: Loss=0.0415, MAE=3.351, RMSE=4.857; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 40000/56611: Loss=0.0413, MAE=3.344, RMSE=4.845; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 41000/56611: Loss=0.0412, MAE=3.337, RMSE=4.836; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 42000/56611: Loss=0.0411, MAE=3.332, RMSE=4.830; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 43000/56611: Loss=0.0409, MAE=3.325, RMSE=4.819; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 44000/56611: Loss=0.0409, MAE=3.320, RMSE=4.815; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 45000/56611: Loss=0.0408, MAE=3.313, RMSE=4.805; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 46000/56611: Loss=0.0407, MAE=3.309, RMSE=4.802; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 47000/56611: Loss=0.0406, MAE=3.302, RMSE=4.791; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 48000/56611: Loss=0.0406, MAE=3.298, RMSE=4.786; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 49000/56611: Loss=0.0405, MAE=3.293, RMSE=4.780; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 50000/56611: Loss=0.0403, MAE=3.286, RMSE=4.770; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 51000/56611: Loss=0.0402, MAE=3.282, RMSE=4.763; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 52000/56611: Loss=0.0400, MAE=3.274, RMSE=4.749; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 53000/56611: Loss=0.0399, MAE=3.267, RMSE=4.740; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 54000/56611: Loss=0.0398, MAE=3.261, RMSE=4.730; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 55000/56611: Loss=0.0397, MAE=3.255, RMSE=4.721; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 56000/56611: Loss=0.0396, MAE=3.250, RMSE=4.715; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 2/10 Batch 56611/56611: Loss=0.0396, MAE=3.247, RMSE=4.712; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[train] Epoch 2: Loss=0.0396, MAE=3.247, RMSE=4.712
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_4.json
+  split_name: fold_4
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 1000
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_4
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[resume] Epoch 2, after batch 56611/56611
+[train] Epoch 2: Loss=0.0396, MAE=3.247, RMSE=4.712
+[validation] Epoch 2: Loss=0.1766, MAE=8.744, RMSE=12.446
+[early stopping] No improvement: 1/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/last.pth
+[batch] Epoch 3/10 Batch 1000/56611: Loss=0.0330, MAE=2.849, RMSE=4.132; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 2000/56611: Loss=0.0313, MAE=2.815, RMSE=4.061; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 3000/56611: Loss=0.0308, MAE=2.813, RMSE=4.047; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 4000/56611: Loss=0.0308, MAE=2.810, RMSE=4.047; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 5000/56611: Loss=0.0304, MAE=2.809, RMSE=4.038; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 6000/56611: Loss=0.0297, MAE=2.807, RMSE=4.026; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 7000/56611: Loss=0.0302, MAE=2.804, RMSE=4.037; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 8000/56611: Loss=0.0305, MAE=2.805, RMSE=4.047; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 9000/56611: Loss=0.0297, MAE=2.792, RMSE=4.017; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 10000/56611: Loss=0.0300, MAE=2.795, RMSE=4.027; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 11000/56611: Loss=0.0298, MAE=2.791, RMSE=4.021; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 12000/56611: Loss=0.0299, MAE=2.792, RMSE=4.024; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 13000/56611: Loss=0.0300, MAE=2.792, RMSE=4.029; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 14000/56611: Loss=0.0299, MAE=2.788, RMSE=4.019; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 15000/56611: Loss=0.0298, MAE=2.784, RMSE=4.014; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 16000/56611: Loss=0.0298, MAE=2.784, RMSE=4.015; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 17000/56611: Loss=0.0300, MAE=2.786, RMSE=4.022; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 18000/56611: Loss=0.0301, MAE=2.784, RMSE=4.022; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 19000/56611: Loss=0.0300, MAE=2.782, RMSE=4.019; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 20000/56611: Loss=0.0302, MAE=2.781, RMSE=4.022; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 21000/56611: Loss=0.0299, MAE=2.776, RMSE=4.011; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 22000/56611: Loss=0.0297, MAE=2.771, RMSE=4.000; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 23000/56611: Loss=0.0298, MAE=2.770, RMSE=3.999; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 24000/56611: Loss=0.0298, MAE=2.769, RMSE=3.998; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 25000/56611: Loss=0.0299, MAE=2.769, RMSE=4.000; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 26000/56611: Loss=0.0297, MAE=2.763, RMSE=3.991; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 27000/56611: Loss=0.0297, MAE=2.761, RMSE=3.991; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 28000/56611: Loss=0.0297, MAE=2.759, RMSE=3.988; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 29000/56611: Loss=0.0297, MAE=2.757, RMSE=3.986; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 30000/56611: Loss=0.0297, MAE=2.755, RMSE=3.983; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 31000/56611: Loss=0.0297, MAE=2.754, RMSE=3.985; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 32000/56611: Loss=0.0298, MAE=2.754, RMSE=3.987; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 33000/56611: Loss=0.0298, MAE=2.752, RMSE=3.984; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 34000/56611: Loss=0.0297, MAE=2.748, RMSE=3.975; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_4.json
+  split_name: fold_4
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 1000
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_4
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[resume] Epoch 3, after batch 34000/56611
+[batch] Epoch 3/10 Batch 35000/56611: Loss=0.0297, MAE=2.747, RMSE=3.975; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 36000/56611: Loss=0.0296, MAE=2.743, RMSE=3.968; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 37000/56611: Loss=0.0296, MAE=2.741, RMSE=3.966; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 38000/56611: Loss=0.0296, MAE=2.740, RMSE=3.965; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 39000/56611: Loss=0.0296, MAE=2.738, RMSE=3.961; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 40000/56611: Loss=0.0296, MAE=2.738, RMSE=3.965; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 41000/56611: Loss=0.0295, MAE=2.735, RMSE=3.959; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 42000/56611: Loss=0.0296, MAE=2.733, RMSE=3.959; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 43000/56611: Loss=0.0295, MAE=2.729, RMSE=3.953; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 44000/56611: Loss=0.0295, MAE=2.728, RMSE=3.952; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 45000/56611: Loss=0.0296, MAE=2.728, RMSE=3.955; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 46000/56611: Loss=0.0296, MAE=2.726, RMSE=3.953; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 47000/56611: Loss=0.0296, MAE=2.724, RMSE=3.950; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 48000/56611: Loss=0.0296, MAE=2.722, RMSE=3.947; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 49000/56611: Loss=0.0295, MAE=2.720, RMSE=3.944; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 50000/56611: Loss=0.0294, MAE=2.716, RMSE=3.937; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 51000/56611: Loss=0.0294, MAE=2.715, RMSE=3.936; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 52000/56611: Loss=0.0295, MAE=2.714, RMSE=3.938; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 53000/56611: Loss=0.0294, MAE=2.711, RMSE=3.933; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 54000/56611: Loss=0.0293, MAE=2.708, RMSE=3.927; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 55000/56611: Loss=0.0293, MAE=2.706, RMSE=3.923; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 56000/56611: Loss=0.0293, MAE=2.704, RMSE=3.922; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 3/10 Batch 56611/56611: Loss=0.0292, MAE=2.703, RMSE=3.919; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[train] Epoch 3: Loss=0.0292, MAE=2.703, RMSE=3.919
+[validation] Epoch 3: Loss=0.1576, MAE=8.140, RMSE=11.757
+[save] best checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/best.pth, MAE=8.140
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/last.pth
+[batch] Epoch 4/10 Batch 1000/56611: Loss=0.0226, MAE=2.440, RMSE=3.448; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 2000/56611: Loss=0.0240, MAE=2.457, RMSE=3.503; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 3000/56611: Loss=0.0233, MAE=2.451, RMSE=3.482; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 4000/56611: Loss=0.0230, MAE=2.441, RMSE=3.465; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 5000/56611: Loss=0.0240, MAE=2.463, RMSE=3.517; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 6000/56611: Loss=0.0239, MAE=2.460, RMSE=3.517; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 7000/56611: Loss=0.0234, MAE=2.455, RMSE=3.498; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 8000/56611: Loss=0.0235, MAE=2.457, RMSE=3.500; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 9000/56611: Loss=0.0237, MAE=2.458, RMSE=3.508; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 10000/56611: Loss=0.0237, MAE=2.457, RMSE=3.505; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 11000/56611: Loss=0.0240, MAE=2.461, RMSE=3.518; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 12000/56611: Loss=0.0236, MAE=2.452, RMSE=3.500; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 13000/56611: Loss=0.0238, MAE=2.451, RMSE=3.503; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 14000/56611: Loss=0.0241, MAE=2.456, RMSE=3.516; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 15000/56611: Loss=0.0239, MAE=2.451, RMSE=3.506; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 16000/56611: Loss=0.0240, MAE=2.451, RMSE=3.508; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 17000/56611: Loss=0.0238, MAE=2.449, RMSE=3.502; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 18000/56611: Loss=0.0237, MAE=2.446, RMSE=3.496; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 19000/56611: Loss=0.0236, MAE=2.447, RMSE=3.497; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 20000/56611: Loss=0.0237, MAE=2.449, RMSE=3.504; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 21000/56611: Loss=0.0239, MAE=2.450, RMSE=3.510; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 22000/56611: Loss=0.0239, MAE=2.450, RMSE=3.510; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 23000/56611: Loss=0.0239, MAE=2.448, RMSE=3.509; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 24000/56611: Loss=0.0237, MAE=2.446, RMSE=3.502; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 25000/56611: Loss=0.0239, MAE=2.447, RMSE=3.508; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 26000/56611: Loss=0.0238, MAE=2.446, RMSE=3.504; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 27000/56611: Loss=0.0239, MAE=2.448, RMSE=3.509; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 28000/56611: Loss=0.0240, MAE=2.448, RMSE=3.513; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 29000/56611: Loss=0.0240, MAE=2.448, RMSE=3.512; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 30000/56611: Loss=0.0240, MAE=2.449, RMSE=3.515; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 31000/56611: Loss=0.0240, MAE=2.447, RMSE=3.513; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 32000/56611: Loss=0.0240, MAE=2.446, RMSE=3.513; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 33000/56611: Loss=0.0239, MAE=2.445, RMSE=3.509; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 34000/56611: Loss=0.0239, MAE=2.442, RMSE=3.504; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 35000/56611: Loss=0.0239, MAE=2.441, RMSE=3.505; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 36000/56611: Loss=0.0240, MAE=2.442, RMSE=3.509; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 37000/56611: Loss=0.0240, MAE=2.440, RMSE=3.506; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 38000/56611: Loss=0.0240, MAE=2.438, RMSE=3.504; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 39000/56611: Loss=0.0240, MAE=2.437, RMSE=3.503; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 40000/56611: Loss=0.0241, MAE=2.438, RMSE=3.507; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 41000/56611: Loss=0.0243, MAE=2.440, RMSE=3.513; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 42000/56611: Loss=0.0242, MAE=2.437, RMSE=3.508; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 43000/56611: Loss=0.0241, MAE=2.436, RMSE=3.505; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 44000/56611: Loss=0.0241, MAE=2.435, RMSE=3.505; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 45000/56611: Loss=0.0242, MAE=2.435, RMSE=3.504; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 46000/56611: Loss=0.0241, MAE=2.434, RMSE=3.504; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 47000/56611: Loss=0.0240, MAE=2.432, RMSE=3.499; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_4.json
+  split_name: fold_4
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 1000
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_4
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[resume] Epoch 4, after batch 47000/56611
+[batch] Epoch 4/10 Batch 48000/56611: Loss=0.0241, MAE=2.432, RMSE=3.500; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 49000/56611: Loss=0.0240, MAE=2.431, RMSE=3.498; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 50000/56611: Loss=0.0239, MAE=2.429, RMSE=3.494; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 51000/56611: Loss=0.0240, MAE=2.430, RMSE=3.499; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 52000/56611: Loss=0.0240, MAE=2.430, RMSE=3.499; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 53000/56611: Loss=0.0240, MAE=2.429, RMSE=3.497; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 54000/56611: Loss=0.0240, MAE=2.428, RMSE=3.497; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 55000/56611: Loss=0.0241, MAE=2.428, RMSE=3.498; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 56000/56611: Loss=0.0240, MAE=2.426, RMSE=3.493; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 4/10 Batch 56611/56611: Loss=0.0240, MAE=2.425, RMSE=3.493; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[train] Epoch 4: Loss=0.0240, MAE=2.425, RMSE=3.493
+[validation] Epoch 4: Loss=0.1588, MAE=8.302, RMSE=11.802
+[early stopping] No improvement: 1/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/last.pth
+[batch] Epoch 5/10 Batch 1000/56611: Loss=0.0164, MAE=2.171, RMSE=3.027; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 2000/56611: Loss=0.0173, MAE=2.200, RMSE=3.078; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 3000/56611: Loss=0.0184, MAE=2.227, RMSE=3.138; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 4000/56611: Loss=0.0196, MAE=2.233, RMSE=3.168; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 5000/56611: Loss=0.0201, MAE=2.243, RMSE=3.197; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 6000/56611: Loss=0.0205, MAE=2.249, RMSE=3.214; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 7000/56611: Loss=0.0199, MAE=2.242, RMSE=3.186; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 8000/56611: Loss=0.0201, MAE=2.244, RMSE=3.193; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 9000/56611: Loss=0.0202, MAE=2.249, RMSE=3.204; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 10000/56611: Loss=0.0201, MAE=2.246, RMSE=3.195; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 11000/56611: Loss=0.0202, MAE=2.248, RMSE=3.199; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 12000/56611: Loss=0.0202, MAE=2.247, RMSE=3.198; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 13000/56611: Loss=0.0200, MAE=2.244, RMSE=3.188; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 14000/56611: Loss=0.0200, MAE=2.244, RMSE=3.188; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 15000/56611: Loss=0.0202, MAE=2.248, RMSE=3.199; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 16000/56611: Loss=0.0202, MAE=2.247, RMSE=3.197; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 17000/56611: Loss=0.0201, MAE=2.245, RMSE=3.196; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 18000/56611: Loss=0.0201, MAE=2.246, RMSE=3.197; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 19000/56611: Loss=0.0204, MAE=2.251, RMSE=3.211; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 20000/56611: Loss=0.0204, MAE=2.252, RMSE=3.212; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 21000/56611: Loss=0.0202, MAE=2.251, RMSE=3.209; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 22000/56611: Loss=0.0203, MAE=2.251, RMSE=3.210; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 23000/56611: Loss=0.0204, MAE=2.251, RMSE=3.212; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 24000/56611: Loss=0.0202, MAE=2.250, RMSE=3.208; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 25000/56611: Loss=0.0203, MAE=2.250, RMSE=3.210; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 26000/56611: Loss=0.0203, MAE=2.251, RMSE=3.211; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 27000/56611: Loss=0.0202, MAE=2.249, RMSE=3.207; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 28000/56611: Loss=0.0204, MAE=2.251, RMSE=3.212; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 29000/56611: Loss=0.0205, MAE=2.252, RMSE=3.216; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 30000/56611: Loss=0.0204, MAE=2.250, RMSE=3.213; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 31000/56611: Loss=0.0205, MAE=2.251, RMSE=3.215; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 32000/56611: Loss=0.0204, MAE=2.250, RMSE=3.213; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 33000/56611: Loss=0.0204, MAE=2.251, RMSE=3.215; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 34000/56611: Loss=0.0205, MAE=2.251, RMSE=3.216; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 35000/56611: Loss=0.0205, MAE=2.251, RMSE=3.216; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 36000/56611: Loss=0.0205, MAE=2.251, RMSE=3.217; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 37000/56611: Loss=0.0205, MAE=2.250, RMSE=3.215; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 38000/56611: Loss=0.0205, MAE=2.249, RMSE=3.215; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 39000/56611: Loss=0.0205, MAE=2.248, RMSE=3.213; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 40000/56611: Loss=0.0205, MAE=2.249, RMSE=3.216; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 41000/56611: Loss=0.0205, MAE=2.248, RMSE=3.215; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 42000/56611: Loss=0.0206, MAE=2.249, RMSE=3.218; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_4.json
+  split_name: fold_4
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 1000
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_4
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[resume] Epoch 5, after batch 42000/56611
+[batch] Epoch 5/10 Batch 43000/56611: Loss=0.0206, MAE=2.248, RMSE=3.218; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 44000/56611: Loss=0.0206, MAE=2.249, RMSE=3.221; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 45000/56611: Loss=0.0207, MAE=2.250, RMSE=3.223; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 46000/56611: Loss=0.0208, MAE=2.251, RMSE=3.226; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 47000/56611: Loss=0.0208, MAE=2.251, RMSE=3.228; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 48000/56611: Loss=0.0208, MAE=2.251, RMSE=3.227; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 49000/56611: Loss=0.0207, MAE=2.249, RMSE=3.224; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 50000/56611: Loss=0.0208, MAE=2.249, RMSE=3.225; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 51000/56611: Loss=0.0208, MAE=2.249, RMSE=3.226; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 52000/56611: Loss=0.0208, MAE=2.249, RMSE=3.227; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 53000/56611: Loss=0.0208, MAE=2.248, RMSE=3.225; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 54000/56611: Loss=0.0208, MAE=2.249, RMSE=3.227; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 55000/56611: Loss=0.0209, MAE=2.249, RMSE=3.229; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 56000/56611: Loss=0.0209, MAE=2.249, RMSE=3.228; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 5/10 Batch 56611/56611: Loss=0.0209, MAE=2.248, RMSE=3.227; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[train] Epoch 5: Loss=0.0209, MAE=2.248, RMSE=3.227
+[validation] Epoch 5: Loss=0.1599, MAE=8.208, RMSE=11.844
+[early stopping] No improvement: 2/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/last.pth
+[batch] Epoch 6/10 Batch 1000/56611: Loss=0.0218, MAE=2.180, RMSE=3.168; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 2000/56611: Loss=0.0183, MAE=2.108, RMSE=2.994; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_4.json
+  split_name: fold_4
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 1000
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_4
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[resume] Epoch 6, after batch 2000/56611
+[batch] Epoch 6/10 Batch 3000/56611: Loss=0.0174, MAE=2.110, RMSE=2.986; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 4000/56611: Loss=0.0182, MAE=2.114, RMSE=3.006; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 5000/56611: Loss=0.0179, MAE=2.118, RMSE=3.004; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 6000/56611: Loss=0.0182, MAE=2.134, RMSE=3.032; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 7000/56611: Loss=0.0177, MAE=2.124, RMSE=3.009; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_4.json
+  split_name: fold_4
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 1000
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_4
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[resume] Epoch 6, after batch 7000/56611
+[batch] Epoch 6/10 Batch 8000/56611: Loss=0.0176, MAE=2.122, RMSE=3.007; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 9000/56611: Loss=0.0178, MAE=2.124, RMSE=3.017; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 10000/56611: Loss=0.0183, MAE=2.134, RMSE=3.040; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_4.json
+  split_name: fold_4
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 1000
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_4
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[resume] Epoch 6, after batch 10000/56611
+[batch] Epoch 6/10 Batch 11000/56611: Loss=0.0182, MAE=2.134, RMSE=3.036; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 12000/56611: Loss=0.0179, MAE=2.129, RMSE=3.025; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 13000/56611: Loss=0.0179, MAE=2.127, RMSE=3.022; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 14000/56611: Loss=0.0177, MAE=2.124, RMSE=3.015; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 15000/56611: Loss=0.0178, MAE=2.126, RMSE=3.017; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 16000/56611: Loss=0.0177, MAE=2.123, RMSE=3.009; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 17000/56611: Loss=0.0176, MAE=2.122, RMSE=3.009; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 18000/56611: Loss=0.0176, MAE=2.120, RMSE=3.005; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 19000/56611: Loss=0.0175, MAE=2.117, RMSE=2.999; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 20000/56611: Loss=0.0177, MAE=2.118, RMSE=3.005; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 21000/56611: Loss=0.0177, MAE=2.120, RMSE=3.010; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 22000/56611: Loss=0.0178, MAE=2.123, RMSE=3.017; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 23000/56611: Loss=0.0178, MAE=2.123, RMSE=3.015; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 24000/56611: Loss=0.0179, MAE=2.121, RMSE=3.012; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 25000/56611: Loss=0.0179, MAE=2.121, RMSE=3.013; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 26000/56611: Loss=0.0180, MAE=2.122, RMSE=3.017; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 27000/56611: Loss=0.0180, MAE=2.123, RMSE=3.018; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 28000/56611: Loss=0.0181, MAE=2.124, RMSE=3.019; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 29000/56611: Loss=0.0181, MAE=2.125, RMSE=3.020; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 30000/56611: Loss=0.0181, MAE=2.125, RMSE=3.021; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 31000/56611: Loss=0.0182, MAE=2.127, RMSE=3.028; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 32000/56611: Loss=0.0183, MAE=2.127, RMSE=3.028; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 33000/56611: Loss=0.0182, MAE=2.126, RMSE=3.026; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 34000/56611: Loss=0.0184, MAE=2.129, RMSE=3.032; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 35000/56611: Loss=0.0184, MAE=2.128, RMSE=3.030; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 36000/56611: Loss=0.0184, MAE=2.128, RMSE=3.031; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 37000/56611: Loss=0.0185, MAE=2.130, RMSE=3.035; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 38000/56611: Loss=0.0185, MAE=2.131, RMSE=3.039; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 39000/56611: Loss=0.0185, MAE=2.130, RMSE=3.038; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 40000/56611: Loss=0.0186, MAE=2.131, RMSE=3.040; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 41000/56611: Loss=0.0186, MAE=2.131, RMSE=3.040; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 42000/56611: Loss=0.0186, MAE=2.130, RMSE=3.039; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 43000/56611: Loss=0.0185, MAE=2.130, RMSE=3.040; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 44000/56611: Loss=0.0185, MAE=2.130, RMSE=3.038; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 45000/56611: Loss=0.0185, MAE=2.130, RMSE=3.038; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 46000/56611: Loss=0.0185, MAE=2.131, RMSE=3.041; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 47000/56611: Loss=0.0185, MAE=2.131, RMSE=3.041; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 48000/56611: Loss=0.0185, MAE=2.130, RMSE=3.039; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 49000/56611: Loss=0.0185, MAE=2.130, RMSE=3.041; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 50000/56611: Loss=0.0185, MAE=2.130, RMSE=3.041; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 51000/56611: Loss=0.0185, MAE=2.128, RMSE=3.038; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 52000/56611: Loss=0.0184, MAE=2.128, RMSE=3.035; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 53000/56611: Loss=0.0184, MAE=2.127, RMSE=3.034; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 54000/56611: Loss=0.0184, MAE=2.126, RMSE=3.032; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 55000/56611: Loss=0.0183, MAE=2.126, RMSE=3.032; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 56000/56611: Loss=0.0184, MAE=2.126, RMSE=3.032; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 6/10 Batch 56611/56611: Loss=0.0183, MAE=2.125, RMSE=3.031; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[train] Epoch 6: Loss=0.0183, MAE=2.125, RMSE=3.031
+[validation] Epoch 6: Loss=0.1518, MAE=8.040, RMSE=11.540
+[save] best checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/best.pth, MAE=8.040
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/last.pth
+[batch] Epoch 7/10 Batch 1000/56611: Loss=0.0133, MAE=1.926, RMSE=2.672; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 2000/56611: Loss=0.0145, MAE=1.961, RMSE=2.733; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 3000/56611: Loss=0.0152, MAE=1.979, RMSE=2.766; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 4000/56611: Loss=0.0144, MAE=1.974, RMSE=2.740; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 5000/56611: Loss=0.0144, MAE=1.984, RMSE=2.759; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 6000/56611: Loss=0.0147, MAE=1.995, RMSE=2.780; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 7000/56611: Loss=0.0146, MAE=1.995, RMSE=2.778; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 8000/56611: Loss=0.0147, MAE=1.996, RMSE=2.780; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 9000/56611: Loss=0.0151, MAE=2.003, RMSE=2.799; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 10000/56611: Loss=0.0153, MAE=2.009, RMSE=2.815; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 11000/56611: Loss=0.0156, MAE=2.011, RMSE=2.824; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 12000/56611: Loss=0.0158, MAE=2.013, RMSE=2.831; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 13000/56611: Loss=0.0159, MAE=2.018, RMSE=2.842; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 14000/56611: Loss=0.0160, MAE=2.019, RMSE=2.845; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 15000/56611: Loss=0.0162, MAE=2.022, RMSE=2.853; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 16000/56611: Loss=0.0161, MAE=2.021, RMSE=2.851; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 17000/56611: Loss=0.0162, MAE=2.024, RMSE=2.857; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 18000/56611: Loss=0.0161, MAE=2.022, RMSE=2.851; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 19000/56611: Loss=0.0162, MAE=2.026, RMSE=2.857; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 20000/56611: Loss=0.0163, MAE=2.029, RMSE=2.864; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 21000/56611: Loss=0.0164, MAE=2.030, RMSE=2.868; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 22000/56611: Loss=0.0163, MAE=2.029, RMSE=2.865; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 23000/56611: Loss=0.0162, MAE=2.027, RMSE=2.861; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 24000/56611: Loss=0.0162, MAE=2.029, RMSE=2.863; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 25000/56611: Loss=0.0162, MAE=2.028, RMSE=2.862; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 26000/56611: Loss=0.0162, MAE=2.029, RMSE=2.863; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 27000/56611: Loss=0.0162, MAE=2.030, RMSE=2.866; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 28000/56611: Loss=0.0162, MAE=2.031, RMSE=2.867; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 29000/56611: Loss=0.0164, MAE=2.032, RMSE=2.872; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 30000/56611: Loss=0.0164, MAE=2.030, RMSE=2.869; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 31000/56611: Loss=0.0164, MAE=2.032, RMSE=2.873; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 32000/56611: Loss=0.0165, MAE=2.032, RMSE=2.874; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 33000/56611: Loss=0.0165, MAE=2.032, RMSE=2.874; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 34000/56611: Loss=0.0165, MAE=2.032, RMSE=2.876; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 35000/56611: Loss=0.0165, MAE=2.032, RMSE=2.876; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 36000/56611: Loss=0.0165, MAE=2.034, RMSE=2.879; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_4.json
+  split_name: fold_4
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 1000
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_4
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[resume] Epoch 7, after batch 36000/56611
+[batch] Epoch 7/10 Batch 37000/56611: Loss=0.0166, MAE=2.033, RMSE=2.880; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 38000/56611: Loss=0.0167, MAE=2.035, RMSE=2.884; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 39000/56611: Loss=0.0167, MAE=2.035, RMSE=2.885; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 40000/56611: Loss=0.0167, MAE=2.034, RMSE=2.883; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 41000/56611: Loss=0.0168, MAE=2.036, RMSE=2.888; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 42000/56611: Loss=0.0168, MAE=2.036, RMSE=2.889; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 43000/56611: Loss=0.0167, MAE=2.037, RMSE=2.889; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 44000/56611: Loss=0.0168, MAE=2.037, RMSE=2.892; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 45000/56611: Loss=0.0169, MAE=2.038, RMSE=2.895; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 46000/56611: Loss=0.0168, MAE=2.038, RMSE=2.894; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 47000/56611: Loss=0.0168, MAE=2.037, RMSE=2.893; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 48000/56611: Loss=0.0169, MAE=2.039, RMSE=2.897; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 49000/56611: Loss=0.0169, MAE=2.039, RMSE=2.897; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 50000/56611: Loss=0.0169, MAE=2.039, RMSE=2.898; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 51000/56611: Loss=0.0169, MAE=2.039, RMSE=2.897; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 52000/56611: Loss=0.0169, MAE=2.039, RMSE=2.897; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 53000/56611: Loss=0.0169, MAE=2.039, RMSE=2.896; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 54000/56611: Loss=0.0169, MAE=2.040, RMSE=2.900; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 55000/56611: Loss=0.0170, MAE=2.040, RMSE=2.900; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 56000/56611: Loss=0.0170, MAE=2.041, RMSE=2.904; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 7/10 Batch 56611/56611: Loss=0.0171, MAE=2.041, RMSE=2.905; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[train] Epoch 7: Loss=0.0171, MAE=2.041, RMSE=2.905
+[validation] Epoch 7: Loss=0.1600, MAE=8.269, RMSE=11.846
+[early stopping] No improvement: 1/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/last.pth
+[batch] Epoch 8/10 Batch 1000/56611: Loss=0.0153, MAE=1.917, RMSE=2.702; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 2000/56611: Loss=0.0150, MAE=1.919, RMSE=2.698; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 3000/56611: Loss=0.0139, MAE=1.918, RMSE=2.665; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 4000/56611: Loss=0.0140, MAE=1.918, RMSE=2.664; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 5000/56611: Loss=0.0142, MAE=1.924, RMSE=2.681; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 6000/56611: Loss=0.0143, MAE=1.930, RMSE=2.696; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 7000/56611: Loss=0.0144, MAE=1.938, RMSE=2.710; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 8000/56611: Loss=0.0146, MAE=1.935, RMSE=2.714; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 9000/56611: Loss=0.0146, MAE=1.940, RMSE=2.721; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 10000/56611: Loss=0.0146, MAE=1.940, RMSE=2.722; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 11000/56611: Loss=0.0143, MAE=1.936, RMSE=2.710; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 12000/56611: Loss=0.0146, MAE=1.942, RMSE=2.723; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 13000/56611: Loss=0.0151, MAE=1.952, RMSE=2.747; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 14000/56611: Loss=0.0153, MAE=1.957, RMSE=2.761; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 15000/56611: Loss=0.0153, MAE=1.959, RMSE=2.764; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 16000/56611: Loss=0.0153, MAE=1.957, RMSE=2.760; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 17000/56611: Loss=0.0152, MAE=1.956, RMSE=2.757; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 18000/56611: Loss=0.0152, MAE=1.956, RMSE=2.758; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 19000/56611: Loss=0.0152, MAE=1.958, RMSE=2.763; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 20000/56611: Loss=0.0153, MAE=1.959, RMSE=2.765; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 21000/56611: Loss=0.0154, MAE=1.962, RMSE=2.774; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 22000/56611: Loss=0.0154, MAE=1.965, RMSE=2.777; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 23000/56611: Loss=0.0154, MAE=1.965, RMSE=2.777; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 24000/56611: Loss=0.0154, MAE=1.966, RMSE=2.781; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 25000/56611: Loss=0.0153, MAE=1.964, RMSE=2.773; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 26000/56611: Loss=0.0153, MAE=1.964, RMSE=2.776; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 27000/56611: Loss=0.0153, MAE=1.962, RMSE=2.771; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 28000/56611: Loss=0.0153, MAE=1.963, RMSE=2.774; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 29000/56611: Loss=0.0154, MAE=1.965, RMSE=2.779; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 30000/56611: Loss=0.0155, MAE=1.965, RMSE=2.780; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 31000/56611: Loss=0.0155, MAE=1.965, RMSE=2.780; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 32000/56611: Loss=0.0155, MAE=1.967, RMSE=2.782; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 33000/56611: Loss=0.0155, MAE=1.968, RMSE=2.786; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 34000/56611: Loss=0.0155, MAE=1.967, RMSE=2.783; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 35000/56611: Loss=0.0156, MAE=1.969, RMSE=2.788; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 36000/56611: Loss=0.0156, MAE=1.970, RMSE=2.789; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 37000/56611: Loss=0.0157, MAE=1.971, RMSE=2.792; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 38000/56611: Loss=0.0158, MAE=1.972, RMSE=2.797; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 39000/56611: Loss=0.0158, MAE=1.972, RMSE=2.797; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 40000/56611: Loss=0.0158, MAE=1.973, RMSE=2.800; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 41000/56611: Loss=0.0159, MAE=1.974, RMSE=2.801; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 42000/56611: Loss=0.0160, MAE=1.975, RMSE=2.805; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 43000/56611: Loss=0.0159, MAE=1.974, RMSE=2.803; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 44000/56611: Loss=0.0158, MAE=1.973, RMSE=2.799; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 45000/56611: Loss=0.0159, MAE=1.973, RMSE=2.802; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 46000/56611: Loss=0.0159, MAE=1.974, RMSE=2.804; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 47000/56611: Loss=0.0160, MAE=1.975, RMSE=2.807; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 48000/56611: Loss=0.0160, MAE=1.976, RMSE=2.809; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 49000/56611: Loss=0.0161, MAE=1.977, RMSE=2.812; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 50000/56611: Loss=0.0161, MAE=1.977, RMSE=2.813; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 51000/56611: Loss=0.0162, MAE=1.978, RMSE=2.815; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 52000/56611: Loss=0.0162, MAE=1.977, RMSE=2.813; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 53000/56611: Loss=0.0162, MAE=1.979, RMSE=2.818; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 54000/56611: Loss=0.0163, MAE=1.979, RMSE=2.818; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 55000/56611: Loss=0.0162, MAE=1.978, RMSE=2.817; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 56000/56611: Loss=0.0163, MAE=1.979, RMSE=2.819; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 8/10 Batch 56611/56611: Loss=0.0162, MAE=1.979, RMSE=2.818; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[train] Epoch 8: Loss=0.0162, MAE=1.979, RMSE=2.818
+[validation] Epoch 8: Loss=0.1817, MAE=8.734, RMSE=12.623
+[early stopping] No improvement: 2/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/last.pth
+[batch] Epoch 9/10 Batch 1000/56611: Loss=0.0119, MAE=1.838, RMSE=2.545; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 2000/56611: Loss=0.0135, MAE=1.864, RMSE=2.610; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 3000/56611: Loss=0.0144, MAE=1.881, RMSE=2.650; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+CONFIG:
+ data:
+  dataset_root: dataset_check_frames_small_additional
+  dataset_loader: RGBFolderDataset
+  splits:
+  - train
+  - val
+  split_normalizer: train
+  metadata_json: dataset_check/dataset_3d_with_angles.json
+  modality: of_tvl1
+  file_ext: png
+  frame_zfill: 4
+  image_size:
+  - 224
+  - 224
+  T: 32
+  channels: 3
+  stride: 8
+  include_subjects: []
+  include_exercises: []
+  include_cameras:
+  - cam0
+  - cam1
+  - cam2
+  - cam3
+  - cam4
+  subject_to_folder:
+    type: identity
+  normalization:
+    function: zscore
+  split_path: data/splits/cross_validation/fold_4.json
+  split_name: fold_4
+model:
+  name: BaselineRGBModel
+  backbone: resnet18
+  hidden_dim: 256
+training:
+  seed: 42
+  epochs: 10
+  batch_size: 16
+  num_workers: 4
+  lr: 0.0001
+  weight_decay: 0.05
+  amp: true
+  grad_clip: 1.0
+  device: cuda
+  checkpoint_save_every: 10
+  checkpoint_save_every_batches: 1000
+loss:
+  loss: mse
+project:
+  name: ucophyrehab_5fold_all_cameras
+  run_name: of_tvl1_fold_4
+validation:
+  enabled: true
+  every_n_epochs: 1
+metrics:
+- mae
+- rmse
+test:
+  checkpoint_epoch: 3
+  batch_size: 8
+  num_workers: 4
+  device: cuda
+logging:
+  runs_dir: runs
+  print_every: 50
+  tensorboard_log: false
+experiment: {}
+
+Using device: cuda
+[resume] Epoch 9, after batch 3000/56611
+[batch] Epoch 9/10 Batch 4000/56611: Loss=0.0149, MAE=1.900, RMSE=2.690; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 5000/56611: Loss=0.0148, MAE=1.895, RMSE=2.682; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 6000/56611: Loss=0.0148, MAE=1.893, RMSE=2.679; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 7000/56611: Loss=0.0143, MAE=1.886, RMSE=2.658; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 8000/56611: Loss=0.0142, MAE=1.889, RMSE=2.663; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 9000/56611: Loss=0.0139, MAE=1.889, RMSE=2.655; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 10000/56611: Loss=0.0140, MAE=1.892, RMSE=2.660; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 11000/56611: Loss=0.0138, MAE=1.891, RMSE=2.655; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 12000/56611: Loss=0.0141, MAE=1.895, RMSE=2.667; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 13000/56611: Loss=0.0141, MAE=1.899, RMSE=2.672; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 14000/56611: Loss=0.0141, MAE=1.897, RMSE=2.669; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 15000/56611: Loss=0.0142, MAE=1.899, RMSE=2.673; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 16000/56611: Loss=0.0143, MAE=1.903, RMSE=2.681; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 17000/56611: Loss=0.0141, MAE=1.900, RMSE=2.672; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 18000/56611: Loss=0.0141, MAE=1.903, RMSE=2.677; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 19000/56611: Loss=0.0142, MAE=1.905, RMSE=2.681; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 20000/56611: Loss=0.0143, MAE=1.907, RMSE=2.687; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 21000/56611: Loss=0.0144, MAE=1.910, RMSE=2.692; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 22000/56611: Loss=0.0144, MAE=1.912, RMSE=2.697; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 23000/56611: Loss=0.0145, MAE=1.913, RMSE=2.700; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 24000/56611: Loss=0.0145, MAE=1.913, RMSE=2.699; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 25000/56611: Loss=0.0144, MAE=1.911, RMSE=2.695; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 26000/56611: Loss=0.0142, MAE=1.910, RMSE=2.690; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 27000/56611: Loss=0.0142, MAE=1.910, RMSE=2.689; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 28000/56611: Loss=0.0141, MAE=1.910, RMSE=2.687; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 29000/56611: Loss=0.0143, MAE=1.911, RMSE=2.693; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 30000/56611: Loss=0.0143, MAE=1.912, RMSE=2.693; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 31000/56611: Loss=0.0143, MAE=1.912, RMSE=2.695; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 32000/56611: Loss=0.0144, MAE=1.914, RMSE=2.698; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 33000/56611: Loss=0.0143, MAE=1.912, RMSE=2.694; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 34000/56611: Loss=0.0143, MAE=1.912, RMSE=2.694; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 35000/56611: Loss=0.0146, MAE=1.916, RMSE=2.706; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 36000/56611: Loss=0.0145, MAE=1.916, RMSE=2.703; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 37000/56611: Loss=0.0146, MAE=1.917, RMSE=2.707; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 38000/56611: Loss=0.0146, MAE=1.916, RMSE=2.705; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 39000/56611: Loss=0.0146, MAE=1.917, RMSE=2.706; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 40000/56611: Loss=0.0146, MAE=1.917, RMSE=2.708; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 41000/56611: Loss=0.0146, MAE=1.916, RMSE=2.706; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 42000/56611: Loss=0.0146, MAE=1.916, RMSE=2.707; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 43000/56611: Loss=0.0148, MAE=1.919, RMSE=2.714; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 44000/56611: Loss=0.0148, MAE=1.919, RMSE=2.716; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 45000/56611: Loss=0.0149, MAE=1.920, RMSE=2.719; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 46000/56611: Loss=0.0149, MAE=1.920, RMSE=2.718; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 47000/56611: Loss=0.0150, MAE=1.920, RMSE=2.720; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 48000/56611: Loss=0.0150, MAE=1.921, RMSE=2.721; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 49000/56611: Loss=0.0150, MAE=1.921, RMSE=2.722; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 50000/56611: Loss=0.0150, MAE=1.922, RMSE=2.724; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 51000/56611: Loss=0.0150, MAE=1.922, RMSE=2.724; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 52000/56611: Loss=0.0151, MAE=1.924, RMSE=2.729; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 53000/56611: Loss=0.0152, MAE=1.925, RMSE=2.732; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 54000/56611: Loss=0.0152, MAE=1.925, RMSE=2.733; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 55000/56611: Loss=0.0152, MAE=1.926, RMSE=2.734; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 56000/56611: Loss=0.0152, MAE=1.926, RMSE=2.735; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[batch] Epoch 9/10 Batch 56611/56611: Loss=0.0152, MAE=1.926, RMSE=2.736; saved checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/batch_last.pth
+[train] Epoch 9: Loss=0.0152, MAE=1.926, RMSE=2.736
+[validation] Epoch 9: Loss=0.1575, MAE=8.168, RMSE=11.753
+[early stopping] No improvement: 3/3
+[save] last checkpoint -> output/ucophyrehab_5fold_all_cameras/of_tvl1/fold_4/of_tvl1_fold_4/checkpoints/last.pth
+[early stopping] Stopped at epoch 9. Best validation MAE: 8.040
+CV_FINISHED
