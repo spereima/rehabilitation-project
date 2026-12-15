@@ -235,8 +235,8 @@ venv/
 src/geometric_algorithm/*.pt
 
 # Demo: videos, precomputed data and weights live only in the Hugging Face Space
-demo/videos/
-demo/data/
-demo/jobs/
-demo/models/*.pt
-demo/models/*.joblib
+rehab_demo/videos/
+rehab_demo/data/
+rehab_demo/jobs/
+rehab_demo/models/*.pt
+rehab_demo/models/*.joblib
