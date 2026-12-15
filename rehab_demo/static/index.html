@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Questrial&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=41">
+</head>
+<body>
+<header class="top">
+  <h1 data-t="title"></h1>
+  <div class="bar-top">
+    <nav class="modes" role="tablist">
+      <button class="mode active" data-mode="dataset" role="tab" aria-selected="true" data-t="mode_dataset"></button>
+      <button class="mode" data-mode="live" role="tab" aria-selected="false" data-t="mode_live"></button>
+      <button class="mode" data-mode="example" role="tab" aria-selected="false" data-t="mode_example"></button>
+    </nav>
+  </div>
+  <p class="lead" data-t="lead"></p>
+</header>
+
+<section class="picker" id="dataset-picker">
+  <label class="field"><span data-t="subject"></span><select id="subject"></select></label>
+  <label class="field wide"><span data-t="exercise"></span><select id="exercise"></select></label>
+  <p class="split-note" id="split-note"></p>
+</section>
+
+<section class="picker" id="example-picker" hidden>
+  <p class="split-note" data-t="example_note"></p>
+</section>
+
+<section class="picker live" id="live-picker" hidden>
+  <div class="tips">
+    <p data-t="tips"></p>
+    <p data-t="rgb_note"></p>
+  </div>
+  <div class="live-run">
+    <label class="field wide"><span data-t="exercise"></span><select id="live-exercise"></select></label>
+    <label class="run"><input type="file" id="upload" accept="video/*"><span data-t="upload"></span></label>
+  </div>
+  <div class="progress" id="progress" hidden><div class="bar"><span id="bar"></span></div><span id="progress-text"></span></div>
+</section>
+
+<main class="stage" id="stage">
+  <div class="screen">
+    <div class="frame-box" id="frame-box">
+      <video id="video" muted playsinline preload="auto"></video>
+      <canvas id="overlay"></canvas>
+      <div class="dial" id="dial">
+        <svg viewBox="0 0 200 120" aria-hidden="true"><path id="dial-track" d="M20 110 A80 80 0 0 1 180 110" /><path id="dial-arc" d="" /></svg>
+        <div class="dial-value"><span id="angle-now">–</span><small>°</small></div>
+        <div class="dial-label" id="dial-label"></div>
+        <div class="dial-rows">
+          <div><i class="sw fused"></i><span data-t="dial_fused"></span> <b id="fused-now">–</b></div>
+          <div><i class="sw sils"></i><span data-t="dial_sils"></span> <b id="sils-now">–</b></div>
+          <div><i class="sw mocap"></i><span data-t="dial_mocap"></span> <b id="mocap-now">–</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="facts">
+    <div class="fact">
+      <h2 data-t="recognized_h"></h2>
+      <p class="value"><span id="recog-name">–</span></p>
+      <p class="sub" id="recog-detail"></p>
+      <p class="sub" id="recog-check"></p>
+    </div>
+    <div class="fact">
+      <h2 data-t="reps_h"></h2>
+      <p class="value"><span id="rep-now">–</span><small id="rep-total"></small></p>
+      <p class="sub" id="rep-detail"></p>
+    </div>
+    <div class="fact">
+      <h2 data-t="trunk_h"></h2>
+      <p class="value" id="trunk-now">–</p>
+      <p class="sub" id="trunk-detail"></p>
+    </div>
+    <div class="fact">
+      <h2 data-t="reliability_h"></h2>
+      <p class="value"><span id="reliability">–</span><span class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i></span></p>
+      <p class="sub" data-t="reliability_sub"></p>
+    </div>
+    <div class="controls">
+      <button id="play" class="play"></button>
+      <span class="time" id="time">0.0</span>
+      <label class="speed"><span data-t="speed"></span> <select id="speed"><option>0.5</option><option selected>1</option><option>2</option></select></label>
+      <label class="toggle"><input type="checkbox" id="show-skeleton" checked> <span data-t="skeleton"></span></label>
+    </div>
+  </section>
+
+  <section class="chart-box">
+    <h2 class="section-h" data-t="chart_h"></h2>
+    <fieldset class="series" id="series">
+      <legend class="sr-only" data-t="series_h"></legend>
+      <label style="--c: var(--fused)"><input type="checkbox" id="show-fused" checked><span data-t="legend_fused"></span></label>
+      <label style="--c: var(--sils)"><input type="checkbox" id="show-sils" checked><span data-t="legend_sils"></span></label>
+      <label style="--c: var(--combined)"><input type="checkbox" id="show-combined" checked><span data-t="legend_combined"></span></label>
+      <label class="dash" style="--c: var(--cameras)"><input type="checkbox" id="show-cameras"><span data-t="legend_cameras"></span></label>
+      <label class="dash" style="--c: var(--mocap)"><input type="checkbox" id="show-mocap" checked><span data-t="legend_mocap"></span></label>
+      <label class="area" style="--c: var(--band-edge)"><input type="checkbox" id="show-reps" checked><span data-t="legend_band"></span></label>
+      <label class="mark" style="--c: var(--ann)"><input type="checkbox" id="show-ann" checked><span data-t="legend_ann"></span></label>
+    </fieldset>
+    <canvas id="chart" tabindex="0"></canvas>
+  </section>
+
+  <section class="reps-box">
+    <h2 class="section-h" data-t="table_h"></h2>
+    <div class="table-box">
+      <table>
+        <thead><tr id="reps-head"></tr></thead>
+        <tbody id="reps"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<section class="results" id="results" hidden></section>
+
+<footer class="foot">
+  <p class="cite" data-t="cite"></p>
+</footer>
+
+<script src="/static/app.js?v=38"></script>
+</body>
+</html>
