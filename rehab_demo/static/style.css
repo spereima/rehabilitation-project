@@ -176,9 +176,6 @@ h1 {
 .fact .value small { font: inherit; }
 .fact .sub { margin-top: 4px; font-size: 14px; line-height: 1.45; color: #46524f; }
 .fact .value + .sub { margin-top: 6px; font-size: 15px; color: var(--ink); }
-.meter { display: flex; gap: 3px; align-self: center; }
-.meter i { width: 6px; height: 18px; border-radius: 2px; background: var(--line); }
-.meter[data-level="low"] i:first-child, .meter[data-level="medium"] i:nth-child(-n+2), .meter[data-level="high"] i { background: var(--fused); }
 
 .chart-box, .reps-box { grid-column: 1 / -1; min-width: 0; }
 

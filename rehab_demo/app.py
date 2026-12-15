@@ -28,7 +28,7 @@ def index():
 
 
 def run(job, folder, videos, joint, rgb):
-    import live
+    import rehab_demo.live as live
 
     def report(progress, message):
         jobs[job].update(progress=progress, message=message)

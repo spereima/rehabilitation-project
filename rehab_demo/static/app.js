@@ -35,8 +35,7 @@ const T = {
   tips: 'One person, whole body in frame, side view, up to 30 seconds.',
   rgb_note: 'An ordinary camera video takes about 30 minutes for 20 seconds of video, and its angles are approximate.',
   uploading_rgb: 'Ordinary video, about 30 minutes for 20 seconds…',
-  recognized_h: 'Recognised exercise', reps_h: 'Repetition', trunk_h: 'Trunk', reliability_h: 'Amplitude reliability',
-  reliability_sub: 'How well the amplitude agrees between cameras.',
+  recognized_h: 'Recognised exercise', reps_h: 'Repetition', trunk_h: 'Trunk',
   dial_fused: 'Geometric', dial_sils: 'Network', dial_mocap: 'Mocap',
   chart_h: 'Angle over time', series_h: 'What to show on the chart', table_h: 'Repetitions',
   legend_fused: 'Geometric algorithm angle', legend_sils: 'Segmentation network angle', legend_combined: 'Combined angle (geometry + network)',
@@ -49,7 +48,6 @@ const T = {
   sec: 's', per_sec: '°/s', of: (n) => `of ${n}`, between: 'between repetitions',
   rep_detail: (rom, dur) => `amplitude ${rom}°, duration ${dur} s`,
   stable: 'Stable', moving: 'Moving', stable_pct: (p) => `stable ${p}% of the time`,
-  reliability: { high: 'High', medium: 'Medium', low: 'Low' },
   knee_all: 'knee, all cameras', elbow_all: 'elbow, all cameras', knee: 'knee', elbow: 'elbow',
   none: 'not recognised',
   limb: { left_knee: 'left knee', right_knee: 'right knee', left_elbow: 'left elbow', right_elbow: 'right elbow' },
@@ -477,10 +475,7 @@ function describeRecording() {
   const single = Object.keys(d.joints || {}).length < 2;
   const knee = (live ? d.joint : TARGET[d.exercise][1]) === 'knee';
   $('dial-label').textContent = single ? (knee ? T.knee : T.elbow) : (knee ? T.knee_all : T.elbow_all);
-  $('reliability').closest('.fact').hidden = single;
   $('show-cameras').parentElement.hidden = single;
-  $('reliability').textContent = T.reliability[d.rom_reliability] || '–';
-  $('meter').dataset.level = d.rom_reliability || '';
   const stable = (d.trunk || []).filter(Boolean).length;
   $('trunk-detail').textContent = d.trunk ? T.stable_pct(Math.round(100 * stable / d.trunk.length)) : '';
   setAvailable('mocap', d.mocap, T.no_mocap);
