@@ -30,7 +30,8 @@ const T = {
   exercise: 'Exercise', subject: 'Participant', speed: 'Speed', skeleton: 'Skeleton',
   play: '▶  Play video', pause: '❚❚  Pause',
   test_suffix: ' (test)',
-  auto: 'Recognise automatically', upload: 'Upload video',
+  joint: 'Joint', auto: 'Find automatically', upload: 'Upload video',
+  joint_h: 'Measured joint', joint_auto: 'Found automatically from the motion. If it is wrong, choose the joint by hand.', joint_manual: 'Chosen by hand.',
   tips: 'One person, whole body in frame, side view, up to 30 seconds.',
   rgb_note: 'An ordinary camera video takes about 30 minutes for 20 seconds of video, and its angles are approximate.',
   uploading_rgb: 'Ordinary video, about 30 minutes for 20 seconds…',
@@ -49,7 +50,7 @@ const T = {
   rep_detail: (rom, dur) => `amplitude ${rom}°, duration ${dur} s`,
   stable: 'Stable', moving: 'Moving', stable_pct: (p) => `stable ${p}% of the time`,
   reliability: { high: 'High', medium: 'Medium', low: 'Low' },
-  knee_all: 'knee, all cameras', elbow_all: 'elbow, all cameras', knee: 'knee', elbow: 'elbow', angle: 'angle',
+  knee_all: 'knee, all cameras', elbow_all: 'elbow, all cameras', knee: 'knee', elbow: 'elbow',
   none: 'not recognised',
   limb: { left_knee: 'left knee', right_knee: 'right knee', left_elbow: 'left elbow', right_elbow: 'right elbow' },
   position: { seated: 'seated', standing: 'standing', supine: 'lying' },
@@ -57,7 +58,6 @@ const T = {
   sure: (c) => `Confidence ${c}%.`,
   unsure: (a, b, ca, cb) => `Not sure: exercise ${a} (${ca}%) or ${b} (${cb}%).`,
   exercise_short: (e) => `Exercise ${e}`,
-  manual: 'Exercise chosen by hand.',
   uploading: 'Uploading video…', failed: (m) => `Analysis failed: ${m}`,
   working: (p) => `Analysing… ${p}%`,
   res_train: 'Training participants (21), each checked by a model that never saw them',
@@ -89,6 +89,10 @@ let crops = {};
 function exerciseDetail(e) {
   const [side, joint] = TARGET[e];
   return `${T.limb[`${side}_${joint}`]}, ${T.position[POSITION[e]]}`;
+}
+
+function jointName(j) {
+  return T.limb[j][0].toUpperCase() + T.limb[j].slice(1);
 }
 
 function exerciseName(e) {
@@ -250,9 +254,8 @@ function drawOverlay(f) {
   const cols = matchMedia('(max-width: 640px)').matches ? 2 : 3;
   const s = overlay.width / (cols * 640);
   const k = video.videoWidth / 1920;
-  const measured = data.split === 'live' ? data.recognized : data.exercise;
-  const target = measured ? TARGET[measured] : null;
   const live = data.split === 'live';
+  const target = live ? [data.side, data.joint] : TARGET[data.exercise];
   const g = live && Object.keys(data.joints).length === 1 ? 2 : 1;
   CAMERAS.forEach((name, i) => {
     if (live && !data.joints[name]) return;
@@ -458,19 +461,22 @@ function fillTable() {
 function describeRecording() {
   if (!data) return;
   const d = data;
-  $('recog-name').textContent = d.recognized ? T.exercise_short(d.recognized) : T.none;
-  $('recog-detail').textContent = d.recognized ? exerciseDetail(d.recognized) : '';
-  const sure = d.recognized_confidence === null || d.recognized_confidence === undefined || d.recognized_confidence >= SURE;
-  let check = '';
-  if (d.split === 'live' && d.exercise) check = T.manual;
-  else if (d.recognized_confidence !== null && d.recognized_confidence !== undefined) {
-    check = sure ? T.sure(pct(d.recognized_confidence)) : T.unsure(d.recognized, d.second, pct(d.recognized_confidence), pct(d.second_confidence));
+  const live = d.split === 'live';
+  $('recog-h').textContent = live ? T.joint_h : T.recognized_h;
+  if (live) {
+    $('recog-name').textContent = jointName(`${d.side}_${d.joint}`);
+    $('recog-detail').textContent = '';
+    $('recog-check').textContent = d.chosen_by_hand ? T.joint_manual : T.joint_auto;
+  } else {
+    $('recog-name').textContent = d.recognized ? T.exercise_short(d.recognized) : T.none;
+    $('recog-detail').textContent = d.recognized ? exerciseDetail(d.recognized) : '';
+    const sure = d.recognized_confidence === null || d.recognized_confidence === undefined || d.recognized_confidence >= SURE;
+    const known = d.recognized_confidence !== null && d.recognized_confidence !== undefined;
+    $('recog-check').textContent = !known ? '' : sure ? T.sure(pct(d.recognized_confidence)) : T.unsure(d.recognized, d.second, pct(d.recognized_confidence), pct(d.second_confidence));
   }
-  $('recog-check').textContent = check;
-  const measured = d.split === 'live' ? d.recognized : d.exercise;
   const single = Object.keys(d.joints || {}).length < 2;
-  const joint = measured && TARGET[measured][1] === 'knee';
-  $('dial-label').textContent = !measured ? T.angle : single ? (joint ? T.knee : T.elbow) : (joint ? T.knee_all : T.elbow_all);
+  const knee = (live ? d.joint : TARGET[d.exercise][1]) === 'knee';
+  $('dial-label').textContent = single ? (knee ? T.knee : T.elbow) : (knee ? T.knee_all : T.elbow_all);
   $('reliability').closest('.fact').hidden = single;
   $('show-cameras').parentElement.hidden = single;
   $('reliability').textContent = T.reliability[d.rom_reliability] || '–';
@@ -523,9 +529,9 @@ function fillExercises() {
   const exercises = index.filter((r) => String(r.subject) === s).map((r) => r.exercise).sort();
   $('exercise').innerHTML = exercises.map((e) => `<option value="${e}">${exerciseName(e)}</option>`).join('');
   if (exercises.includes(keep)) $('exercise').value = keep;
-  const live = $('live-exercise').value;
-  $('live-exercise').innerHTML = `<option value="">${T.auto}</option>` + Object.keys(TARGET).sort().map((e) => `<option value="${e}">${exerciseName(e)}</option>`).join('');
-  $('live-exercise').value = live;
+  const joint = $('live-joint').value;
+  $('live-joint').innerHTML = `<option value="">${T.auto}</option>` + ['left_knee', 'right_knee', 'left_elbow', 'right_elbow'].map((j) => `<option value="${j}">${jointName(j)}</option>`).join('');
+  $('live-joint').value = joint;
 }
 
 function table(columns, rows) {
@@ -654,7 +660,7 @@ async function runLive() {
   const rgb = !(await isSegmentation(file));
   const form = new FormData();
   form.append('cam0', file);
-  form.append('exercise', $('live-exercise').value);
+  form.append('joint', $('live-joint').value);
   if (rgb) form.append('rgb', '1');
   $('progress-text').textContent = rgb ? T.uploading_rgb : T.uploading;
   try {

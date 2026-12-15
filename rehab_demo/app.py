@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 JOBS = HERE / 'jobs'
 CAMERAS = ['cam0', 'cam1', 'cam2', 'cam3', 'cam4']
 MAX_BYTES = 60 * 1024 * 1024
+JOINTS = ['left_knee', 'right_knee', 'left_elbow', 'right_elbow']
 
 app = FastAPI()
 app.add_middleware(GZipMiddleware, minimum_size=2000)
@@ -26,7 +27,7 @@ def index():
     return FileResponse(HERE / 'static' / 'index.html')
 
 
-def run(job, folder, videos, exercise, rgb):
+def run(job, folder, videos, joint, rgb):
     import live
 
     def report(progress, message):
@@ -35,9 +36,9 @@ def run(job, folder, videos, exercise, rgb):
     with busy:
         try:
             if rgb:
-                live.analyze_rgb(folder, videos['cam0'], exercise, report)
+                live.analyze_rgb(folder, videos['cam0'], joint, report)
             else:
-                live.analyze(folder, videos, exercise, report)
+                live.analyze(folder, videos, joint, report)
             jobs[job].update(done=True, data_url=f'/api/jobs/{job}/result.json', video_url=f'/api/jobs/{job}/mosaic.mp4')
         except Exception as error:
             jobs[job].update(error=str(error))
@@ -46,7 +47,7 @@ def run(job, folder, videos, exercise, rgb):
 @app.post('/api/analyze')
 async def analyze(request: Request):
     form = await request.form()
-    exercise = form.get('exercise') or None
+    joint = form.get('joint') if form.get('joint') in JOINTS else None
     rgb = form.get('rgb') == '1'
     job = uuid.uuid4().hex[:12]
     folder = JOBS / job
@@ -70,7 +71,7 @@ async def analyze(request: Request):
         return JSONResponse({'error': 'Для RGB-відео додай одне відео'})
     waiting = 'Чекаю в черзі…' if busy.locked() else 'Починаю…'
     jobs[job] = dict(progress=0.0, message=waiting, done=False, error=None)
-    threading.Thread(target=run, args=(job, folder, videos, exercise, rgb), daemon=True).start()
+    threading.Thread(target=run, args=(job, folder, videos, joint, rgb), daemon=True).start()
     return {'job': job}
 
 

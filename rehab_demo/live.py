@@ -20,7 +20,7 @@ from pipeline import process_video
 from movement import motion_scores, local_choice, vote_rescue, annotate, with_weight, leg_sides, torso_status, frame_rate
 from repetitions import video_signals, exercise_period, video_repetitions, amplitude
 from results import make_summary
-from correction import fuse, load_params, rom_reliability, yolo_column
+from correction import rom_reliability
 from yolo_points import detect, add_yolo_angles
 from config import TARGET, DEFAULT_WEIGHT, SUPINE_EXERCISES
 import rep_metrics as R
@@ -154,25 +154,39 @@ def recognize(raw, table, period, count):
     return top_two(saved['model'], df.reindex(columns=saved['features']).astype(float).fillna(-1))
 
 
-def single_camera_count(signals, ensemble, exercise):
+def single_camera_count(signals, ensemble):
     fps, geo = signals[0]
     fps = fps if np.isfinite(fps) else FPS
     y = ensemble.interpolate(limit_direction='both').to_numpy(float)
     seg = {'side': 'seg', 'limb': 'seg', 'y': y, 'time_s': np.arange(len(y)) / fps, 'quality': amplitude(y)}
-    limits = json.loads((MODELS / 'period_limits.json').read_text())[exercise]
-    period = exercise_period([(fps, geo), (fps, [seg])], limits)
+    period = exercise_period([(fps, geo), (fps, [seg])])
     return period, float(video_repetitions(fps, geo + [seg], period)['repetitions'])
 
 
-def target_angles(frames_by_camera, exercise):
-    side, joint = TARGET[exercise]
+def active_joint(table):
+    names = {'leg': 'knee', 'arm': 'elbow'}
+    keys = [(side, limb) for side in ('left', 'right') for limb in names]
+    scores = {key: table[f'{key[0]}_{key[1]}_score'].max() for key in keys}
+    active = [key for key in keys if table[f'{key[0]}_{key[1]}_active'].any()] or keys
+    side, limb = max(active, key=lambda key: np.nan_to_num(scores[key], nan=-np.inf))
+    return side, names[limb]
+
+
+def target_angles(frames_by_camera, side, joint):
     out = {}
     for cam, df in frames_by_camera.items():
         d = df[df.side == side].drop_duplicates('frame').set_index('frame')
-        out[cam] = d[f'{joint}_angle_hybrid_smooth']
-        if yolo_column(exercise) in d:
-            out['y' + cam] = d[yolo_column(exercise)]
+        out[cam + '_corrected'] = d[f'{joint}_angle_hybrid_smooth']
+        if f'{joint}_angle_yolo_hybrid_smooth' in d:
+            out['y' + cam + '_corrected'] = d[f'{joint}_angle_yolo_hybrid_smooth']
+    out = pd.DataFrame(out)
+    out['fused'] = out.mean(axis=1)
     return out
+
+
+def joint_weight(joint):
+    weights = json.loads((MODELS / 'combined_weights.json').read_text())
+    return float(np.mean([w for e, w in weights.items() if TARGET[e][1] == joint]))
 
 
 def values(series, frames, digits=1):
@@ -246,14 +260,14 @@ def densepose(video, out, report):
         raise ValueError('DensePose не зміг обробити відео')
 
 
-def analyze_rgb(folder, video, exercise, report):
+def analyze_rgb(folder, video, choice, report):
     masks = Path(folder) / 'cam0_segmentation.avi'
     report(0.01, 'Запускаю DensePose…')
     densepose(video, masks, lambda p, m: report(0.6 * p, m))
-    analyze(folder, {'cam0': masks}, exercise, lambda p, m: report(0.6 + 0.4 * p, m))
+    analyze(folder, {'cam0': masks}, choice, lambda p, m: report(0.6 + 0.4 * p, m))
 
 
-def analyze(folder, videos, exercise, report):
+def analyze(folder, videos, choice, report):
     folder = Path(folder)
     cams = [cam for cam in CAMERAS if cam in videos]
     report(0.02, 'Шукаю сегменти тіла й суглоби на кожному кадрі…')
@@ -276,28 +290,24 @@ def analyze(folder, videos, exercise, report):
         sils[cam] = seg_angles(videos[cam], models)
         report(0.64 + 0.1 * (k + 1) / len(cams), f'Нейромережа готова для {k + 1} з {len(cams)} камер')
     ensemble = pd.concat(sils.values(), axis=1).mean(axis=1) if sils else None
-    report(0.75, 'Розпізнаю вправу…')
-    recognized, confidence, second, second_confidence = recognize(raw, table, period, count)
-    chosen = exercise or recognized
+    side, joint = choice.split('_') if choice else active_joint(table)
     if len(raw) == 1 and ensemble is not None:
-        period, count = single_camera_count(signals, ensemble, chosen)
+        period, count = single_camera_count(signals, ensemble)
     for k, cam in enumerate(cams):
         if cam in frames_by_camera:
-            frames_by_camera[cam] = add_yolo_angles(frames_by_camera[cam], yolo_keypoints(videos[cam], chosen, folder))
+            frames_by_camera[cam] = add_yolo_angles(frames_by_camera[cam], yolo_keypoints(videos[cam], None, folder))
         report(0.76 + 0.14 * (k + 1) / len(cams), f'YOLO знайшла суглоби для {k + 1} з {len(cams)} камер')
-    params = load_params(MODELS / 'correction_params.json')
-    fused = fuse(target_angles(frames_by_camera, chosen), chosen, params)
+    fused = target_angles(frames_by_camera, side, joint)
     spread, reliability = rom_reliability(fused)
-    w = json.loads((MODELS / 'combined_weights.json').read_text())[chosen]
+    w = joint_weight(joint)
     geometric = fused.fused.reindex(np.arange(len(ensemble))) if ensemble is not None else fused.fused
     combined = (w * geometric + (1 - w) * ensemble).fillna(geometric).fillna(ensemble) if ensemble is not None else None
     report(0.92, 'Склеюю відео камер…')
     mosaic(videos, folder / 'mosaic.mp4')
     n = frame_count(folder / 'mosaic.mp4')
     frames = np.arange(n)
-    data = dict(subject='live', exercise=exercise or None, split='live', side=TARGET[chosen][0], joint=TARGET[chosen][1], fps=FPS, frames=n,
-        recognized=chosen, recognized_confidence=None if exercise else confidence, second=None if exercise else second,
-        second_confidence=None if exercise else second_confidence, rom_reliability=reliability, camera_rom_spread=spread if np.isfinite(spread) else None,
+    data = dict(subject='live', exercise=None, split='live', side=side, joint=joint, chosen_by_hand=bool(choice), fps=FPS, frames=n,
+        recognized=None, rom_reliability=reliability, camera_rom_spread=spread if np.isfinite(spread) else None,
         fused=values(fused.fused, frames), mocap=None, sils=values(ensemble, frames) if ensemble is not None else None,
         combined=values(combined, frames) if combined is not None else None,
         sils_cameras={cam: values(s, frames) for cam, s in sils.items()},
