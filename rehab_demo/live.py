@@ -246,24 +246,25 @@ def repetitions(fused, frames, period, count, sils):
     return rows
 
 
-def densepose(video, out, report):
+def densepose(video, out, report, fast=False):
     total = frame_count(video)
     if total > MAX_RGB_SECONDS * FPS:
         raise ValueError(f'RGB-відео має бути не довшим за {MAX_RGB_SECONDS} с')
-    command = [os.environ.get('DENSEPOSE_PYTHON', 'python'), str(HERE / 'rgb' / 'densepose_to_uco.py'), str(video), str(out)]
+    python = sys.executable if fast else os.environ.get('DENSEPOSE_PYTHON', 'python')
+    command = [python, str(HERE / 'rgb' / ('yolo_to_uco.py' if fast else 'densepose_to_uco.py')), str(video), str(out)]
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     for line in process.stdout:
         words = line.split()
         if len(words) > 1 and words[0].isdigit() and words[1] == 'frames':
-            report(int(words[0]) / max(total, 1), f'DensePose знайшов частини тіла на {words[0]} з {total} кадрів')
+            report(int(words[0]) / max(total, 1), f'Знайдено частини тіла на {words[0]} з {total} кадрів')
     if process.wait() != 0:
-        raise ValueError('DensePose не зміг обробити відео')
+        raise ValueError('YOLO не зміг обробити відео' if fast else 'DensePose не зміг обробити відео')
 
 
-def analyze_rgb(folder, video, choice, report):
+def analyze_rgb(folder, video, choice, report, fast=False):
     masks = Path(folder) / 'cam0_segmentation.avi'
-    report(0.01, 'Запускаю DensePose…')
-    densepose(video, masks, lambda p, m: report(0.6 * p, m))
+    report(0.01, 'Запускаю YOLO…' if fast else 'Запускаю DensePose…')
+    densepose(video, masks, lambda p, m: report(0.6 * p, m), fast)
     analyze(folder, {'cam0': masks}, choice, lambda p, m: report(0.6 + 0.4 * p, m))
 
 

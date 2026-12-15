@@ -27,8 +27,8 @@ def index():
     return FileResponse(HERE / 'static' / 'index.html')
 
 
-def run(job, folder, videos, joint, rgb):
-    import rehab_demo.live as live
+def run(job, folder, videos, joint, rgb, fast):
+    import live
 
     def report(progress, message):
         jobs[job].update(progress=progress, message=message)
@@ -36,7 +36,7 @@ def run(job, folder, videos, joint, rgb):
     with busy:
         try:
             if rgb:
-                live.analyze_rgb(folder, videos['cam0'], joint, report)
+                live.analyze_rgb(folder, videos['cam0'], joint, report, fast)
             else:
                 live.analyze(folder, videos, joint, report)
             jobs[job].update(done=True, data_url=f'/api/jobs/{job}/result.json', video_url=f'/api/jobs/{job}/mosaic.mp4')
@@ -49,6 +49,7 @@ async def analyze(request: Request):
     form = await request.form()
     joint = form.get('joint') if form.get('joint') in JOINTS else None
     rgb = form.get('rgb') == '1'
+    fast = form.get('masks') != 'densepose'
     job = uuid.uuid4().hex[:12]
     folder = JOBS / job
     folder.mkdir(parents=True)
@@ -71,7 +72,7 @@ async def analyze(request: Request):
         return JSONResponse({'error': 'Для RGB-відео додай одне відео'})
     waiting = 'Чекаю в черзі…' if busy.locked() else 'Починаю…'
     jobs[job] = dict(progress=0.0, message=waiting, done=False, error=None)
-    threading.Thread(target=run, args=(job, folder, videos, joint, rgb), daemon=True).start()
+    threading.Thread(target=run, args=(job, folder, videos, joint, rgb, fast), daemon=True).start()
     return {'job': job}
 
 

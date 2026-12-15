@@ -33,8 +33,9 @@ const T = {
   joint: 'Joint', auto: 'Find automatically', upload: 'Upload video',
   joint_h: 'Measured joint', joint_auto: 'Found automatically from the motion. If it is wrong, choose the joint by hand.', joint_manual: 'Chosen by hand.',
   tips: 'One person, whole body in frame, side view, up to 30 seconds.',
-  rgb_note: 'An ordinary camera video takes about 30 minutes for 20 seconds of video, and its angles are approximate.',
-  uploading_rgb: 'Ordinary video, about 30 minutes for 20 seconds…',
+  rgb_note: 'An ordinary camera video is first turned into body-part masks, so its angles are approximate.',
+  rgb_mode: 'Ordinary video', rgb_fast: 'Fast: YOLO, a few minutes', rgb_precise: 'Precise: DensePose, about 30 minutes',
+  uploading_rgb: 'Ordinary video, fast mode…', uploading_rgb_precise: 'Ordinary video, about 30 minutes for 20 seconds…',
   recognized_h: 'Recognised exercise', reps_h: 'Repetition', trunk_h: 'Trunk',
   dial_fused: 'Geometric', dial_sils: 'Network', dial_mocap: 'Mocap',
   chart_h: 'Angle over time', series_h: 'What to show on the chart', table_h: 'Repetitions',
@@ -657,7 +658,9 @@ async function runLive() {
   form.append('cam0', file);
   form.append('joint', $('live-joint').value);
   if (rgb) form.append('rgb', '1');
-  $('progress-text').textContent = rgb ? T.uploading_rgb : T.uploading;
+  form.append('masks', $('live-masks').value);
+  const waiting = $('live-masks').value === 'densepose' ? T.uploading_rgb_precise : T.uploading_rgb;
+  $('progress-text').textContent = rgb ? waiting : T.uploading;
   try {
     const response = await fetch('/api/analyze', { method: 'POST', body: form }).then((r) => r.json());
     if (response.error) throw new Error(response.error);
@@ -665,7 +668,7 @@ async function runLive() {
       await new Promise((r) => setTimeout(r, 1000));
       const job = await fetch(`/api/jobs/${response.job}`).then((r) => r.json());
       $('bar').style.width = `${pct(job.progress || 0)}%`;
-      $('progress-text').textContent = rgb ? `${T.uploading_rgb} ${pct(job.progress || 0)}%` : T.working(pct(job.progress || 0));
+      $('progress-text').textContent = rgb ? `${waiting} ${pct(job.progress || 0)}%` : T.working(pct(job.progress || 0));
       if (job.error) throw new Error(job.error);
       if (job.done) {
         const d = await fetch(job.data_url).then((r) => r.json());
