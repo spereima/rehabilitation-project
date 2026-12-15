@@ -11,9 +11,12 @@ const POSITION = {
 const CAMERAS = ['cam0', 'cam1', 'cam2', 'cam3', 'cam4'];
 const NETWORKS = ['silhouettes', 'cropped', 'tvl1', 'gmflow'];
 const CHAIN = { knee: ['hip', 'knee', 'ankle'], elbow: ['shoulder', 'elbow', 'wrist'] };
+const RAISE = { elbow: ['shoulder', 'elbow', 0.8116, 9.8122], knee: ['hip', 'knee', 0.8874, 7.7173] };
+const RAISE_EXERCISES = ['03', '04', '07', '08', '09', '13'];
+const RAISE_MIN = 35;
 const BONES = [['shoulder', 'elbow'], ['elbow', 'wrist'], ['wrist', 'hand'], ['hip', 'knee'], ['knee', 'ankle'], ['ankle', 'toe']];
 const COLORS = {
-  fused: '#0e7c66', sils: '#6b4fd8', combined: '#2d6cdf', silhouettes: '#d9822b', cropped: '#8c5a2b', tvl1: '#7a8f1f', gmflow: '#c94fa8', mocap: '#8a9391', band: 'rgba(110,135,160,0.16)', band2: 'rgba(110,135,160,0.08)',
+  fused: '#0e7c66', sils: '#6b4fd8', combined: '#2d6cdf', silhouettes: '#d9822b', cropped: '#8c5a2b', tvl1: '#7a8f1f', gmflow: '#c94fa8', raise: '#c0392b', mocap: '#8a9391', band: 'rgba(110,135,160,0.16)', band2: 'rgba(110,135,160,0.08)',
   edge: '#7d8fa3', ann: '#1c2b2a', live: '#3dd6b0', grid: '#e8ecea', muted: '#5e6b69', cameras: ['#bba9f6', '#a993f1', '#977ded', '#8569e6', '#735ade'],
 };
 const FONT = "'Century Gothic', CenturyGothic, AppleGothic, Questrial, sans-serif";
@@ -31,7 +34,7 @@ const T = {
   play: '▶  Play video', pause: '❚❚  Pause',
   test_suffix: ' (test)',
   joint: 'Joint', auto: 'Find automatically', upload: 'Upload video',
-  joint_h: 'Measured joint', joint_auto: 'Found automatically from the motion. If it is wrong, choose the joint by hand.', joint_manual: 'Chosen by hand.',
+  measured: (j, hand) => `Angle measured on: ${j.toLowerCase()}${hand ? ', chosen by hand' : ''}.`,
   tips: 'One person, whole body in frame, side view, up to 30 seconds.',
   rgb_note: 'An ordinary camera video is first turned into body-part masks, so its angles are approximate.',
   rgb_mode: 'Ordinary video', rgb_fast: 'Fast: YOLO, a few minutes', rgb_precise: 'Precise: DensePose, about 30 minutes',
@@ -41,6 +44,8 @@ const T = {
   chart_h: 'Angle over time', series_h: 'What to show on the chart', table_h: 'Repetitions',
   legend_fused: 'Geometric algorithm angle', legend_sils: 'Segmentation network angle', legend_combined: 'Combined angle (geometry + network)',
   legend_silhouettes: 'Silhouette network angle', legend_cropped: 'Cropped silhouette network angle', legend_tvl1: 'TV-L1 optical flow network angle', legend_gmflow: 'GMFlow optical flow network angle',
+  legend_raise_elbow: 'Arm raise at the shoulder', legend_raise_knee: 'Thigh angle at the hip', legend_mocap_raise: 'Motion capture raise angle (reference)',
+  dial_raise_elbow: 'Arm raise', dial_raise_knee: 'Thigh',
   no_network: 'Not added for this recording yet.',
   legend_cameras: 'Network angle for each camera', legend_mocap: 'Motion capture angle (reference)', legend_band: 'Repetitions found automatically', legend_ann: 'Repetitions marked by a physiotherapist',
   no_mocap: 'This recording has no motion capture.', no_ann: 'This recording has no physiotherapist marks.',
@@ -303,6 +308,7 @@ function updateReadouts(f) {
   $('fused-now').textContent = degrees(data.fused, f);
   $('sils-now').textContent = degrees(data.sils, f);
   $('mocap-now').textContent = degrees(data.mocap, f);
+  $('raise-now').textContent = degrees(data.raise, f);
   $('time').textContent = `${(f / data.fps).toFixed(1)} ${T.sec}`;
   const k = repAt(f);
   $('rep-now').textContent = k >= 0 ? k + 1 : '–';
@@ -326,6 +332,53 @@ function network(name) {
   return shown(name) && data.networks ? data.networks[name] || [] : [];
 }
 
+function median5(values) {
+  return values.map((v, i) => {
+    const near = values.slice(Math.max(0, i - 2), i + 3).filter((x) => x !== null).sort((a, b) => a - b);
+    return near.length ? near[Math.floor((near.length - 1) / 2)] : null;
+  });
+}
+
+function range(values) {
+  const v = values.filter((x) => x !== null).sort((a, b) => a - b);
+  return v.length ? v[Math.floor(0.95 * (v.length - 1))] - v[Math.floor(0.05 * (v.length - 1))] : 0;
+}
+
+function raiseAngle(d, side, joint) {
+  const [top, bottom, a, b] = RAISE[joint];
+  const cams = Object.values(d.joints || {}).map((cam) => {
+    const p = cam[`${side}_${top}`];
+    const q = cam[`${side}_${bottom}`];
+    if (!p || !q) return null;
+    const angle = [];
+    const length = [];
+    p[0].forEach((x, i) => {
+      const dx = q[0][i] - x;
+      const dy = q[1][i] - p[1][i];
+      const n = Math.hypot(dx, dy);
+      const ok = x !== null && q[0][i] !== null && n > 0;
+      angle.push(ok ? (Math.acos(Math.max(-1, Math.min(1, dy / n))) * 180) / Math.PI : null);
+      length.push(ok ? n : null);
+    });
+    const sorted = length.filter((v) => v !== null).sort((x, y) => x - y);
+    const top95 = sorted[Math.floor(0.95 * (sorted.length - 1))] || 1;
+    return { angle: median5(angle), length: length.map((v) => (v === null ? null : v / top95)) };
+  }).filter(Boolean);
+  if (!cams.length) return null;
+  const fused = cams[0].angle.map((_, i) => {
+    let sum = 0;
+    let weight = 0;
+    cams.forEach((c) => {
+      if (c.angle[i] === null || c.length[i] === null) return;
+      const w = c.length[i] ** 4;
+      sum += w * c.angle[i];
+      weight += w;
+    });
+    return weight > 0 ? sum / weight : null;
+  });
+  return median5(fused).map((v) => (v === null ? null : a * v + b));
+}
+
 function drawChart(f) {
   const ratio = sizeCanvas(chart);
   const ctx = chart.getContext('2d');
@@ -338,7 +391,7 @@ function drawChart(f) {
   const top = 22 * ratio;
   const bottom = 24 * ratio;
   const cameras = shown('cameras') && data.sils_cameras ? CAMERAS.map((cam) => data.sils_cameras[cam] || []) : [];
-  let all = [...series('fused'), ...series('sils'), ...series('combined'), ...series('mocap'), ...cameras.flat(), ...NETWORKS.flatMap(network)].filter((v) => v !== null);
+  let all = [...series('fused'), ...series('sils'), ...series('combined'), ...series('mocap'), ...series('raise'), ...series('mocap_raise'), ...cameras.flat(), ...NETWORKS.flatMap(network)].filter((v) => v !== null);
   if (!all.length) all = [0, 180];
   let lo = Math.min(...all);
   let hi = Math.max(...all);
@@ -394,6 +447,8 @@ function drawChart(f) {
   };
   cameras.forEach((values, k) => curve(values, COLORS.cameras[k], 1, [3, 2]));
   curve(series('mocap'), COLORS.mocap, 1.6, [5, 4]);
+  curve(series('mocap_raise'), COLORS.raise, 1.4, [5, 4]);
+  curve(series('raise'), COLORS.raise, 2, []);
   NETWORKS.forEach((name) => curve(network(name), COLORS[name], 1.4, []));
   curve(series('sils'), COLORS.sils, 1.8, []);
   curve(series('combined'), COLORS.combined, 1.8, []);
@@ -461,22 +516,29 @@ function describeRecording() {
   if (!data) return;
   const d = data;
   const live = d.split === 'live';
-  $('recog-h').textContent = live ? T.joint_h : T.recognized_h;
-  if (live) {
-    $('recog-name').textContent = jointName(`${d.side}_${d.joint}`);
-    $('recog-detail').textContent = '';
-    $('recog-check').textContent = d.chosen_by_hand ? T.joint_manual : T.joint_auto;
-  } else {
-    $('recog-name').textContent = d.recognized ? T.exercise_short(d.recognized) : T.none;
-    $('recog-detail').textContent = d.recognized ? exerciseDetail(d.recognized) : '';
-    const sure = d.recognized_confidence === null || d.recognized_confidence === undefined || d.recognized_confidence >= SURE;
-    const known = d.recognized_confidence !== null && d.recognized_confidence !== undefined;
-    $('recog-check').textContent = !known ? '' : sure ? T.sure(pct(d.recognized_confidence)) : T.unsure(d.recognized, d.second, pct(d.recognized_confidence), pct(d.second_confidence));
-  }
+  $('recog-h').textContent = T.recognized_h;
+  $('recog-name').textContent = d.recognized ? T.exercise_short(d.recognized) : T.none;
+  $('recog-detail').textContent = d.recognized ? exerciseDetail(d.recognized) : '';
+  const sure = d.recognized_confidence === null || d.recognized_confidence === undefined || d.recognized_confidence >= SURE;
+  const known = d.recognized_confidence !== null && d.recognized_confidence !== undefined;
+  const check = !known ? '' : sure ? T.sure(pct(d.recognized_confidence)) : T.unsure(d.recognized, d.second, pct(d.recognized_confidence), pct(d.second_confidence));
+  $('recog-check').textContent = live ? `${check} ${T.measured(jointName(`${d.side}_${d.joint}`), d.chosen_by_hand)}`.trim() : check;
   const single = Object.keys(d.joints || {}).length < 2;
   const knee = (live ? d.joint : TARGET[d.exercise][1]) === 'knee';
   $('dial-label').textContent = single ? (knee ? T.knee : T.elbow) : (knee ? T.knee_all : T.elbow_all);
   $('show-cameras').parentElement.hidden = single;
+  const joint = knee ? 'knee' : 'elbow';
+  d.raise = raiseAngle(d, live ? d.side : TARGET[d.exercise][0], joint);
+  const moves = d.raise && (live ? range(d.raise) >= RAISE_MIN : RAISE_EXERCISES.includes(d.exercise));
+  if (!moves) d.raise = null;
+  $('show-raise').parentElement.hidden = !moves;
+  $('raise-now').parentElement.hidden = !moves;
+  $('legend-raise').textContent = T[`legend_raise_${joint}`];
+  $('dial-raise').textContent = T[`dial_raise_${joint}`];
+  setAvailable('raise', d.raise, '');
+  setAvailable('mocap_raise', d.mocap_raise, T.no_mocap);
+  $('show-mocap_raise').parentElement.hidden = !moves || !d.mocap_raise;
+  if (!moves) d.mocap_raise = null;
   const stable = (d.trunk || []).filter(Boolean).length;
   $('trunk-detail').textContent = d.trunk ? T.stable_pct(Math.round(100 * stable / d.trunk.length)) : '';
   setAvailable('mocap', d.mocap, T.no_mocap);

@@ -15,6 +15,7 @@
   --gmflow: #c94fa8;
   --cameras: #b8a6f0;
   --mocap: #8a9391;
+  --raise: #c0392b;
   --band: rgba(110, 135, 160, 0.16);
   --band-edge: #7d8fa3;
   --ann: #1c2b2a;
@@ -215,6 +216,7 @@ h1 {
 .sw.sils { background: #b9a8ff; }
 .sw.combined { background: #8fb4ff; }
 .sw.mocap { background: repeating-linear-gradient(90deg, #c3cbce 0 4px, transparent 4px 7px); }
+.sw.raise { background: #ff8f80; }
 
 .table-box { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }

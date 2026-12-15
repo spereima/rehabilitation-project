@@ -294,6 +294,7 @@ def analyze(folder, videos, choice, report):
     side, joint = choice.split('_') if choice else active_joint(table)
     if len(raw) == 1 and ensemble is not None:
         period, count = single_camera_count(signals, ensemble)
+    exercise, confidence, second, second_confidence = recognize(raw, table, period, count)
     for k, cam in enumerate(cams):
         if cam in frames_by_camera:
             frames_by_camera[cam] = add_yolo_angles(frames_by_camera[cam], yolo_keypoints(videos[cam], None, folder))
@@ -308,7 +309,7 @@ def analyze(folder, videos, choice, report):
     n = frame_count(folder / 'mosaic.mp4')
     frames = np.arange(n)
     data = dict(subject='live', exercise=None, split='live', side=side, joint=joint, chosen_by_hand=bool(choice), fps=FPS, frames=n,
-        recognized=None, rom_reliability=reliability, camera_rom_spread=spread if np.isfinite(spread) else None,
+        recognized=exercise, recognized_confidence=confidence, second=second, second_confidence=second_confidence, rom_reliability=reliability, camera_rom_spread=spread if np.isfinite(spread) else None,
         fused=values(fused.fused, frames), mocap=None, sils=values(ensemble, frames) if ensemble is not None else None,
         combined=values(combined, frames) if combined is not None else None,
         sils_cameras={cam: values(s, frames) for cam, s in sils.items()},

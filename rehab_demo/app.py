@@ -16,6 +16,8 @@ JOINTS = ['left_knee', 'right_knee', 'left_elbow', 'right_elbow']
 app = FastAPI()
 app.add_middleware(GZipMiddleware, minimum_size=2000)
 app.mount('/static', StaticFiles(directory=HERE / 'static'), name='static')
+for folder in ('data', 'videos'):
+    (HERE / folder).mkdir(exist_ok=True)
 app.mount('/data', StaticFiles(directory=HERE / 'data'), name='data')
 app.mount('/videos', StaticFiles(directory=HERE / 'videos'), name='videos')
 jobs = {}
