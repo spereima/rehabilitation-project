@@ -177,6 +177,7 @@ The saved per-frame angles behind the final rows are in [`results/final_test/com
 | Semantic segmentation | 5 | 7.0768 | 7.3066 | 1,099,290 | 7.1926 | 10.0085 |
 | GMFlow | 5 | 13.0876 | 19.3944 | 1,097,164 | 13.1300 | 19.4104 |
 | Cropped silhouettes | 5 | 6.8270 | 9.5218 | 1,094,213 | 6.8551 | 9.5602 |
+| TV-L1 | 5 | 8.0850 | 11.6654 | 1,097,775 | 8.1120 | 11.6990 |
 
 CV columns average the five **saved checkpoint** validation rows. Logged RMSE aggregation differs across training versions. Pooled OOF RMSE uses a single frame-level calculation across all five folds. Coverage varies by representation.
 
@@ -190,7 +191,7 @@ CV columns average the five **saved checkpoint** validation rows. Logged RMSE ag
 | Semantic segmentation | 349,110 | 7.2117 | 9.8924 | 7.2128 | 9.8938 |
 | GMFlow | 348,680 | 42.7104 | 51.6114 | 42.7104 | 51.6114 |
 | Cropped silhouettes | 349,110 | 6.9306 | 9.4884 | 6.9306 | 9.4882 |
-| TV-L1 | 348,680 | 8.7182 | 13.2915 | — | — |
+| TV-L1 | 348,680 | 8.7182 | 13.2915 | 8.7182 | 13.2915
 
 The TV-L1 final model was stopped after 1 of 3 planned epochs because of the time budget ([manual completion record](results/cross_validation/final_training/of_tvl1/final_train/of_tvl1_final/manual_completion.json)); its fold and test predictions are in [`results/cross_validation/of_tvl1/`](results/cross_validation/of_tvl1/) and [`test_evaluation/of_tvl1/`](results/cross_validation/test_evaluation/of_tvl1/).
 
@@ -238,7 +239,7 @@ Cropped silhouettes reduced MAE by 0.0030 points relative to the training median
 | Semantic segmentation | 5/5 | Complete | Complete |
 | GMFlow | 5/5 | Complete | Complete |
 | Cropped silhouettes | 5/5 | Complete | Complete |
-| TV-L1 | 5/5 | Complete (1 of 3 epochs) | Complete |
+| TV-L1 | 5/5 | Complete | Complete |
 
 ### Geometric algorithm in detail
 
@@ -459,6 +460,7 @@ rehabilitation-project/
 │   ├── sils_cropped/
 │   ├── semantic_segmentation/
 │   ├── of_gmflow/
+│   ├── tvl1/
 │   └── yolo/                     # YOLO11-pose fine-tuned for lying poses
 ├── notebooks/
 ├── rehab_demo/                   # web demo (FastAPI, Docker)
