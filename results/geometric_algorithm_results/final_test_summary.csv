@@ -1,0 +1,9 @@
+task,metric,baseline_first_version,ours
+knee or elbow angle,MAE per frame (deg; lower is better),9.99,6.09
+frames with an angle,% (higher is better),92.1,100
+ROM of a recording,MAE (deg; lower is better),16.8,4.11
+active limb and side,exactly right % (higher is better),86.5,97.9
+repetition count,exact % (higher is better),68,83.5
+repetition count,within +-1 % (higher is better),92,94.5
+trunk moved,AUC (higher is better),0.65,0.83
+exercise (16 classes),accuracy % (higher is better),6.25,97.9

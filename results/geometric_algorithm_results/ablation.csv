@@ -1,0 +1,7 @@
+variant,angle_mae_per_frame_deg,rom_mae_per_repetition_deg
+"first version, every camera separately",9.99,
+"+ hybrid angle and correction, every camera separately",7.54,
++ fusion of 5 cameras,6.49,4.49
+"+ YOLO keypoints, fine-tuned for lying poses",6.23,4.10
+"network alone (ResNet-18, 5 fold models, average of cameras)",6.45,4.54
+geometry + network combined (final),6.09,3.56
