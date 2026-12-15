@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Questrial&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/style.css?v=41">
+<link rel="stylesheet" href="/static/style.css?v=47">
 </head>
 <body>
 <header class="top">
@@ -16,7 +16,6 @@
     <nav class="modes" role="tablist">
       <button class="mode active" data-mode="dataset" role="tab" aria-selected="true" data-t="mode_dataset"></button>
       <button class="mode" data-mode="live" role="tab" aria-selected="false" data-t="mode_live"></button>
-      <button class="mode" data-mode="example" role="tab" aria-selected="false" data-t="mode_example"></button>
     </nav>
   </div>
   <p class="lead" data-t="lead"></p>
@@ -25,11 +24,6 @@
 <section class="picker" id="dataset-picker">
   <label class="field"><span data-t="subject"></span><select id="subject"></select></label>
   <label class="field wide"><span data-t="exercise"></span><select id="exercise"></select></label>
-  <p class="split-note" id="split-note"></p>
-</section>
-
-<section class="picker" id="example-picker" hidden>
-  <p class="split-note" data-t="example_note"></p>
 </section>
 
 <section class="picker live" id="live-picker" hidden>
@@ -98,6 +92,10 @@
       <legend class="sr-only" data-t="series_h"></legend>
       <label style="--c: var(--fused)"><input type="checkbox" id="show-fused" checked><span data-t="legend_fused"></span></label>
       <label style="--c: var(--sils)"><input type="checkbox" id="show-sils" checked><span data-t="legend_sils"></span></label>
+      <label style="--c: var(--silhouettes)"><input type="checkbox" id="show-silhouettes"><span data-t="legend_silhouettes"></span></label>
+      <label style="--c: var(--cropped)"><input type="checkbox" id="show-cropped"><span data-t="legend_cropped"></span></label>
+      <label style="--c: var(--tvl1)"><input type="checkbox" id="show-tvl1"><span data-t="legend_tvl1"></span></label>
+      <label style="--c: var(--gmflow)"><input type="checkbox" id="show-gmflow"><span data-t="legend_gmflow"></span></label>
       <label style="--c: var(--combined)"><input type="checkbox" id="show-combined" checked><span data-t="legend_combined"></span></label>
       <label class="dash" style="--c: var(--cameras)"><input type="checkbox" id="show-cameras"><span data-t="legend_cameras"></span></label>
       <label class="dash" style="--c: var(--mocap)"><input type="checkbox" id="show-mocap" checked><span data-t="legend_mocap"></span></label>
@@ -124,6 +122,6 @@
   <p class="cite" data-t="cite"></p>
 </footer>
 
-<script src="/static/app.js?v=38"></script>
+<script src="/static/app.js?v=46"></script>
 </body>
 </html>

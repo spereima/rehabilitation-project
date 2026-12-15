@@ -9,10 +9,11 @@ const POSITION = {
   '09': 'seated', '10': 'standing', '11': 'standing', '12': 'standing', '13': 'seated', '14': 'standing', '15': 'standing', '16': 'standing',
 };
 const CAMERAS = ['cam0', 'cam1', 'cam2', 'cam3', 'cam4'];
+const NETWORKS = ['silhouettes', 'cropped', 'tvl1', 'gmflow'];
 const CHAIN = { knee: ['hip', 'knee', 'ankle'], elbow: ['shoulder', 'elbow', 'wrist'] };
 const BONES = [['shoulder', 'elbow'], ['elbow', 'wrist'], ['wrist', 'hand'], ['hip', 'knee'], ['knee', 'ankle'], ['ankle', 'toe']];
 const COLORS = {
-  fused: '#0e7c66', sils: '#6b4fd8', combined: '#2d6cdf', mocap: '#8a9391', band: 'rgba(110,135,160,0.16)', band2: 'rgba(110,135,160,0.08)',
+  fused: '#0e7c66', sils: '#6b4fd8', combined: '#2d6cdf', silhouettes: '#d9822b', cropped: '#8c5a2b', tvl1: '#7a8f1f', gmflow: '#c94fa8', mocap: '#8a9391', band: 'rgba(110,135,160,0.16)', band2: 'rgba(110,135,160,0.08)',
   edge: '#7d8fa3', ann: '#1c2b2a', live: '#3dd6b0', grid: '#e8ecea', muted: '#5e6b69', cameras: ['#bba9f6', '#a993f1', '#977ded', '#8569e6', '#735ade'],
 };
 const FONT = "'Century Gothic', CenturyGothic, AppleGothic, Questrial, sans-serif";
@@ -24,12 +25,10 @@ const SEGMENTS = [['torso_top', 'torso_bottom'], ...['left', 'right'].flatMap((s
 const T = {
   title: 'Exercise Analysis',
   lead: 'Track joint angles, repetitions and posture in rehabilitation exercises, straight from video.',
-  mode_dataset: 'Dataset recordings', mode_live: 'Analyse a video', mode_example: 'Ordinary video example',
-  example_note: 'A phone video, not from the dataset. DensePose turned it into body-part masks, then the same single-camera analysis ran on them. Angles here are approximate.',
+  mode_dataset: 'Dataset recordings', mode_live: 'Analyse a video',
   mode_results: 'Results',
   exercise: 'Exercise', subject: 'Participant', speed: 'Speed', skeleton: 'Skeleton',
   play: '▶  Play video', pause: '❚❚  Pause',
-  note_train: 'Training participant: every model shown here was trained without this person.',
   test_suffix: ' (test)',
   auto: 'Recognise automatically', upload: 'Upload video',
   tips: 'One person, whole body in frame, side view, up to 30 seconds.',
@@ -40,6 +39,8 @@ const T = {
   dial_fused: 'Geometric', dial_sils: 'Network', dial_mocap: 'Mocap',
   chart_h: 'Angle over time', series_h: 'What to show on the chart', table_h: 'Repetitions',
   legend_fused: 'Geometric algorithm angle', legend_sils: 'Segmentation network angle', legend_combined: 'Combined angle (geometry + network)',
+  legend_silhouettes: 'Silhouette network angle', legend_cropped: 'Cropped silhouette network angle', legend_tvl1: 'TV-L1 optical flow network angle', legend_gmflow: 'GMFlow optical flow network angle',
+  no_network: 'Not added for this recording yet.',
   legend_cameras: 'Network angle for each camera', legend_mocap: 'Motion capture angle (reference)', legend_band: 'Repetitions found automatically', legend_ann: 'Repetitions marked by a physiotherapist',
   no_mocap: 'This recording has no motion capture.', no_ann: 'This recording has no physiotherapist marks.',
   heads: ['#', 'Time, s', 'Amplitude', 'Mocap amplitude', 'Peak velocity', 'SPARC smoothness', 'Network amplitude', 'Network peak velocity', 'Physiotherapist score'],
@@ -81,7 +82,6 @@ let data = null;
 let item = null;
 let lastFrame = -1;
 let index = [];
-let source = 'dataset';
 let results = null;
 let mode = 'dataset';
 let crops = {};
@@ -247,7 +247,8 @@ function drawOverlay(f) {
   ctx.font = `${label}px ${FONT}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  const s = overlay.width / 1920;
+  const cols = matchMedia('(max-width: 640px)').matches ? 2 : 3;
+  const s = overlay.width / (cols * 640);
   const k = video.videoWidth / 1920;
   const measured = data.split === 'live' ? data.recognized : data.exercise;
   const target = measured ? TARGET[measured] : null;
@@ -257,8 +258,8 @@ function drawOverlay(f) {
     if (live && !data.joints[name]) return;
     const sx = (i % 3) * 640;
     const sy = Math.floor(i / 3) * 360;
-    const ox = g === 2 ? 0 : sx;
-    const oy = g === 2 ? 0 : sy;
+    const ox = g === 2 ? 0 : (i % cols) * 640;
+    const oy = g === 2 ? 0 : Math.floor(i / cols) * 360;
     const c = crops[name] || { x: 0, y: 0, z: 1, u: 200 };
     const z = c.z * g;
     const x0 = Math.max(0, c.x);
@@ -319,6 +320,10 @@ function series(name) {
   return shown(name) ? data[name] || [] : [];
 }
 
+function network(name) {
+  return shown(name) && data.networks ? data.networks[name] || [] : [];
+}
+
 function drawChart(f) {
   const ratio = sizeCanvas(chart);
   const ctx = chart.getContext('2d');
@@ -331,7 +336,7 @@ function drawChart(f) {
   const top = 22 * ratio;
   const bottom = 24 * ratio;
   const cameras = shown('cameras') && data.sils_cameras ? CAMERAS.map((cam) => data.sils_cameras[cam] || []) : [];
-  let all = [...series('fused'), ...series('sils'), ...series('combined'), ...series('mocap'), ...cameras.flat()].filter((v) => v !== null);
+  let all = [...series('fused'), ...series('sils'), ...series('combined'), ...series('mocap'), ...cameras.flat(), ...NETWORKS.flatMap(network)].filter((v) => v !== null);
   if (!all.length) all = [0, 180];
   let lo = Math.min(...all);
   let hi = Math.max(...all);
@@ -387,6 +392,7 @@ function drawChart(f) {
   };
   cameras.forEach((values, k) => curve(values, COLORS.cameras[k], 1, [3, 2]));
   curve(series('mocap'), COLORS.mocap, 1.6, [5, 4]);
+  NETWORKS.forEach((name) => curve(network(name), COLORS[name], 1.4, []));
   curve(series('sils'), COLORS.sils, 1.8, []);
   curve(series('combined'), COLORS.combined, 1.8, []);
   curve(series('fused'), COLORS.fused, 2.4, []);
@@ -471,11 +477,11 @@ function describeRecording() {
   $('meter').dataset.level = d.rom_reliability || '';
   const stable = (d.trunk || []).filter(Boolean).length;
   $('trunk-detail').textContent = d.trunk ? T.stable_pct(Math.round(100 * stable / d.trunk.length)) : '';
-  if (item) $('split-note').textContent = item.split === 'test' ? '' : T.note_train;
   setAvailable('mocap', d.mocap, T.no_mocap);
   $('mocap-now').parentElement.hidden = !d.mocap;
   setAvailable('ann', d.annotated && d.annotated.length, T.no_ann);
   setAvailable('cameras', d.sils_cameras, '');
+  NETWORKS.forEach((name) => setAvailable(name, d.networks && d.networks[name], T.no_network));
   fillTable();
   lastFrame = -1;
 }
@@ -501,16 +507,7 @@ async function loadDataset() {
   item = index.find((r) => String(r.subject) === s && r.exercise === e);
   if (!item) return;
   const d = await fetch(`/data/${s}_${e}.json`).then((r) => r.json());
-  source = 'dataset';
   showRecording(d, `/videos/${s}_${e}.mp4`);
-}
-
-async function loadExample() {
-  const d = await fetch('/data/example_rgb.json').then((r) => r.json());
-  item = null;
-  source = 'example';
-  $('split-note').textContent = '';
-  showRecording(d, '/videos/example_rgb.mp4');
 }
 
 function fillSubjects() {
@@ -598,15 +595,13 @@ function setMode(next) {
   });
   $('dataset-picker').hidden = next !== 'dataset';
   $('live-picker').hidden = next !== 'live';
-  $('example-picker').hidden = next !== 'example';
-  $('stage').hidden = next === 'results' || (next === 'live' && source !== 'live');
+  $('stage').hidden = next === 'results' || (next === 'live' && !(data && data.split === 'live'));
   $('results').hidden = next !== 'results';
   if ($('stage').hidden) {
     video.pause();
     if (next === 'results') showResults();
   }
   if (next === 'dataset') loadDataset();
-  if (next === 'example') loadExample();
   lastFrame = -1;
 }
 
@@ -674,8 +669,6 @@ async function runLive() {
       if (job.done) {
         const d = await fetch(job.data_url).then((r) => r.json());
         item = null;
-        source = 'live';
-        $('split-note').textContent = '';
         showRecording(d, job.video_url);
         $('stage').hidden = false;
         break;
@@ -722,7 +715,8 @@ video.addEventListener('loadeddata', () => { lastFrame = -1; });
 video.addEventListener('ended', () => { $('play').textContent = T.play; });
 $('speed').addEventListener('change', () => { video.playbackRate = Number($('speed').value); });
 document.querySelectorAll('.controls input, .series input').forEach((input) => input.addEventListener('change', () => { lastFrame = -1; }));
-window.addEventListener('resize', () => { lastFrame = -1; });
+new ResizeObserver(() => { lastFrame = -1; }).observe($('frame-box'));
+new ResizeObserver(() => { lastFrame = -1; }).observe(chart);
 chart.addEventListener('click', seekFromChart);
 chart.addEventListener('keydown', (event) => {
   if (!data) return;
